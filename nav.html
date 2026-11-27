@@ -1,9 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>WriteSea Navigation</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,10 +361,13 @@ p{margin:0}
 .integ h2{font-size:clamp(28px,3.4vw,42px)}
 .integ p{margin-top:12px;color:var(--ink-2)}
 .cloud{position:relative;min-height:260px}
+.integ:has(.orbit){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.orbit{align-self:end;width:calc(100% + clamp(24px,4vw,48px));aspect-ratio:2/1;margin:calc(-1*clamp(24px,4vw,48px)) calc(-1*clamp(24px,4vw,48px)) calc(-1*clamp(24px,4vw,48px)) 0}
+.orbit svg{display:block}
 .cloud span{position:absolute;padding:12px 16px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 14px 30px -20px rgba(0,0,0,.4);animation:drift 7s ease-in-out infinite}
 .cloud span small{display:block;font:400 11px var(--mono);opacity:.8;font-weight:400}
 @keyframes drift{50%{transform:translateY(-8px)}}
-@media (max-width:860px){.integ{grid-template-columns:1fr}.cloud{min-height:300px}}
+@media (max-width:860px){.integ{grid-template-columns:1fr}.cloud{min-height:300px}.integ:has(.orbit){grid-template-columns:1fr}.orbit{width:calc(125% + 2*clamp(24px,4vw,48px));margin:4px 0 calc(-1*clamp(24px,4vw,48px)) calc(-12.5% - clamp(24px,4vw,48px))}}
 
 /* Readiness check (Zaro assessment) */
 .check{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
@@ -1515,14 +1516,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
   <div class="wrap">
     <div class="integ">
       <div><h2>Works with the systems you already run.</h2><p>WriteSea connects to your SIS, LMS and CRM through a secure API and pre-built connectors. Our implementation team handles the setup with you.</p><p style="margin-top:20px"><a class="btn line sm" href="#faq">Read the setup FAQ</a></p></div>
-      <div class="cloud" aria-label="Supported systems">
-        <span style="left:4%;top:8%;background:var(--coral-soft)">Canvas<small>LMS</small></span>
-        <span style="left:42%;top:0%;background:var(--violet-soft);animation-delay:-1.5s">Ellucian<small>SIS</small></span>
-        <span style="left:70%;top:22%;background:var(--lime);color:var(--lime-ink);animation-delay:-3s">Banner<small>SIS</small></span>
-        <span style="left:14%;top:46%;background:var(--card);border:1px solid var(--line);animation-delay:-2s">Blackboard<small>LMS</small></span>
-        <span style="left:52%;top:52%;background:var(--char);color:#F7F5FD;animation-delay:-4s">PeopleSoft<small>SIS</small></span>
-        <span style="left:22%;top:78%;background:var(--bone-2);animation-delay:-5s">Moodle<small>LMS</small></span>
-      </div>
+      <div class="orbit" id="integOrbit" role="img" aria-label="Works with ChatGPT, Claude, Gemini, Perplexity, HubSpot, Salesforce, GoHighLevel, Beehiiv, Canvas, Moodle, Blackboard, Ellucian, Workday and PeopleSoft"></div>
     </div>
   </div>
 </section>
@@ -1975,4 +1969,18 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) fill();
     else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fill(); o.disconnect(); } }), { threshold: .3 }).observe(document.getElementById('funnel'));
   })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('integOrbit'); if (!el || !window.lottie) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, path: 'assets/lottie/Integration_Orbit.json', rendererSettings: { preserveAspectRatio: 'xMidYMax meet' } });
+  window.integOrbit = anim;
+  anim.addEventListener('DOMLoaded', function () {
+    if (still) { anim.goToAndStop(20, true); return; }
+    if (!('IntersectionObserver' in window)) { anim.play(); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? anim.play() : anim.pause(); }); }, { threshold: 0.15 }).observe(el);
+  });
+})();
 </script>
