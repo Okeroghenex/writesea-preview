@@ -1571,19 +1571,168 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="cols">
-      <div><h4>Products</h4><ul><li><a href="#platform">Career OS</a></li><li><a href="#platform">Headshot OS</a></li><li><a href="#platform">Engage OS</a></li><li><a href="#hiring">Hiring OS<span class="new">New</span></a></li></ul></div>
-      <div><h4>AI coaches</h4><ul><li><a href="#agents">Resume Coach</a></li><li><a href="#agents">Interview Coach</a></li><li><a href="#agents">Headshot Studio</a></li><li><a href="#agents">Outreach Agent</a></li></ul></div>
-      <div><h4>Solutions</h4><ul><li><a href="#teams">Career Services</a></li><li><a href="#teams">Student Affairs</a></li><li><a href="#teams">Alumni Relations</a></li><li><a href="#teams">Institutional Research</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="https://writesea.com/blog">Blog</a></li><li><a href="https://writesea.com">Webinars</a></li><li><a href="https://writesea.com/resources/career-fair-activation-kit/">Career Fair Kit</a></li><li><a href="#check">Readiness check</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="https://writesea.com">About</a></li><li><a href="https://writesea.com/careers/">Careers</a></li><li><a href="https://writesea.com">Press</a></li><li><a href="https://writesea.com">Contact</a></li></ul></div>
+<!-- WriteSea footer. Self-contained: styles, markup, no scripts. Paste where the old footer was. All classes start with wsf-. -->
+<style>
+.wsf{--wsf-bg:#563BDB;--wsf-line:#7862E2;--wsf-muted:#DDD8F8;--wsf-ink:#F7F5FD;--wsf-accent:#B0DFF8;
+  --wsf-font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter",Helvetica,Arial,sans-serif;
+  background:var(--wsf-bg);color:var(--wsf-muted);font-family:var(--wsf-font);font-size:14px;line-height:1.45;letter-spacing:0;
+  border-top:1px solid var(--wsf-line);padding-top:64px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.wsf *{box-sizing:border-box}
+:where(.wsf) a{color:inherit;text-decoration:none}
+:where(.wsf) ul{list-style:none;margin:0;padding:0}
+:where(.wsf) h4,:where(.wsf) p{margin:0}
+.wsf-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* top: brand + newsletter */
+.wsf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid var(--wsf-line)}
+.wsf-logo img{display:block;height:40px;width:auto;filter:brightness(0) invert(1)}
+.wsf-org{margin-top:18px;color:var(--wsf-ink);font-weight:500}
+.wsf-addr{margin-top:6px;font-style:normal;font-size:13px;line-height:1.5}
+.wsf-social{display:flex;gap:8px;margin-top:22px}
+.wsf-social a{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--wsf-line);color:var(--wsf-ink);transition:background .2s,color .2s,border-color .2s}
+.wsf-social a:hover{background:var(--wsf-ink);color:var(--wsf-bg);border-color:var(--wsf-ink)}
+.wsf-social svg{width:16px;height:16px;fill:currentColor}
+.wsf-news{background:rgba(255,255,255,.08);border:1px solid var(--wsf-line);border-radius:18px;padding:24px}
+.wsf-news h4{color:var(--wsf-ink);font-size:18px;font-weight:500;letter-spacing:-.01em}
+.wsf-news p{margin-top:6px;font-size:13px;line-height:1.5}
+.wsf-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:42px;padding:0 18px;border-radius:999px;background:var(--wsf-ink);color:#161513;font-size:14px;font-weight:500;transition:background .2s,transform .15s}
+.wsf-btn:hover{background:var(--wsf-accent)}
+.wsf-btn:active{transform:scale(.98)}
+.wsf-btn svg{width:14px;height:14px;transition:transform .2s}
+.wsf-btn:hover svg{transform:translateX(3px)}
+
+/* link columns */
+.wsf-cols{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:32px;padding:48px 0}
+.wsf-cols h4{color:var(--wsf-ink);font-size:14px;font-weight:500;margin-bottom:14px}
+.wsf-cols ul{display:grid;gap:9px}
+.wsf-cols ul.wsf-two{grid-template-columns:1fr 1fr;column-gap:24px}
+.wsf-cols a{font-size:13.5px;transition:color .15s}
+.wsf-cols a:hover{color:var(--wsf-ink)}
+
+/* sponsors */
+.wsf-spons{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--wsf-line)}
+.wsf-spons h4{color:var(--wsf-ink);font-size:14px;font-weight:500;white-space:nowrap}
+.wsf-spons ul{display:flex;flex-wrap:wrap;gap:10px}
+.wsf-spons a{display:block;width:52px;height:52px;border-radius:999px;overflow:hidden;background:#fff;transition:transform .2s}
+.wsf-spons a:hover{transform:translateY(-2px) scale(1.05)}
+.wsf-spons img{display:block;width:100%;height:100%;object-fit:cover}
+
+.wsf-big{font-family:var(--wsf-font);font-weight:600;letter-spacing:-.05em;line-height:.8;font-size:clamp(90px,20vw,290px);color:var(--wsf-line);margin-top:24px;white-space:nowrap;user-select:none}
+.wsf-legal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.wsf-legal nav{display:flex;gap:20px}
+.wsf-legal a:hover{color:var(--wsf-ink)}
+
+@media (max-width:960px){
+  .wsf-top{grid-template-columns:1fr}
+  .wsf-cols{grid-template-columns:1fr 1fr;row-gap:40px}
+  .wsf-cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .wsf{padding-top:48px}
+  .wsf-wrap{padding:0 20px}
+  .wsf-cols{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .wsf-spons{flex-direction:column;align-items:flex-start;gap:14px}
+  .wsf-spons a{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){.wsf *{transition:none!important}}
+</style>
+
+<footer class="wsf">
+  <div class="wsf-wrap">
+    <div class="wsf-top">
+      <div>
+        <a class="wsf-logo" href="https://writesea.com/" aria-label="WriteSea home"><img src="https://writesea.com/wp-content/uploads/2025/06/image-24.webp" alt="WriteSea" width="98" height="40" loading="lazy"></a>
+        <p class="wsf-org">WriteSea Group Inc.</p>
+        <address class="wsf-addr">100 S Cincinnati Ave, Unit 533<br>Tulsa, OK 74103, United States</address>
+        <div class="wsf-social" aria-label="WriteSea on social">
+          <a href="https://www.linkedin.com/company/writesea" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+          <a href="https://www.instagram.com/thewritesea" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://www.youtube.com/@writesea" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+          <a href="https://www.facebook.com/thewritesea/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14A22.8 22.8 0 0 0 14.31 4C11.86 4 10.2 5.49 10.2 8.24v2.36H7.43v3.2h2.77V22h3.3z"/></svg></a>
+          <a href="https://twitter.com/TeamWriteSea" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a>
+        </div>
+      </div>
+      <div class="wsf-news">
+        <h4>The WriteWay newsletter</h4>
+        <p>Practical insights, product updates, webinar invitations, research and higher education trends, delivered to your inbox.</p>
+        <a class="wsf-btn" href="https://writesea.com/newsletter-signup">Subscribe to our newsletter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
     </div>
-    <div class="bigword" aria-hidden="true">WriteSea</div>
-    <div class="legal"><span>© 2026 WriteSea</span><span>Privacy &nbsp; Terms &nbsp; Security</span></div>
+
+    <div class="wsf-cols">
+      <div>
+        <h4>Products</h4>
+        <ul class="wsf-two">
+          <li><a href="https://writesea.com/ai-resume-review/">AI Resume Review</a></li>
+          <li><a href="https://writesea.com/ai-resume-builder/">AI Resume Builder</a></li>
+          <li><a href="https://writesea.com/ai-cover-letter-generator/">AI Cover Letter Generator</a></li>
+          <li><a href="https://writesea.com/ai-interview-prep/">AI Interview Prep</a></li>
+          <li><a href="https://writesea.com/contact-tracker/">Contact Tracker</a></li>
+          <li><a href="https://writesea.com/job-feed/">Job Feed</a></li>
+          <li><a href="https://writesea.com/job-tracker/">Job Tracker</a></li>
+          <li><a href="https://writesea.com/voice-ai-outcomes-tracking/">Voice AI Outcomes Tracking</a></li>
+          <li><a href="https://writesea.com/resume-review-engine/">Resume Review Engine</a></li>
+          <li><a href="https://writesea.com/headshot-os/">Headshot OS</a></li>
+          <li><a href="https://writesea.com/resume-template-builder/">Resume Template Builder</a></li>
+          <li><a href="https://writesea.com/salary-benefits-negotiation/">Salary &amp; Benefits Negotiation</a></li>
+          <li><a href="https://writesea.com/admin-dashboard/">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use Cases</h4>
+        <ul>
+          <li><a href="https://writesea.com/higher-education/">Higher Education</a></li>
+          <li><a href="https://writesea.com/non-profit-professional-organizations/">Non-Profit &amp; Professional Organizations</a></li>
+          <li><a href="https://writesea.com/workforce-development/">Workforce Development</a></li>
+          <li><a href="https://writesea.com/job-boards-career-marketplaces/">Job Boards &amp; Career Marketplaces</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://writesea.com/about">About</a></li>
+          <li><a href="https://writesea.com/careers/">Careers</a></li>
+          <li><a href="https://writesea.com/press">Press</a></li>
+          <li><a href="https://writesea.com/writesea-appoints-shawndra-harmond/">Announcements</a></li>
+          <li><a href="https://writesea.com/request-demo/">Book a demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://writesea.com/blog/">Blog</a></li>
+          <li><a href="https://writesea.com/executive-interviews/">Executive Interviews</a></li>
+          <li><a href="https://writesea.com/webinars/">Webinars</a></li>
+          <li><a href="https://writesea.com/upcoming-events/">Upcoming Events</a></li>
+          <li><a href="https://writesea.com/resources/career-fair-activation-kit/">Career Fair Kit</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wsf-spons">
+      <h4>Proud sponsors of</h4>
+      <ul>
+        <li><a href="https://tatech.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-42FFSD-150x150.png" alt="TAtech" loading="lazy"></a></li>
+        <li><a href="https://recbuzz.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-45FFSD-150x150.png" alt="RecBuzz" loading="lazy"></a></li>
+        <li><a href="https://www.naceweb.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-44FFSD-150x150.png" alt="NACE" loading="lazy"></a></li>
+        <li><a href="https://www.nawdp.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-43FFSD-150x150.png" alt="NAWDP" loading="lazy"></a></li>
+        <li><a href="https://www.soace.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/12/Asset-1stdsadsssd-150x150.png" alt="SoACE" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/01/Asset-1stdsadsssd-150x150.png" alt="Job Boards Connect" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/02/Asset-4ss-150x150.png" alt="AACSB" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/02/Asset-3sdfass-150x150.png" alt="Sponsored organization" loading="lazy"></a></li>
+        <li><a href="https://www.cseaglobal.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/05/Asset-1laptop-150x150.png" alt="CSEA" loading="lazy"></a></li>
+        <li><a href="https://cic.edu/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/06/Asset-1laptop-150x150.png" alt="CIC" loading="lazy"></a></li>
+      </ul>
+    </div>
+
+    <div class="wsf-big" aria-hidden="true">WriteSea</div>
+    <div class="wsf-legal">
+      <span>© 2026 WriteSea Group Inc.</span>
+      <nav aria-label="Legal"><a href="https://writesea.com/policy/">Privacy Policy</a><a href="https://writesea.com/terms-and-conditions/">Terms and Conditions</a></nav>
+    </div>
   </div>
 </footer>
+
 
 <script>
 (() => {
