@@ -72,7 +72,7 @@ section{scroll-margin-top:72px}
 .sl-bars button{flex:1;height:22px;background:none;border:0;cursor:pointer;padding:0;position:relative}
 .sl-bars button::before,.sl-bars button i{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
 .sl-bars button i{right:auto;width:0;background:#fff}
-.sl-bars button.done i{width:100%}
+.sl-bars button.past i{width:100%}
 .sl-bars button.on i{animation:fill var(--dur,6s) linear forwards}
 .paused .sl-bars button.on i{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
@@ -542,7 +542,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
     const show = n => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('on', k === i));
-      bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i); });
+      bars.forEach((b, k) => { b.classList.toggle('past', k < i); b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i); });
       num.textContent = pad(i + 1) + ' / ' + pad(slides.length); lbl.textContent = slides[i].dataset.label;
       left = DUR; schedule();
     };
@@ -603,7 +603,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
     try {
       if (url) { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
       else console.info('Partnership inquiry (no endpoint set yet):', data);
-      form.hidden = true; const d = document.querySelector('.done'); d.classList.add('show'); d.focus();
+      form.hidden = true; const d = document.querySelector('#pq-form .done'); d.classList.add('show'); d.focus();
     } catch { err.textContent = 'Something went wrong sending your inquiry. Please try again.'; }
   });
 })();
