@@ -1179,6 +1179,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
 .v4 .conn .after-list{color:var(--soft);font-size:15px;line-height:1.55;margin-top:28px;max-width:34em}
 .v4 .conn .p-ctas{margin-top:28px}
 @media (max-width:960px){.v4 .conn{grid-template-columns:1fr}.v4 .conn figure{aspect-ratio:16/10}}
+
+/* Wider side column so the two hero buttons sit side by side */
+.v4 .hero-top{align-items:start}
+.v4 .hero-side .p-ctas{flex-wrap:nowrap}
+.v4 .hero-side .p-ctas .btn{flex:0 0 auto;padding-inline:18px}
+@media (min-width:1181px){.v4 .hero-top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media (max-width:1180px){.v4 .hero-top{grid-template-columns:1fr;gap:28px}.v4 .hero-side{padding-top:0;max-width:640px}}
+@media (max-width:440px){.v4 .hero-side .p-ctas{flex-wrap:wrap}}
 </style>
 
 <a class="skip" href="#main">Skip to main content</a>
