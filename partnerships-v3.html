@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partnerships | WriteSea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Partnerships v3: editorial direction (Mistral, Webflow, Mural, Symbolic, Klarna). Stands alone: no homepage kit. */
+:root{
+  --paper:#F4F1EA; --paper-2:#EBE6DB; --white:#FFFDF9;
+  --ink:#12201A; --ink-2:#4E5A53; --line:#D9D2C3;
+  --green:#12201A; --green-2:#1D3128; --sage:#D7E2CF; --sage-2:#B9CCAE;
+  --tang:#F2542D; --tang-soft:#FBD9CC;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --ui:"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --pad:clamp(20px,4vw,56px); --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:#fff;padding:8px 12px}
+h1,h2,.serif{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1}
+h1 em,h2 em{font-style:italic;color:var(--tang)}
+.eyebrow{font:500 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--ui);padding:16px 22px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--tang);border-color:var(--tang);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn svg{width:14px;height:14px}
+.link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+section{scroll-margin-top:72px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.nav .brand img{height:30px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2)}.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:12px 18px;font-size:14px}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(56px,9vw,120px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.hero h1{font-size:clamp(50px,7.4vw,112px);line-height:.94;margin-top:28px}
+.hero-side p{color:var(--ink-2);font-size:18px}
+.hero-side p + p{margin-top:14px}
+.hero-side .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero-img{margin-top:clamp(48px,7vw,96px);position:relative}
+.hero-img figure{max-width:1600px;margin:0 auto;padding-inline:var(--pad)}
+.hero-img img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 40%;border-radius:6px}
+.hero-img figcaption{position:absolute;right:calc(var(--pad) + 24px);bottom:24px;background:var(--white);border-radius:6px;padding:16px 18px;display:grid;gap:4px;max-width:280px;box-shadow:0 18px 40px rgba(18,32,26,.18)}
+.hero-img figcaption b{font:400 34px/1 var(--display)}
+.hero-img figcaption span{font-size:14px;color:var(--ink-2)}
+@media (max-width:860px){.hero-top{grid-template-columns:1fr}.hero-img img{aspect-ratio:4/3}.hero-img figcaption{position:static;margin:16px var(--pad) 0;max-width:none;box-shadow:none;border:1px solid var(--line)}}
+
+/* logos */
+.logos{padding-block:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.logos .wrap{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.logos p{font-size:14px;color:var(--ink-2)}
+.logos .row{display:grid;grid-template-columns:repeat(6,1fr);border-left:1px solid var(--line)}
+.logos .row div{display:grid;place-items:center;padding:6px 18px;border-right:1px solid var(--line);height:56px}
+.logos img{max-height:36px;width:auto;filter:grayscale(1) contrast(1.1);opacity:.7;mix-blend-mode:multiply}
+@media (max-width:860px){.logos .wrap{grid-template-columns:1fr}.logos .row{grid-template-columns:repeat(3,1fr);row-gap:20px}}
+
+/* section heads */
+.sec{padding-block:clamp(96px,12vw,168px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.head h2{font-size:clamp(44px,5.6vw,84px);margin-top:22px}
+.head p{color:var(--ink-2);font-size:18px;max-width:34em}
+@media (max-width:860px){.head{grid-template-columns:1fr;gap:20px}}
+
+/* partner index (Klarna / Webflow big-type list) */
+.index{border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr) 48px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .25s}
+.index a::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--white);opacity:0;transition:opacity .25s;z-index:-1}
+.index a:hover::before{opacity:1}
+.index a:hover{padding-inline:12px}
+.index .n{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.index h3{font:400 clamp(30px,3.2vw,46px)/1.02 var(--display);letter-spacing:-.01em}
+.index p{color:var(--ink-2);font-size:16px}
+.index .arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s}
+.index a:hover .arr{background:var(--tang);border-color:var(--tang);color:#fff}
+.index .arr svg{width:16px;height:16px}
+.index .tag{display:block;font-size:13px;color:var(--tang);margin-top:10px;font-weight:500;opacity:0;transform:translateY(4px);transition:.25s}
+.index a:hover .tag,.index a:focus-visible .tag{opacity:1;transform:none}
+@media (max-width:860px){.index a{grid-template-columns:40px 1fr 40px;row-gap:10px}.index p{grid-column:2/4}.index .arr{grid-row:1;grid-column:3;width:40px;height:40px}.index .tag{opacity:1;transform:none}}
+
+/* opportunities bento */
+.opps{background:var(--paper-2)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tile{border-radius:6px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:340px;position:relative;overflow:hidden}
+.tile h3{font:400 clamp(28px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.01em;max-width:13em}
+.tile p{font-size:16px;max-width:30em}
+.tile .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.t-photo{grid-column:span 4;color:#fff;min-height:420px}
+.t-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:0}
+.t-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,32,26,.05) 20%,rgba(18,32,26,.82) 100%);z-index:0}
+.t-photo > *{position:relative;z-index:1}
+.t-sage{grid-column:span 2;background:var(--sage)}
+.t-dark{grid-column:span 2;background:var(--green);color:var(--paper)}
+.t-dark p{color:#C9D3CC}
+.t-tang{grid-column:span 2;background:var(--tang);color:#fff}
+.t-line{grid-column:span 2;background:var(--white);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid rgba(244,241,234,.25)}
+.t-line .chips span{border-color:var(--line)}
+.big-n{font:400 96px/0.8 var(--display);opacity:.9}
+@media (max-width:960px){.bento{grid-template-columns:1fr 1fr}.t-photo{grid-column:span 2}.t-sage,.t-dark,.t-tang,.t-line{grid-column:span 1}}
+@media (max-width:620px){.bento{grid-template-columns:1fr}.t-photo,.t-sage,.t-dark,.t-tang,.t-line{grid-column:auto}.tile{min-height:0}.t-photo{min-height:420px}}
+
+/* why: dark statement + five columns */
+.why{background:var(--green);color:var(--paper)}
+.why .eyebrow{color:#AFC0B5}
+.why .statement{font:400 clamp(40px,5.4vw,80px)/1.02 var(--display);letter-spacing:-.01em;max-width:15em;margin-top:24px}
+.why .statement em{color:var(--tang-soft);font-style:italic}
+.why .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,64px);align-items:end}
+.why .sub p{color:#C9D3CC;font-size:18px;max-width:34em}
+.cols5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(64px,8vw,112px);border-top:1px solid rgba(244,241,234,.22)}
+.cols5 div{padding:28px 24px 0 0;display:grid;gap:14px;align-content:start}
+.cols5 div + div{padding-left:24px;border-left:1px solid rgba(244,241,234,.12)}
+.cols5 b{font:400 44px/1 var(--display);color:var(--tang)}
+.cols5 h3{font-size:18px;font-weight:600;line-height:1.3}
+.cols5 p{color:#AFC0B5;font-size:15px}
+@media (max-width:1040px){.cols5{grid-template-columns:1fr 1fr}.cols5 div,.cols5 div + div{padding:28px 24px 28px 0;border-left:0;border-bottom:1px solid rgba(244,241,234,.12)}}
+@media (max-width:860px){.why .sub{grid-template-columns:1fr}}
+@media (max-width:560px){.cols5{grid-template-columns:1fr}}
+
+/* platform 2x2 */
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prod{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.prod .shot{aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);padding:28px 28px 0}
+.prod .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:4px 4px 0 0;box-shadow:0 10px 30px rgba(18,32,26,.12);transition:transform .6s}
+.prod:hover .shot img{transform:scale(1.03)}
+.prod .body{padding:clamp(24px,3vw,36px);display:grid;gap:14px;align-content:start}
+.prod h3{font:400 40px/1 var(--display);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prod h3 small{font:500 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--tang);color:#fff}
+.prod p{color:var(--ink-2)}
+.prod .feat{font-size:14px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px 18px}
+.prod .feat span::before{content:"+ ";color:var(--tang)}
+.prod.soon{background:var(--green);color:var(--paper);border-color:var(--green)}
+.prod.soon .shot{display:grid;place-items:center;background:var(--green-2);padding:0}
+.prod.soon .shot span{font:400 clamp(60px,8vw,120px)/1 var(--display);font-style:italic;color:var(--tang)}
+.prod.soon p{color:#C9D3CC}.prod.soon .feat{color:var(--paper)}
+.prod .link{justify-self:start;margin-top:6px}
+.after{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.after p{color:var(--ink-2);max-width:38em}
+.after .ctas{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.prods{grid-template-columns:1fr}}
+
+/* questionnaire */
+.ask{background:var(--white);border-top:1px solid var(--line)}
+.ask .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.ask .side{position:sticky;top:110px}
+.ask .side h2{font-size:clamp(44px,5vw,76px);margin-top:22px}
+.ask .side p{color:var(--ink-2);margin-top:20px;max-width:30em}
+.ask ol{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.ask ol li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ask ol i{font:italic 400 28px/1 var(--display);color:var(--tang)}
+.ask ol b{display:block;font-weight:600}
+.ask ol span{font-size:15px;color:var(--ink-2)}
+.ask .note{font-size:14px;margin-top:24px;color:var(--ink-2)}
+@media (max-width:960px){.ask .grid{grid-template-columns:1fr}.ask .side{position:static}}
+
+form{display:grid;gap:44px}
+.form-intro h3{font:400 36px/1.05 var(--display)}
+.form-intro p{color:var(--ink-2);margin-top:12px}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+legend{font:500 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-bottom:20px;margin-bottom:8px;width:100%;border-bottom:1px solid var(--ink);display:flex;gap:12px}
+legend i{font-style:normal;color:var(--tang)}
+.f{display:grid;gap:8px;align-content:start}
+.f.full{grid-column:1/-1}
+.f label,.f .lbl{font-size:14px;font-weight:500}
+.req{color:var(--tang)}.opt{color:var(--ink-2);font-weight:400}
+.f input:not([type=checkbox]),.f select,.f textarea{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;width:100%;outline:0;transition:border-color .2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--ink)}
+.f select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2312201A' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 4px center no-repeat;padding-right:24px}
+.f textarea{min-height:96px;resize:vertical}
+.f ::placeholder{color:#9AA19B}
+.f .err{display:none;font-size:13px;color:#B3261E}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select,.f.bad textarea{border-bottom-color:#B3261E}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pills label{position:relative;font-size:14.5px;font-weight:400;cursor:pointer}
+.pills input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pills span{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;transition:.15s}
+.pills label:hover span{border-color:var(--ink)}
+.pills input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pills input:focus-visible + span{outline:2px solid var(--tang);outline-offset:2px}
+.f.bad .pills span{border-color:#E7A39D}
+.consent{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:14.5px;font-weight:400 !important;color:var(--ink-2);line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+.submit{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:8px}
+.submit small{color:var(--ink-2);font-size:13px}
+.formerr{color:#B3261E;font-size:14px;min-height:1px}
+.done{display:none;gap:16px;padding:40px 0}
+.done.show{display:grid}
+.done h3{font:400 44px/1.02 var(--display)}
+.done p{color:var(--ink-2);max-width:32em}
+.done .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media (max-width:620px){fieldset{grid-template-columns:1fr}}
+
+/* close + footer */
+.close{text-align:center}
+.close h2{font-size:clamp(52px,8vw,124px);line-height:.95;max-width:12em;margin:0 auto}
+.close p{color:var(--ink-2);font-size:19px;max-width:34em;margin:28px auto 0}
+.close .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+footer{background:var(--green);color:#C9D3CC;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:40px}
+footer .wm{font:400 30px/1 var(--display);color:var(--paper)}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--paper)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="https://writesea.com/" aria-label="WriteSea home"><img src="assets/logo.png" alt="WriteSea" width="102" height="42"></a>
+    <ul>
+      <li><a href="#partners">Who we partner with</a></li>
+      <li><a href="#opportunities">Opportunities</a></li>
+      <li><a href="#why">Why WriteSea</a></li>
+      <li><a href="#platform">Platform</a></li>
+    </ul>
+    <a class="btn" href="#questionnaire">Start a Conversation</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. Hero: big serif statement + side copy (Mistral), full-width photo (Webflow / Symbolic) -->
+<section class="hero" id="top">
+  <div class="wrap hero-top">
+    <div>
+      <span class="eyebrow">Strategic Partnerships</span>
+      <h1>Building Stronger Connections Between <em>Education, Industry, and Opportunity</em></h1>
+    </div>
+    <div class="hero-side">
+      <p>The strongest career pathways are built through collaboration. WriteSea works with colleges and universities, employers, workforce organizations, technology providers, and community partners to strengthen career readiness, expand access to opportunities, and connect education with the workforce.</p>
+      <p>Together, we can help more learners prepare for meaningful careers and help institutions demonstrate the impact of their work.</p>
+      <div class="ctas"><a class="btn" href="#questionnaire">Explore a Partnership <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="https://writesea.com/request-demo/">Book a Conversation</a></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <figure>
+      <img src="assets/scenes/scene-6.jpg" alt="Students working together in a lecture hall" width="1600" height="900" fetchpriority="high">
+      <figcaption><b>60+</b><span>colleges and universities already work with WriteSea</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <p>Trusted across higher education</p>
+    <div class="row">
+      <div><img src="assets/logos/stanford-university-logo.png" alt="Stanford University" loading="lazy"></div>
+      <div><img src="assets/logos/arizona-state-university-logo-png-transparent.png" alt="Arizona State University" loading="lazy"></div>
+      <div><img src="assets/logos/University_of_Alabama_logo-1.png" alt="The University of Alabama" loading="lazy"></div>
+      <div><img src="assets/logos/Oakton_College_Logo.png" alt="Oakton College" loading="lazy"></div>
+      <div><img src="assets/logos/New_TCC_LOGO.png" alt="Tulsa Community College" loading="lazy"></div>
+      <div><img src="assets/logos/Dillard_Main_Logo-Blue.png" alt="Dillard University" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Who we partner with: big-type index list (Klarna / Webflow) -->
+<section class="sec" id="partners">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Who we partner with</span><h2>Different Organizations. <em>Shared Goals.</em></h2></div>
+      <p>Meaningful career pathways require collaboration across education, industry, and workforce development. We welcome conversations with organizations that share our commitment to preparing learners, strengthening connections, and improving workforce outcomes.</p>
+    </div>
+    <div class="index rv">
+      <a href="#questionnaire" data-pick="College or University"><span class="n">01</span><h3>Higher Education Institutions</h3><p>Colleges, universities, and community colleges looking to strengthen career services, expand student support, improve employer engagement, and better understand graduate outcomes.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+      <a href="#questionnaire" data-pick="Employer or Hiring Organization"><span class="n">02</span><h3>Employers and Industry Partners</h3><p>Companies and hiring organizations interested in connecting with emerging talent, building relationships with educational institutions, and supporting stronger pathways from education to employment.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+      <a href="#questionnaire" data-pick="Workforce Development Organization"><span class="n">03</span><h3>Workforce Development Organizations</h3><p>Workforce boards, training providers, and regional workforce organizations working to prepare individuals for employment, address skills gaps, and strengthen local talent pipelines.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+      <a href="#questionnaire" data-pick="Government or Public-Sector Organization"><span class="n">04</span><h3>Government and Public-Sector Organizations</h3><p>Government agencies and public institutions focused on workforce readiness, economic development, career mobility, and improving employment outcomes within their communities.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+      <a href="#questionnaire" data-pick="Technology Provider"><span class="n">05</span><h3>Technology and Strategic Partners</h3><p>Technology companies, education providers, and complementary service organizations interested in exploring integrations, shared initiatives, and solutions that support learners and institutions.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+      <a href="#questionnaire" data-pick="Nonprofit or Community Organization"><span class="n">06</span><h3>Community and Nonprofit Organizations</h3><p>Community-based organizations, nonprofits, and education-focused initiatives working to expand access to career resources, professional development, and employment opportunities.<span class="tag">Start a conversation</span></p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5 4h7v7"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Opportunities: bento of five tiles (Windsurf / Miro, editorial colours) -->
+<section class="sec opps" id="opportunities">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Partnership opportunities</span><h2>Let's Create More Opportunities <em>Through Collaboration</em></h2></div>
+      <p>Every organization brings different strengths, networks, and capabilities. We want to explore partnerships that build on those strengths and create practical value for the people and communities we serve.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-photo rv">
+        <img src="assets/scenes/scene-3.jpg" alt="" loading="lazy">
+        <span class="k">01 · Talent pipelines</span>
+        <div><h3>Employer and Talent Pipeline Partnerships</h3><p style="margin-top:14px;color:#E8EEE9">Connect employers with colleges, universities, and workforce organizations to strengthen relationships between prepared learners and employment opportunities.</p></div>
+      </article>
+      <article class="tile t-sage rv">
+        <span class="k">02 · Workforce</span>
+        <div><h3>Workforce Development Initiatives</h3><p style="margin-top:14px">Explore collaborations that support workforce readiness, skills development, career mobility, and stronger connections between education and industry.</p></div>
+      </article>
+      <article class="tile t-dark rv">
+        <span class="k">03 · Technology</span>
+        <div class="chips"><span>Canvas</span><span>Moodle</span><span>Blackboard</span><span>Ellucian</span><span>Workday</span><span>Salesforce</span><span>HubSpot</span></div>
+        <div><h3>Technology and Integration Partnerships</h3><p style="margin-top:14px">Explore opportunities to connect complementary technologies, improve existing workflows, and make career readiness resources more accessible.</p></div>
+      </article>
+      <article class="tile t-tang rv">
+        <span class="k">04 · Institutions</span>
+        <div><h3>Institutional and Program Collaborations</h3><p style="margin-top:14px">Work with educational institutions and workforce partners on initiatives that expand career readiness support, improve engagement, and strengthen outcomes.</p></div>
+      </article>
+      <article class="tile t-line rv">
+        <span class="k">05 · Knowledge sharing</span>
+        <div><h3>Research, Thought Leadership, and Industry Engagement</h3><p style="margin-top:14px;color:var(--ink-2)">Collaborate on conversations, research, events, and knowledge-sharing initiatives that advance career readiness, higher education, and workforce development.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Why partner: dark statement band, five numbered columns (Dropbox / Grammarly) -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <span class="eyebrow">Why partner with WriteSea</span>
+    <p class="statement rv">A Connected Approach to Career Readiness and <em>Workforce Outcomes</em></p>
+    <div class="sub rv">
+      <p>WriteSea brings together career preparation, employer connections, and graduate outcomes tracking in one connected platform.</p>
+      <p>Our partnerships extend that work by bringing organizations together around shared workforce and education priorities.</p>
+    </div>
+    <div class="cols5 rv">
+      <div><b>01</b><h3>Connect Education With Industry</h3><p>Help strengthen relationships between educational institutions, employers, and workforce organizations.</p></div>
+      <div><b>02</b><h3>Expand Access to Career Readiness Resources</h3><p>Support initiatives that make practical career preparation and professional development resources more accessible to learners.</p></div>
+      <div><b>03</b><h3>Strengthen Workforce Connections</h3><p>Explore ways to connect prepared talent with relevant opportunities and support stronger talent pipelines.</p></div>
+      <div><b>04</b><h3>Support Measurable Outcomes</h3><p>Bring career preparation, engagement, and graduate outcomes into a more connected picture of learner progress and institutional impact.</p></div>
+      <div><b>05</b><h3>Build Relationships That Create Lasting Value</h3><p>Develop collaborations that bring together complementary expertise, networks, and resources to address real challenges in education and workforce development.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Platform: four product cards with real screens (Square / Miro) -->
+<section class="sec" id="platform">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">The platform</span><h2>Technology and Collaboration That Support the <em>Entire Career Journey</em></h2></div>
+      <p>WriteSea helps educational and workforce institutions prepare learners, connect them with opportunities, and stay engaged beyond graduation. Our platform brings together four connected areas.</p>
+    </div>
+    <div class="prods">
+      <article class="prod rv">
+        <div class="shot"><img src="assets/career-os.png" alt="Career OS screens: resume, cover letter and interview practice" loading="lazy"></div>
+        <div class="body"><h3>Career OS</h3><p>AI-powered resume building, resume reviews, cover letters, interview preparation, and job search support.</p><div class="feat"><span>Resume Builder</span><span>Resume Review</span><span>Cover Letters</span><span>Mock Interviews</span><span>Job Search</span></div></div>
+      </article>
+      <article class="prod rv">
+        <div class="shot"><img src="assets/headshots-crop.png" alt="AI-generated professional headshots" loading="lazy" style="object-position:center 20%"></div>
+        <div class="body"><h3>Headshot OS</h3><p>Professional AI-generated headshots that help learners present themselves confidently in professional settings.</p><div class="feat"><span>AI headshots</span><span>Outfits</span><span>Backgrounds</span><span>LinkedIn ready</span></div></div>
+      </article>
+      <article class="prod soon rv">
+        <div class="shot"><span>Soon.</span></div>
+        <div class="body"><h3>Hiring OS <small>Coming soon</small></h3><p>Employer engagement and opportunity management designed to connect institutions, employers, and prepared talent.</p><div class="feat"><span>Employer engagement</span><span>Opportunities</span><span>Prepared talent</span></div><a class="link" href="employers.html">For employers</a></div>
+      </article>
+      <article class="prod rv">
+        <div class="shot"><img src="assets/dashboard.png" alt="Engage OS dashboard with graduate outcomes" loading="lazy" style="object-position:left top"></div>
+        <div class="body"><h3>Engage OS</h3><p>Graduate engagement and voice AI-powered outcomes tracking that help institutions maintain connections and collect employment and education outcomes.</p><div class="feat"><span>Voice AI check-ins</span><span>Outcomes tracking</span><span>Graduate engagement</span></div></div>
+      </article>
+    </div>
+    <div class="after">
+      <p>Together, these capabilities support a more connected approach to career readiness, employer engagement, and workforce outcomes.</p>
+      <div class="ctas"><a class="btn" href="#questionnaire">Explore a Partnership</a><a class="btn ghost" href="https://writesea.com/request-demo/">Book a Conversation</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Questionnaire: sticky intro left, open underline form right (Typeform / Mailchimp) -->
+<section class="sec ask" id="questionnaire">
+  <div class="wrap grid">
+    <div class="side">
+      <span class="eyebrow">Partnership questionnaire</span>
+      <h2>Let's Explore What We Can <em>Build Together</em></h2>
+      <p>Whether you're a higher education institution, employer, workforce organization, technology provider, government agency, or community partner, we'd like to learn more about your organization and explore opportunities to collaborate.</p>
+      <p>Complete our partnership questionnaire to tell us about your organization, your goals, and the kind of collaboration you're interested in exploring.</p>
+      <ol>
+        <li><i>1</i><div><b>Tell us about your organization</b><span>Your goals and the collaboration you have in mind.</span></div></li>
+        <li><i>2</i><div><b>Our team reviews your submission</b><span>We look at where our work connects.</span></div></li>
+        <li><i>3</i><div><b>We follow up</b><span>To explore potential next steps together.</span></div></li>
+      </ol>
+      <p class="note">Our team will review your submission and follow up to explore potential next steps.</p>
+    </div>
+
+    <div id="pq-form">
+      <form id="pq" novalidate data-endpoint="" aria-describedby="pqErr">
+        <div class="form-intro">
+          <h3>WriteSea Partnership Inquiry</h3>
+          <p><b style="color:var(--ink)">Interested in partnering with WriteSea?</b> We'd love to learn more about your organization, the work you do, and how we might collaborate. Complete the form below to tell us about your goals and the opportunities you'd like to explore.</p>
+        </div>
+        <fieldset>
+          <legend><i>01</i>Contact information</legend>
+          <div class="f"><label for="pq-name">Full name <span class="req">*</span></label><input id="pq-name" name="full_name" autocomplete="name" required><span class="err">Please enter your full name.</span></div>
+          <div class="f"><label for="pq-title">Job title <span class="req">*</span></label><input id="pq-title" name="job_title" autocomplete="organization-title" required><span class="err">Please enter your job title.</span></div>
+          <div class="f"><label for="pq-email">Work email address <span class="req">*</span></label><input id="pq-email" name="work_email" type="email" autocomplete="email" required placeholder="name@organization.org"><span class="err">Please enter a valid work email.</span></div>
+          <div class="f"><label for="pq-phone">Phone number <span class="opt">(optional)</span></label><input id="pq-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </fieldset>
+        <fieldset>
+          <legend><i>02</i>Organization information</legend>
+          <div class="f"><label for="pq-org">Organization name <span class="req">*</span></label><input id="pq-org" name="organization_name" autocomplete="organization" required><span class="err">Please enter your organization's name.</span></div>
+          <div class="f"><label for="pq-site">Organization website <span class="opt">(optional)</span></label><input id="pq-site" name="organization_website" type="url" inputmode="url" placeholder="https://"><span class="err">Please enter a full web address, starting with https://</span></div>
+          <div class="f full"><label for="pq-type">What type of organization do you represent? <span class="req">*</span></label>
+            <select id="pq-type" name="organization_type" required>
+              <option value="">Select one</option>
+              <option>College or University</option>
+              <option>Employer or Hiring Organization</option>
+              <option>Workforce Development Organization</option>
+              <option>Government or Public-Sector Organization</option>
+              <option>Technology Provider</option>
+              <option>Nonprofit or Community Organization</option>
+              <option>Other</option>
+            </select><span class="err">Please choose the type of organization.</span></div>
+          <div class="f full"><label for="pq-where">Where is your organization based? <span class="req">*</span></label><input id="pq-where" name="location" autocomplete="address-level1" required placeholder="City, state or region, country"><span class="err">Please tell us where you're based.</span></div>
+        </fieldset>
+        <fieldset>
+          <legend><i>03</i>Partnership interests</legend>
+          <div class="f full" role="group" aria-labelledby="pq-int-l" data-group="partnership_interests"><span class="lbl" id="pq-int-l">What type of partnership are you interested in exploring? <span class="req">*</span> <span class="opt">Select all that apply.</span></span>
+            <div class="pills">
+              <label><input type="checkbox" name="partnership_interests" value="Employer and Talent Pipeline Partnerships"><span>Employer and Talent Pipeline Partnerships</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Workforce Development Initiatives"><span>Workforce Development Initiatives</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Technology and Integration Partnerships"><span>Technology and Integration Partnerships</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Higher Education and Institutional Collaborations"><span>Higher Education and Institutional Collaborations</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Research, Events, and Thought Leadership"><span>Research, Events, and Thought Leadership</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Community and Nonprofit Collaborations"><span>Community and Nonprofit Collaborations</span></label>
+              <label><input type="checkbox" name="partnership_interests" value="Other"><span>Other</span></label>
+            </div><span class="err">Please choose at least one type of partnership.</span></div>
+          <div class="f full"><label for="pq-goals">What goals or opportunities would you like to explore with WriteSea? <span class="req">*</span></label><textarea id="pq-goals" name="goals" required></textarea><span class="err">Please tell us a little about your goals.</span></div>
+        </fieldset>
+        <fieldset>
+          <legend><i>04</i>Additional information</legend>
+          <div class="f full"><label for="pq-more">Is there anything else you'd like us to know about your organization or potential partnership? <span class="opt">(optional)</span></label><textarea id="pq-more" name="additional_information"></textarea></div>
+        </fieldset>
+        <fieldset>
+          <legend><i>05</i>Consent and submission</legend>
+          <div class="f full"><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by WriteSea regarding my partnership inquiry and understand that my information will be handled in accordance with the <a href="https://writesea.com/policy/" target="_blank" rel="noopener">WriteSea Privacy Policy</a>. <span class="req">*</span></span></label><span class="err">Please agree so our team can contact you.</span></div>
+        </fieldset>
+        <div class="submit"><button class="btn" type="submit">Submit Partnership Inquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><small><span class="req">*</span> Required</small></div>
+        <p class="formerr" id="pqErr" role="alert"></p>
+      </form>
+      <div class="done" role="status" tabindex="-1">
+        <span class="eyebrow">Received</span>
+        <h3>Thank you for your interest in partnering with WriteSea!</h3>
+        <p>We've received your inquiry. Our team will review your submission and be in touch to explore potential opportunities for collaboration.</p>
+        <div class="ctas"><a class="btn" href="https://writesea.com/">Back to WriteSea</a><a class="btn ghost" href="https://writesea.com/blog/">Read the blog</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Close -->
+<section class="sec close" id="demo">
+  <div class="wrap rv">
+    <h2>Better Career Pathways Start With <em>Stronger Partnerships.</em></h2>
+    <p>Let's bring the right organizations, people, and resources together to strengthen career readiness and create more opportunities for learners.</p>
+    <div class="ctas"><a class="btn" href="#questionnaire">Start a Conversation</a><a class="btn ghost" href="https://writesea.com/request-demo/">Book a Meeting With Our Team</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wm">WriteSea</span>
+    <nav><a href="https://writesea.com/">Home</a><a href="employers.html">Employers</a><a href="https://writesea.com/blog/">Blog</a><a href="https://writesea.com/policy/">Privacy Policy</a></nav>
+    <span>© 2026 WriteSea</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* nav border on scroll */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* reveal on scroll */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* partner rows preselect the organisation type */
+  const type = document.getElementById('pq-type');
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { type.value = a.dataset.pick; type.closest('.f').classList.remove('bad'); }));
+
+  /* form */
+  const form = document.getElementById('pq'), err = document.getElementById('pqErr');
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const urlOk = v => !v || /^https?:\/\/\S+\.\S+/.test(v);
+  const check = () => {
+    let bad = [];
+    form.querySelectorAll('.f').forEach(f => {
+      const el = f.querySelector('input:not([type=checkbox]),select,textarea'), box = f.querySelector('.consent input');
+      let ok = true;
+      if (f.dataset.group) ok = !!f.querySelector('input:checked');
+      else if (box) ok = box.checked;
+      else if (el) {
+        const v = el.value.trim();
+        if (el.required && !v) ok = false;
+        else if (el.type === 'email' && v && !emailOk(v)) ok = false;
+        else if (el.type === 'url' && !urlOk(v)) ok = false;
+      }
+      f.classList.toggle('bad', !ok); if (!ok) bad.push(f);
+    });
+    return bad;
+  };
+  form.addEventListener('input', e => { const f = e.target.closest('.f'); if (f && f.classList.contains('bad')) check(); });
+  form.addEventListener('change', e => { const f = e.target.closest('.f'); if (f && f.classList.contains('bad')) check(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = check();
+    if (bad.length) {
+      err.textContent = bad.length === 1 ? 'Please complete the highlighted field.' : `Please complete the ${bad.length} highlighted fields.`;
+      const first = bad[0].querySelector('input,select,textarea'); first && first.focus();
+      return;
+    }
+    err.textContent = '';
+    const data = Object.fromEntries(new FormData(form));
+    data.partnership_interests = [...form.querySelectorAll('[name=partnership_interests]:checked')].map(i => i.value);
+    const url = form.dataset.endpoint;
+    try {
+      if (url) { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
+      else console.info('Partnership inquiry (no endpoint set yet):', data);
+      form.hidden = true; const d = document.querySelector('.done'); d.classList.add('show'); d.focus();
+    } catch { err.textContent = 'Something went wrong sending your inquiry. Please try again.'; }
+  });
+})();
+</script>
+</body>
+</html>
