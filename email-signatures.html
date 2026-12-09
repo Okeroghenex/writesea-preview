@@ -23,6 +23,17 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em;margi
 .panel h2{font-size:15px;font-weight:600;margin:0 0 14px}
 .field{display:grid;gap:6px;margin-bottom:14px}
 .field label{font-size:13px;font-weight:500;color:var(--ink2)}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.hint{font-size:13px;color:var(--soft);margin:-8px 0 16px}
+.sw{position:relative;display:inline-flex;width:40px;height:24px;flex:none;cursor:pointer}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--vsoft);transition:background .15s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(22,21,19,.25);transition:transform .15s}
+.sw input:checked+span{background:var(--violet)}
+.sw input:checked+span::after{transform:translateX(16px)}
+.sw input:focus-visible+span{outline:2px solid var(--violet);outline-offset:2px}
+.field.off input:not([type=checkbox]),.field.off textarea,.field.off .drop{opacity:.45}
+.field.off .lab>label:first-child{color:var(--soft);text-decoration:line-through}
 .field small{font-size:12.5px;color:var(--soft)}
 input[type=text],input[type=email],input[type=url],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s}
 textarea{resize:vertical;min-height:72px}
@@ -59,26 +70,26 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 <header><div class="brand">Write<span>Sea</span> · Email signatures</div><div class="tag">Pick a template, add your details, download.</div></header>
 <main>
 <form class="panel" id="form" autocomplete="on">
-  <h2>Your details</h2>
-  <div class="field">
-    <label>Photo</label>
+  <h2>Your details</h2><p class="hint">Switch off anything you don't want to show. The name always stays.</p>
+  <div class="field" data-f="photo">
+    <div class="lab"><label>Photo</label><label class="sw" title="Show or hide photo"><input type="checkbox" data-sw="photo" checked aria-label="Show photo on the signature"><span></span></label></div>
     <label class="drop" id="drop"><img id="thumb" alt=""><div><b>Upload a headshot</b><span>JPG or PNG, square works best. Drop it here or click.</span></div><input type="file" id="file" accept="image/*"></label>
   </div>
   <div class="field"><label for="name">Full name</label><input type="text" id="name" value="Brandon Mitchell"></div>
   <div class="row2">
-    <div class="field"><label for="role">Role</label><input type="text" id="role" value="CEO"></div>
-    <div class="field"><label for="company">Company</label><input type="text" id="company" value="WriteSea"></div>
+    <div class="field" data-f="role"><div class="lab"><label for="role">Role</label><label class="sw" title="Show or hide role"><input type="checkbox" data-sw="role" checked aria-label="Show role on the signature"><span></span></label></div><input type="text" id="role" value="CEO"></div>
+    <div class="field" data-f="company"><div class="lab"><label for="company">Company</label><label class="sw" title="Show or hide company"><input type="checkbox" data-sw="company" checked aria-label="Show company on the signature"><span></span></label></div><input type="text" id="company" value="WriteSea"></div>
   </div>
-  <div class="field"><label for="desc">Short description</label><textarea id="desc" maxlength="140">Helping universities turn career services into career outcomes.</textarea></div>
-  <div class="field"><label for="email">Email</label><input type="email" id="email" value="brandon@writesea.com"></div>
+  <div class="field" data-f="desc"><div class="lab"><label for="desc">Description</label><label class="sw" title="Show or hide description"><input type="checkbox" data-sw="desc" checked aria-label="Show description on the signature"><span></span></label></div><textarea id="desc" maxlength="140">Helping universities turn career services into career outcomes.</textarea></div>
+  <div class="field" data-f="email"><div class="lab"><label for="email">Email</label><label class="sw" title="Show or hide email"><input type="checkbox" data-sw="email" checked aria-label="Show email on the signature"><span></span></label></div><input type="email" id="email" value="brandon@writesea.com"></div>
   <div class="row2">
-    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" value="+1 (555) 012-3456"></div>
-    <div class="field"><label for="web">Website</label><input type="text" id="web" value="writesea.com"></div>
+    <div class="field" data-f="phone"><div class="lab"><label for="phone">Phone</label><label class="sw" title="Show or hide phone"><input type="checkbox" data-sw="phone" checked aria-label="Show phone on the signature"><span></span></label></div><input type="tel" id="phone" value="+1 (555) 012-3456"></div>
+    <div class="field" data-f="web"><div class="lab"><label for="web">Website</label><label class="sw" title="Show or hide website"><input type="checkbox" data-sw="web" checked aria-label="Show website on the signature"><span></span></label></div><input type="text" id="web" value="writesea.com"></div>
   </div>
-  <div class="field"><label for="li">LinkedIn</label><input type="text" id="li" value="linkedin.com/in/brandonmitchell"><small>Paste your profile link. Leave any field empty to hide it.</small></div>
+  <div class="field" data-f="li"><div class="lab"><label for="li">LinkedIn</label><label class="sw" title="Show or hide linkedin"><input type="checkbox" data-sw="li" checked aria-label="Show linkedin on the signature"><span></span></label></div><input type="text" id="li" value="linkedin.com/in/brandonmitchell"><small>Paste your profile link. Use the switches to hide anything you don't want on the signature.</small></div>
   <details>
     <summary>More options</summary>
-    <div class="field" style="margin-top:10px"><label for="status">Status line (About template)</label><input type="text" id="status" value="replies within a day"></div>
+    <div class="field" data-f="status" style="margin-top:10px"><div class="lab"><label for="status">Status line (About template)</label><label class="sw" title="Show or hide status line"><input type="checkbox" data-sw="status" checked aria-label="Show status line on the signature"><span></span></label></div><input type="text" id="status" value="replies within a day"></div>
     <div class="field"><label for="photoUrl">Hosted photo link (for HTML)</label><input type="url" id="photoUrl" placeholder="https://…/my-photo.png"><small>Gmail and Outlook block photos stored inside the HTML. If you paste a public image link here, the HTML file uses it instead.</small></div>
   </details>
 </form>
@@ -136,7 +147,8 @@ const pretty=v=>(v||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'')
 const liShort=v=>{const p=pretty(v);const m=p.match(/linkedin\.com\/(in|company)\/([^/?#]+)/i);return m?m[1]+'/'+m[2]:p;};
 const tel=v=>'tel:'+(v||'').replace(/[^\d+]/g,'');
 
-function data(){const d={};for(const f of FIELDS)d[f]=$(f).value.trim();return d;}
+const on=f=>{const c=document.querySelector(`[data-sw="${f}"]`);return !c||c.checked;};
+function data(){const d={};for(const f of FIELDS)d[f]=on(f)?$(f).value.trim():'';d.photo=on('photo');return d;}
 
 // shared link styles
 const A=(href,text,color,weight=500,size=14)=>`<a href="${esc(href)}" style="color:${color};text-decoration:none;font-weight:${weight};font-size:${size}px;font-family:${FONT}">${esc(text)}</a>`;
@@ -164,7 +176,7 @@ contact(d,photo){const L=links(d);
   const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(l.href,l.text,l.k==='Email'?C.violet:C.ink,500,15)}</td></tr>`).join('');
   return `<table ${TB} width="600" style="width:600px;background:${C.white};border:1px solid ${C.line};border-radius:24px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:26px 26px 18px">
 <table ${TB} width="100%"><tr>
-<td width="96" valign="middle" style="width:96px;padding-right:20px">${IMG(photo,96,d.name)}</td>
+${photo?`<td width="96" valign="middle" style="width:96px;padding-right:20px">${IMG(photo,96,d.name)}</td>`:''}
 <td valign="middle"><div>${T(d.name,30,C.ink,600,'letter-spacing:-.03em;line-height:1.15')}</div>${roleLine(d,' · ')?`<div style="padding-top:2px">${T(roleLine(d,' · '),14,C.soft,500)}</div>`:''}</td>
 <td valign="middle" align="right"><table ${TB}><tr>${acts}</tr></table></td>
 </tr></table>
@@ -178,7 +190,7 @@ pass(d,photo){const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};cons
   return `<table ${TB} width="600" style="width:600px;border-collapse:separate;font-family:${FONT}"><tr>
 <td valign="top" style="background:${C.violet};border-radius:22px;padding:22px">
 <table ${TB}><tr>
-<td width="112" valign="top" style="width:112px;padding-right:20px">${IMG(photo,112,d.name)}</td>
+${photo?`<td width="112" valign="top" style="width:112px;padding-right:20px">${IMG(photo,112,d.name)}</td>`:''}
 <td valign="top"><div>${T(d.name,27,C.white,600,'letter-spacing:-.03em;line-height:1.15')}</div>${roleLine(d)?`<div style="padding-top:6px">${T(roleLine(d),14,C.vsoft,500)}</div>`:''}${d.desc?`<div style="padding-top:6px">${T(d.desc,14,C.vtint,400,'line-height:1.45')}</div>`:''}</td>
 </tr></table></td>
 <td width="4" style="width:4px;font-size:0;line-height:0">&nbsp;</td>
@@ -190,10 +202,10 @@ pass(d,photo){const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};cons
 // C3 · About
 about(d,photo){const tile={Email:[C.violet,'mail-white'],Phone:[C.sky,'phone-ink'],LinkedIn:[C.vsoft,'linkedin-ink']};const L=links(d).filter(l=>tile[l.k]);
   const status=[roleLine(d),d.status].filter(Boolean).join('  ·  ');
-  const rows=L.map(l=>{const [bg,ic]=tile[l.k];return `<tr><td style="border-top:1px solid ${C.line};padding:12px 0 12px 16px;width:44px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none"><table ${TB}><tr><td width="28" height="28" align="center" valign="middle" style="width:28px;height:28px;background:${bg};border-radius:8px">${ICO(ic,15)}</td></tr></table></a></td><td style="border-top:1px solid ${C.line};padding:12px" valign="middle">${A(l.href,l.text,C.ink,500,15)}</td><td align="right" width="30" style="border-top:1px solid ${C.line};padding:12px 16px 12px 0;width:30px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none">${ICO('arrow-grey',14)}</a></td></tr>`;}).join('');
+  const rows=L.map((l,i)=>{const [bg,ic]=tile[l.k];const bt=(i===0&&!d.desc)?'border-top:0;':'';return `<tr><td style="border-top:1px solid ${C.line};${bt}padding:12px 0 12px 16px;width:44px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none"><table ${TB}><tr><td width="28" height="28" align="center" valign="middle" style="width:28px;height:28px;background:${bg};border-radius:8px">${ICO(ic,15)}</td></tr></table></a></td><td style="border-top:1px solid ${C.line};${bt}padding:12px" valign="middle">${A(l.href,l.text,C.ink,500,15)}</td><td align="right" width="30" style="border-top:1px solid ${C.line};${bt}padding:12px 16px 12px 0;width:30px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none">${ICO('arrow-grey',14)}</a></td></tr>`;}).join('');
   return `<table ${TB} width="600" style="width:600px;background:${C.bone};border:1px solid ${C.line};border-radius:26px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:16px">
 <table ${TB} width="100%"><tr>
-<td width="72" valign="middle" style="width:72px;padding:8px 16px 18px 8px">${IMG(photo,72,d.name)}</td>
+${photo?`<td width="72" valign="middle" style="width:72px;padding:8px 16px 18px 8px">${IMG(photo,72,d.name)}</td>`:''}
 <td valign="middle" style="padding-bottom:10px"><div>${T(d.name,27,C.ink,600,'letter-spacing:-.03em;line-height:1.2')}</div>${status?`<div style="padding-top:4px"><span style="color:#3AAFED;font-size:11px;line-height:1">●</span>&nbsp;${T(status,13,C.soft,400)}</div>`:''}</td>
 </tr></table>
 <table ${TB} width="100%" style="background:${C.white};border-radius:18px;border-collapse:separate">
@@ -202,15 +214,15 @@ ${rows}</table>
 </td></tr></table>`;}
 };
 
-function render(){const d=data();EXPORT=false;$('sig').innerHTML=TEMPLATES[tpl](d,photos[tpl]);}
-function exportHtml(){const d=data();const photo=d.photoUrl||photos[tpl];EXPORT=true;const body=TEMPLATES[tpl](d,photo);EXPORT=false;
+function render(){const d=data();EXPORT=false;$('sig').innerHTML=TEMPLATES[tpl](d,d.photo?photos[tpl]:'');}
+function exportHtml(){const d=data();const photo=d.photo?($('photoUrl').value.trim()||photos[tpl]):'';EXPORT=true;const body=TEMPLATES[tpl](d,photo);EXPORT=false;
   return {body,doc:`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} – email signature</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head>\n<body style="margin:0;padding:24px;background:#ffffff">\n<!-- Email signature: copy everything between these comments -->\n${body}\n<!-- End email signature -->\n</body></html>\n`};}
 const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+tpl;
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400);}
 
 // events
-FIELDS.forEach(f=>$(f).addEventListener('input',()=>{if(f==='name'&&!photoRaw)buildPhotos();render();try{localStorage.setItem('ws-sig',JSON.stringify(data()));}catch(e){}}));
+FIELDS.forEach(f=>$(f).addEventListener('input',()=>{if(f==='name'&&!photoRaw)buildPhotos();render();try{localStorage.setItem('ws-sig',JSON.stringify(Object.fromEntries(FIELDS.map(f=>[f,$(f).value]))));}catch(e){}}));
 document.querySelectorAll('.tpl').forEach(b=>b.addEventListener('click',()=>{tpl=b.dataset.t;document.querySelectorAll('.tpl').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
 function loadFile(f){if(!f||!f.type.startsWith('image/'))return toast('Please choose an image file');const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{photoRaw=i;buildPhotos();render();};i.src=r.result;};r.readAsDataURL(f);}
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
@@ -224,6 +236,11 @@ $('html').addEventListener('click',()=>{save(new Blob([exportHtml().doc],{type:'
 $('copyHtml').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(exportHtml().body);toast('HTML code copied');}catch(e){toast('Copy was blocked by the browser');}});
 $('copySig').addEventListener('click',async()=>{const {body}=exportHtml();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([body],{type:'text/html'}),'text/plain':new Blob([$('sig').innerText],{type:'text/plain'})})]);toast('Signature copied, paste it into your email settings');}catch(e){const r=document.createRange();r.selectNodeContents($('sig'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('Signature copied');}});
 
+function syncSw(){document.querySelectorAll('[data-sw]').forEach(c=>{const fld=c.closest('.field');fld.classList.toggle('off',!c.checked);const inp=c.dataset.sw==='photo'?$('file'):$(c.dataset.sw);if(inp)inp.disabled=!c.checked;});}
+function saveSw(){try{const o={};document.querySelectorAll('[data-sw]').forEach(c=>o[c.dataset.sw]=c.checked);localStorage.setItem('ws-sig-sw',JSON.stringify(o));}catch(e){}}
+document.querySelectorAll('[data-sw]').forEach(c=>c.addEventListener('change',()=>{syncSw();saveSw();render();}));
+try{const sv=JSON.parse(localStorage.getItem('ws-sig-sw')||'null');if(sv)document.querySelectorAll('[data-sw]').forEach(c=>{if(sv[c.dataset.sw]!=null)c.checked=sv[c.dataset.sw];});}catch(e){}
+syncSw();
 try{const saved=JSON.parse(localStorage.getItem('ws-sig')||'null');if(saved)for(const f of FIELDS)if(saved[f]!=null)$(f).value=saved[f];}catch(e){}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildPhotos();render();});
 buildPhotos();render();
