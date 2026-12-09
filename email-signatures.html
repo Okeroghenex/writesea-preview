@@ -51,6 +51,10 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 .tpl b{display:block;font-size:14px;font-weight:600}.tpl span{font-size:12.5px;color:var(--soft)}
 .tpl[aria-pressed=true]{border-color:var(--violet);background:var(--vtint)}
 .tpl:focus-visible,.btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.themes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.tlabel{font-size:13px;font-weight:500;color:var(--ink2);margin-right:4px}
+.sw-c{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.sw-c i{width:18px;height:18px;border-radius:50%;display:inline-block;margin-right:-4px;border:2px solid #fff}.sw-c i+i{margin-right:4px}
+.sw-c[aria-pressed=true]{border-color:var(--ink)}.sw-c:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .canvas{background:var(--vtint);border-radius:22px;padding:clamp(16px,3vw,40px);overflow-x:auto}
 .canvas .inner{width:max-content;margin:0 auto;background:transparent}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -97,11 +101,15 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 <section class="stage">
   <div>
     <h1>Make your email signature</h1>
-    <p class="lede">Three templates in the WriteSea style. Download a PNG to paste anywhere, or HTML with clickable email, phone, website and LinkedIn links for Gmail, Outlook and your CRM.</p>
+    <p class="lede">Three templates in the WriteSea style, in violet or sky blue. Download a PNG to paste anywhere, or HTML with clickable email, phone, website and LinkedIn links for Gmail, Outlook and your CRM.</p>
+  </div>
+  <div class="themes" role="group" aria-label="Colour"><span class="tlabel">Colour</span>
+    <button class="sw-c" type="button" data-theme="violet" aria-pressed="true"><i style="background:#563BDB"></i><i style="background:#DDD8F8"></i>Violet</button>
+    <button class="sw-c" type="button" data-theme="sky" aria-pressed="false"><i style="background:#3AAFED"></i><i style="background:#C6E7F9"></i>Sky blue</button>
   </div>
   <div class="tpls" role="group" aria-label="Template">
     <button class="tpl" type="button" data-t="contact" aria-pressed="true"><b>Contact sheet</b><span>Big name, quick actions, detail table</span></button>
-    <button class="tpl" type="button" data-t="pass" aria-pressed="false"><b>Pass</b><span>Violet card with a sky contact stub</span></button>
+    <button class="tpl" type="button" data-t="pass" aria-pressed="false"><b>Pass</b><span>Colour card with a contact stub</span></button>
     <button class="tpl" type="button" data-t="about" aria-pressed="false"><b>About</b><span>Status line and icon link rows</span></button>
   </div>
   <div class="canvas"><div class="inner" id="sig"></div></div>
@@ -126,7 +134,11 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 const $=id=>document.getElementById(id);
 const FIELDS=['name','role','company','desc','email','phone','web','li','status','photoUrl'];
 const FONT="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
-const C={ink:'#161513',ink2:'#55524C',soft:'#8B877F',violet:'#563BDB',vsoft:'#DDD8F8',vtint:'#EEEAFB',sky:'#B0DFF8',skysoft:'#D8EFFB',bone:'#F7F5FD',line:'#DDD8F8',white:'#FFFFFF'};
+const THEMES={
+ violet:{label:'Violet',violet:'#563BDB',link:'#563BDB',vsoft:'#DDD8F8',vtint:'#EEEAFB',sky:'#B0DFF8',skysoft:'#D8EFFB',bone:'#F7F5FD',line:'#DDD8F8',onP:'#FFFFFF',onPsub:'#DDD8F8',onPdesc:'#EEEAFB',dot:'#3AAFED'},
+ sky:{label:'Sky blue',violet:'#3AAFED',link:'#1E87C2',vsoft:'#C6E7F9',vtint:'#E3F4FD',sky:'#B0DFF8',skysoft:'#E3F4FD',bone:'#F3FAFE',line:'#CDEBFA',onP:'#FFFFFF',onPsub:'#FFFFFF',onPdesc:'#FFFFFF',dot:'#1E87C2'}};
+const C={ink:'#161513',ink2:'#55524C',soft:'#8B877F',white:'#FFFFFF',...THEMES.violet};
+let theme='violet';
 let tpl='contact', photoRaw=null;
 const photos={}; // shaped data URLs per template
 
@@ -173,7 +185,7 @@ const TEMPLATES={
 contact(d,photo){const L=links(d);
   const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};
   const acts=L.filter(l=>ic[l.k]).map(l=>`<td style="padding-left:8px"><a href="${esc(l.href)}" title="${l.k}" aria-label="${l.k}" style="text-decoration:none"><table ${TB}><tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;background:${C.bone};border-radius:12px">${ICO(ic[l.k],18)}</td></tr></table></a></td>`).join('');
-  const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(l.href,l.text,l.k==='Email'?C.violet:C.ink,500,15)}</td></tr>`).join('');
+  const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(l.href,l.text,l.k==='Email'?C.link:C.ink,500,15)}</td></tr>`).join('');
   return `<table ${TB} width="600" style="width:600px;background:${C.white};border:1px solid ${C.line};border-radius:24px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:26px 26px 18px">
 <table ${TB} width="100%"><tr>
 ${photo?`<td width="96" valign="middle" style="width:96px;padding-right:20px">${IMG(photo,96,d.name)}</td>`:''}
@@ -191,7 +203,7 @@ pass(d,photo){const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};cons
 <td valign="top" style="background:${C.violet};border-radius:22px;padding:22px">
 <table ${TB}><tr>
 ${photo?`<td width="112" valign="top" style="width:112px;padding-right:20px">${IMG(photo,112,d.name)}</td>`:''}
-<td valign="top"><div>${T(d.name,27,C.white,600,'letter-spacing:-.03em;line-height:1.15')}</div>${roleLine(d)?`<div style="padding-top:6px">${T(roleLine(d),14,C.vsoft,500)}</div>`:''}${d.desc?`<div style="padding-top:6px">${T(d.desc,14,C.vtint,400,'line-height:1.45')}</div>`:''}</td>
+<td valign="top"><div>${T(d.name,27,C.onP,600,'letter-spacing:-.03em;line-height:1.15')}</div>${roleLine(d)?`<div style="padding-top:6px">${T(roleLine(d),14,C.onPsub,500)}</div>`:''}${d.desc?`<div style="padding-top:6px">${T(d.desc,14,C.onPdesc,400,'line-height:1.45')}</div>`:''}</td>
 </tr></table></td>
 <td width="4" style="width:4px;font-size:0;line-height:0">&nbsp;</td>
 <td width="196" valign="top" style="width:196px;background:${C.skysoft};border-radius:22px;padding:22px 18px">
@@ -206,7 +218,7 @@ about(d,photo){const tile={Email:[C.violet,'mail-white'],Phone:[C.sky,'phone-ink
   return `<table ${TB} width="600" style="width:600px;background:${C.bone};border:1px solid ${C.line};border-radius:26px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:16px">
 <table ${TB} width="100%"><tr>
 ${photo?`<td width="72" valign="middle" style="width:72px;padding:8px 16px 18px 8px">${IMG(photo,72,d.name)}</td>`:''}
-<td valign="middle" style="padding-bottom:10px"><div>${T(d.name,27,C.ink,600,'letter-spacing:-.03em;line-height:1.2')}</div>${status?`<div style="padding-top:4px"><span style="color:#3AAFED;font-size:11px;line-height:1">●</span>&nbsp;${T(status,13,C.soft,400)}</div>`:''}</td>
+<td valign="middle" style="padding-bottom:10px"><div>${T(d.name,27,C.ink,600,'letter-spacing:-.03em;line-height:1.2')}</div>${status?`<div style="padding-top:4px"><span style="color:${C.dot};font-size:11px;line-height:1">●</span>&nbsp;${T(status,13,C.soft,400)}</div>`:''}</td>
 </tr></table>
 <table ${TB} width="100%" style="background:${C.white};border-radius:18px;border-collapse:separate">
 ${d.desc?`<tr><td colspan="3" style="padding:14px 16px">${T(d.desc,15,'#989898',500,'line-height:1.4')}</td></tr>`:''}
@@ -217,7 +229,7 @@ ${rows}</table>
 function render(){const d=data();EXPORT=false;$('sig').innerHTML=TEMPLATES[tpl](d,d.photo?photos[tpl]:'');}
 function exportHtml(){const d=data();const photo=d.photo?($('photoUrl').value.trim()||photos[tpl]):'';EXPORT=true;const body=TEMPLATES[tpl](d,photo);EXPORT=false;
   return {body,doc:`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} – email signature</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head>\n<body style="margin:0;padding:24px;background:#ffffff">\n<!-- Email signature: copy everything between these comments -->\n${body}\n<!-- End email signature -->\n</body></html>\n`};}
-const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+tpl;
+const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+tpl+'-'+theme;
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400);}
 
@@ -236,6 +248,8 @@ $('html').addEventListener('click',()=>{save(new Blob([exportHtml().doc],{type:'
 $('copyHtml').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(exportHtml().body);toast('HTML code copied');}catch(e){toast('Copy was blocked by the browser');}});
 $('copySig').addEventListener('click',async()=>{const {body}=exportHtml();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([body],{type:'text/html'}),'text/plain':new Blob([$('sig').innerText],{type:'text/plain'})})]);toast('Signature copied, paste it into your email settings');}catch(e){const r=document.createRange();r.selectNodeContents($('sig'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('Signature copied');}});
 
+function setTheme(t,save=true){if(!THEMES[t])return;theme=t;Object.assign(C,THEMES[t]);document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t));document.querySelector('.canvas').style.background=C.vtint;if(!photoRaw)buildPhotos();if(save){try{localStorage.setItem('ws-sig-theme',t);}catch(e){}}render();}
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
 function syncSw(){document.querySelectorAll('[data-sw]').forEach(c=>{const fld=c.closest('.field');fld.classList.toggle('off',!c.checked);const inp=c.dataset.sw==='photo'?$('file'):$(c.dataset.sw);if(inp)inp.disabled=!c.checked;});}
 function saveSw(){try{const o={};document.querySelectorAll('[data-sw]').forEach(c=>o[c.dataset.sw]=c.checked);localStorage.setItem('ws-sig-sw',JSON.stringify(o));}catch(e){}}
 document.querySelectorAll('[data-sw]').forEach(c=>c.addEventListener('change',()=>{syncSw();saveSw();render();}));
@@ -244,6 +258,7 @@ syncSw();
 try{const saved=JSON.parse(localStorage.getItem('ws-sig')||'null');if(saved)for(const f of FIELDS)if(saved[f]!=null)$(f).value=saved[f];}catch(e){}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildPhotos();render();});
 buildPhotos();render();
+try{const th=localStorage.getItem('ws-sig-theme');if(th)setTheme(th,false);}catch(e){}
 }
 </script>
 </body>
