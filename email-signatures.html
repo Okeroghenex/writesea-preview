@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WriteSea Email Signatures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Employers design system: ink #161513, violet #563BDB, soft violet #DDD8F8, sky #B0DFF8 / #D8EFFB, bone #F7F5FD. Flat colour, no gradients. */
+:root{--ink:#161513;--ink2:#55524C;--soft:#8B877F;--violet:#563BDB;--violet2:#7862E2;--vsoft:#DDD8F8;--vtint:#EEEAFB;--sky:#B0DFF8;--skysoft:#D8EFFB;--bone:#F7F5FD;--line:#DDD8F8;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.5 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(4vw,16px);border-bottom:1px solid var(--line);background:#fff}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.02em}.brand span{color:var(--violet)}
+.tag{font-size:13px;color:var(--soft)}
+main{max-width:1280px;margin:0 auto;padding:32px max(4vw,16px) 64px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;align-items:start}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px;font-weight:600}
+.lede{color:var(--ink2);margin:0 0 24px;max-width:60ch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h2{font-size:15px;font-weight:600;margin:0 0 14px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:500;color:var(--ink2)}
+.field small{font-size:12.5px;color:var(--soft)}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s}
+textarea{resize:vertical;min-height:72px}
+input:focus,textarea:focus{border-color:var(--violet);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--vsoft);border-radius:14px;background:var(--bone);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--violet)}
+.drop img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--vsoft);flex:none}
+.drop b{display:block;font-size:14px;font-weight:600}.drop span{font-size:12.5px;color:var(--soft)}
+.drop input{display:none}
+details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet);font-weight:500;padding:6px 0}
+.stage{display:grid;gap:18px}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tpl{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:44px}
+.tpl b{display:block;font-size:14px;font-weight:600}.tpl span{font-size:12.5px;color:var(--soft)}
+.tpl[aria-pressed=true]{border-color:var(--violet);background:var(--vtint)}
+.tpl:focus-visible,.btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.canvas{background:var(--vtint);border-radius:22px;padding:clamp(16px,3vw,40px);overflow-x:auto}
+.canvas .inner{width:max-content;margin:0 auto;background:transparent}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:500;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;border:1.5px solid var(--violet);background:#fff;color:var(--violet);display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--violet);color:#fff}
+.btn:hover{background:var(--violet2);border-color:var(--violet2);color:#fff}
+.note{font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.note b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+@media(max-width:560px){.tpls{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">Write<span>Sea</span> · Email signatures</div><div class="tag">Pick a template, add your details, download.</div></header>
+<main>
+<form class="panel" id="form" autocomplete="on">
+  <h2>Your details</h2>
+  <div class="field">
+    <label>Photo</label>
+    <label class="drop" id="drop"><img id="thumb" alt=""><div><b>Upload a headshot</b><span>JPG or PNG, square works best. Drop it here or click.</span></div><input type="file" id="file" accept="image/*"></label>
+  </div>
+  <div class="field"><label for="name">Full name</label><input type="text" id="name" value="Brandon Mitchell"></div>
+  <div class="row2">
+    <div class="field"><label for="role">Role</label><input type="text" id="role" value="CEO"></div>
+    <div class="field"><label for="company">Company</label><input type="text" id="company" value="WriteSea"></div>
+  </div>
+  <div class="field"><label for="desc">Short description</label><textarea id="desc" maxlength="140">Helping universities turn career services into career outcomes.</textarea></div>
+  <div class="field"><label for="email">Email</label><input type="email" id="email" value="brandon@writesea.com"></div>
+  <div class="row2">
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" value="+1 (555) 012-3456"></div>
+    <div class="field"><label for="web">Website</label><input type="text" id="web" value="writesea.com"></div>
+  </div>
+  <div class="field"><label for="li">LinkedIn</label><input type="text" id="li" value="linkedin.com/in/brandonmitchell"><small>Paste your profile link. Leave any field empty to hide it.</small></div>
+  <details>
+    <summary>More options</summary>
+    <div class="field" style="margin-top:10px"><label for="status">Status line (About template)</label><input type="text" id="status" value="Replies within a day"></div>
+    <div class="field"><label for="photoUrl">Hosted photo link (for HTML)</label><input type="url" id="photoUrl" placeholder="https://…/my-photo.png"><small>Gmail and Outlook block photos stored inside the HTML. If you paste a public image link here, the HTML file uses it instead.</small></div>
+  </details>
+</form>
+
+<section class="stage">
+  <div>
+    <h1>Make your email signature</h1>
+    <p class="lede">Three templates in the WriteSea style. Download a PNG to paste anywhere, or HTML with clickable email, phone, website and LinkedIn links for Gmail, Outlook and your CRM.</p>
+  </div>
+  <div class="tpls" role="group" aria-label="Template">
+    <button class="tpl" type="button" data-t="contact" aria-pressed="true"><b>Contact sheet</b><span>Name, quick actions, detail table</span></button>
+    <button class="tpl" type="button" data-t="pass" aria-pressed="false"><b>Pass</b><span>Violet ticket with a contact stub</span></button>
+    <button class="tpl" type="button" data-t="about" aria-pressed="false"><b>About</b><span>Status line and link rows</span></button>
+  </div>
+  <div class="canvas"><div class="inner" id="sig"></div></div>
+  <div class="actions">
+    <button class="btn primary" type="button" id="png">Download PNG</button>
+    <button class="btn" type="button" id="html">Download HTML</button>
+    <button class="btn" type="button" id="copySig">Copy signature</button>
+    <button class="btn" type="button" id="copyHtml">Copy HTML code</button>
+  </div>
+  <div class="note"><b>How to use it.</b> <b>Gmail:</b> press Copy signature, then paste into Settings → Signature. <b>Outlook / Apple Mail:</b> paste the same way, or open the HTML file in a browser, select all, copy and paste. <b>CRMs (HubSpot, Salesforce…):</b> use Copy HTML code and paste it into the signature's source or HTML box. The PNG is a single image, so its links won't be clickable.</div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>/* html-to-image 1.11.11, MIT */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).htmlToImage={})}(this,(function(t){"use strict";function e(t,e,n,r){return new(n||(n=Promise))((function(i,o){function u(t){try{a(r.next(t))}catch(t){o(t)}}function c(t){try{a(r.throw(t))}catch(t){o(t)}}function a(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(u,c)}a((r=r.apply(t,e||[])).next())}))}function n(t,e){var n,r,i,o,u={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:c(0),throw:c(1),return:c(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function c(c){return function(a){return function(c){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,c[0]&&(u=0)),u;)try{if(n=1,r&&(i=2&c[0]?r.return:c[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,c[1])).done)return i;switch(r=0,i&&(c=[2&c[0],i.value]),c[0]){case 0:case 1:i=c;break;case 4:return u.label++,{value:c[1],done:!1};case 5:u.label++,r=c[1],c=[0];continue;case 7:c=u.ops.pop(),u.trys.pop();continue;default:if(!(i=u.trys,(i=i.length>0&&i[i.length-1])||6!==c[0]&&2!==c[0])){u=0;continue}if(3===c[0]&&(!i||c[1]>i[0]&&c[1]<i[3])){u.label=c[1];break}if(6===c[0]&&u.label<i[1]){u.label=i[1],i=c;break}if(i&&u.label<i[2]){u.label=i[2],u.ops.push(c);break}i[2]&&u.ops.pop(),u.trys.pop();continue}c=e.call(t,u)}catch(t){c=[6,t],r=0}finally{n=i=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,a])}}}var r,i=(r=0,function(){return r+=1,"u".concat("0000".concat((Math.random()*Math.pow(36,4)<<0).toString(36)).slice(-4)).concat(r)});function o(t){for(var e=[],n=0,r=t.length;n<r;n++)e.push(t[n]);return e}function u(t,e){var n=(t.ownerDocument.defaultView||window).getComputedStyle(t).getPropertyValue(e);return n?parseFloat(n.replace("px","")):0}function c(t,e){void 0===e&&(e={});var n,r,i,o=e.width||(r=u(n=t,"border-left-width"),i=u(n,"border-right-width"),n.clientWidth+r+i),c=e.height||function(t){var e=u(t,"border-top-width"),n=u(t,"border-bottom-width");return t.clientHeight+e+n}(t);return{width:o,height:c}}var a=16384;function s(t,e){return void 0===e&&(e={}),t.toBlob?new Promise((function(n){t.toBlob(n,e.type?e.type:"image/png",e.quality?e.quality:1)})):new Promise((function(n){for(var r=window.atob(t.toDataURL(e.type?e.type:void 0,e.quality?e.quality:void 0).split(",")[1]),i=r.length,o=new Uint8Array(i),u=0;u<i;u+=1)o[u]=r.charCodeAt(u);n(new Blob([o],{type:e.type?e.type:"image/png"}))}))}function l(t){return new Promise((function(e,n){var r=new Image;r.decode=function(){return e(r)},r.onload=function(){return e(r)},r.onerror=n,r.crossOrigin="anonymous",r.decoding="async",r.src=t}))}function f(t){return e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Promise.resolve().then((function(){return(new XMLSerializer).serializeToString(t)})).then(encodeURIComponent).then((function(t){return"data:image/svg+xml;charset=utf-8,".concat(t)}))]}))}))}function h(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u;return n(this,(function(n){return e="http://www.w3.org/2000/svg",o=document.createElementNS(e,"svg"),u=document.createElementNS(e,"foreignObject"),o.setAttribute("width","".concat(r)),o.setAttribute("height","".concat(i)),o.setAttribute("viewBox","0 0 ".concat(r," ").concat(i)),u.setAttribute("width","100%"),u.setAttribute("height","100%"),u.setAttribute("x","0"),u.setAttribute("y","0"),u.setAttribute("externalResourcesRequired","true"),o.appendChild(u),u.appendChild(t),[2,f(o)]}))}))}var d=function(t,e){if(t instanceof e)return!0;var n=Object.getPrototypeOf(t);return null!==n&&(n.constructor.name===e.name||d(n,e))};function v(t,e,n){var r=".".concat(t,":").concat(e),i=n.cssText?function(t){var e=t.getPropertyValue("content");return"".concat(t.cssText," content: '").concat(e.replace(/'|"/g,""),"';")}(n):function(t){return o(t).map((function(e){var n=t.getPropertyValue(e),r=t.getPropertyPriority(e);return"".concat(e,": ").concat(n).concat(r?" !important":"",";")})).join(" ")}(n);return document.createTextNode("".concat(r,"{").concat(i,"}"))}function p(t,e,n){var r=window.getComputedStyle(t,n),o=r.getPropertyValue("content");if(""!==o&&"none"!==o){var u=i();try{e.className="".concat(e.className," ").concat(u)}catch(t){return}var c=document.createElement("style");c.appendChild(v(u,n,r)),e.appendChild(c)}}var g="application/font-woff",m="image/jpeg",w={woff:g,woff2:g,ttf:"application/font-truetype",eot:"application/vnd.ms-fontobject",png:"image/png",jpg:m,jpeg:m,gif:"image/gif",tiff:"image/tiff",svg:"image/svg+xml",webp:"image/webp"};function b(t){var e=function(t){var e=/\.([^./]*?)$/g.exec(t);return e?e[1]:""}(t).toLowerCase();return w[e]||""}function y(t){return-1!==t.search(/^(data:)/)}function x(t,e){return"data:".concat(e,";base64,").concat(t)}function S(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){switch(n.label){case 0:return[4,fetch(t,r)];case 1:if(404===(e=n.sent()).status)throw new Error('Resource "'.concat(e.url,'" not found'));return[4,e.blob()];case 2:return o=n.sent(),[2,new Promise((function(t,n){var r=new FileReader;r.onerror=n,r.onloadend=function(){try{t(i({res:e,result:r.result}))}catch(t){n(t)}},r.readAsDataURL(o)}))]}}))}))}var E={};function C(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u,c,a;return n(this,(function(n){switch(n.label){case 0:if(e=function(t,e,n){var r=t.replace(/\?.*/,"");return n&&(r=t),/ttf|otf|eot|woff2?/i.test(r)&&(r=r.replace(/.*\//,"")),e?"[".concat(e,"]").concat(r):r}(t,r,i.includeQueryParams),null!=E[e])return[2,E[e]];i.cacheBust&&(t+=(/\?/.test(t)?"&":"?")+(new Date).getTime()),n.label=1;case 1:return n.trys.push([1,3,,4]),[4,S(t,i.fetchRequestInit,(function(t){var e=t.res,n=t.result;return r||(r=e.headers.get("Content-Type")||""),function(t){return t.split(/,/)[1]}(n)}))];case 2:return u=n.sent(),o=x(u,r),[3,4];case 3:return c=n.sent(),o=i.imagePlaceholder||"",a="Failed to fetch resource: ".concat(t),c&&(a="string"==typeof c?c:c.message),a&&console.warn(a),[3,4];case 4:return E[e]=o,[2,o]}}))}))}function P(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){return"data:,"===(e=t.toDataURL())?[2,t.cloneNode(!1)]:[2,l(e)]}))}))}function R(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return t.currentSrc?(e=document.createElement("canvas"),i=e.getContext("2d"),e.width=t.clientWidth,e.height=t.clientHeight,null==i||i.drawImage(t,0,0,e.width,e.height),[2,l(e.toDataURL())]):(o=t.poster,u=b(o),[4,C(o,u,r)]);case 1:return[2,l(n.sent())]}}))}))}function T(t){var r;return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return e.trys.push([0,3,,4]),(null===(r=null==t?void 0:t.contentDocument)||void 0===r?void 0:r.body)?[4,L(t.contentDocument.body,{},!0)]:[3,2];case 1:return[2,e.sent()];case 2:return[3,4];case 3:return e.sent(),[3,4];case 4:return[2,t.cloneNode(!1)]}}))}))}function A(t,e){return d(e,Element)&&(function(t,e){var n=e.style;if(n){var r=window.getComputedStyle(t);r.cssText?(n.cssText=r.cssText,n.transformOrigin=r.transformOrigin):o(r).forEach((function(i){var o=r.getPropertyValue(i);if("font-size"===i&&o.endsWith("px")){var u=Math.floor(parseFloat(o.substring(0,o.length-2)))-.1;o="".concat(u,"px")}d(t,HTMLIFrameElement)&&"display"===i&&"inline"===o&&(o="block"),"d"===i&&e.getAttribute("d")&&(o="path(".concat(e.getAttribute("d"),")")),n.setProperty(i,o,r.getPropertyPriority(i))}))}}(t,e),function(t,e){p(t,e,":before"),p(t,e,":after")}(t,e),function(t,e){d(t,HTMLTextAreaElement)&&(e.innerHTML=t.value),d(t,HTMLInputElement)&&e.setAttribute("value",t.value)}(t,e),function(t,e){if(d(t,HTMLSelectElement)){var n=e,r=Array.from(n.children).find((function(e){return t.value===e.getAttribute("value")}));r&&r.setAttribute("selected","")}}(t,e)),e}function L(t,r,i){return e(this,void 0,void 0,(function(){return n(this,(function(u){return i||!r.filter||r.filter(t)?[2,Promise.resolve(t).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){return d(t,HTMLCanvasElement)?[2,P(t)]:d(t,HTMLVideoElement)?[2,R(t,r)]:d(t,HTMLIFrameElement)?[2,T(t)]:[2,t.cloneNode(!1)]}))}))}(t,r)})).then((function(i){return function(t,r,i){var u,c;return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return e=[],0===(e=null!=(a=t).tagName&&"SLOT"===a.tagName.toUpperCase()&&t.assignedNodes?o(t.assignedNodes()):d(t,HTMLIFrameElement)&&(null===(u=t.contentDocument)||void 0===u?void 0:u.body)?o(t.contentDocument.body.childNodes):o((null!==(c=t.shadowRoot)&&void 0!==c?c:t).childNodes)).length||d(t,HTMLVideoElement)?[2,r]:[4,e.reduce((function(t,e){return t.then((function(){return L(e,i)})).then((function(t){t&&r.appendChild(t)}))}),Promise.resolve())];case 1:return n.sent(),[2,r]}var a}))}))}(t,i,r)})).then((function(e){return A(t,e)})).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c,a,s,l,f,h,d,v,p;return n(this,(function(n){switch(n.label){case 0:if(0===(e=t.querySelectorAll?t.querySelectorAll("use"):[]).length)return[2,t];i={},p=0,n.label=1;case 1:return p<e.length?(o=e[p],(u=o.getAttribute("xlink:href"))?(c=t.querySelector(u),a=document.querySelector(u),c||!a||i[u]?[3,3]:(s=i,l=u,[4,L(a,r,!0)])):[3,3]):[3,4];case 2:s[l]=n.sent(),n.label=3;case 3:return p++,[3,1];case 4:if((f=Object.values(i)).length){for(h="http://www.w3.org/1999/xhtml",(d=document.createElementNS(h,"svg")).setAttribute("xmlns",h),d.style.position="absolute",d.style.width="0",d.style.height="0",d.style.overflow="hidden",d.style.display="none",v=document.createElementNS(h,"defs"),d.appendChild(v),p=0;p<f.length;p++)v.appendChild(f[p]);t.appendChild(d)}return[2,t]}}))}))}(t,r)}))]:[2,null]}))}))}var N=/url\((['"]?)([^'"]+?)\1\)/g,k=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,I=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function D(t,r,i,o,u){return e(this,void 0,void 0,(function(){var e,c,a,s;return n(this,(function(n){switch(n.label){case 0:return n.trys.push([0,5,,6]),e=i?function(t,e){if(t.match(/^[a-z]+:\/\//i))return t;if(t.match(/^\/\//))return window.location.protocol+t;if(t.match(/^[a-z]+:/i))return t;var n=document.implementation.createHTMLDocument(),r=n.createElement("base"),i=n.createElement("a");return n.head.appendChild(r),n.body.appendChild(i),e&&(r.href=e),i.href=t,i.href}(r,i):r,c=b(r),a=void 0,u?[4,u(e)]:[3,2];case 1:return s=n.sent(),a=x(s,c),[3,4];case 2:return[4,C(e,c,o)];case 3:a=n.sent(),n.label=4;case 4:return[2,t.replace((l=r,f=l.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1"),new RegExp("(url\\(['\"]?)(".concat(f,")(['\"]?\\))"),"g")),"$1".concat(a,"$3"))];case 5:return n.sent(),[3,6];case 6:return[2,t]}var l,f}))}))}function M(t){return-1!==t.search(N)}function H(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){return M(t)?(e=function(t,e){var n=e.preferredFontFormat;return n?t.replace(I,(function(t){for(;;){var e=k.exec(t)||[],r=e[0],i=e[2];if(!i)return"";if(i===n)return"src: ".concat(r,";")}})):t}(t,i),o=function(t){var e=[];return t.replace(N,(function(t,n,r){return e.push(r),t})),e.filter((function(t){return!y(t)}))}(e),[2,o.reduce((function(t,e){return t.then((function(t){return D(t,e,r,i)}))}),Promise.resolve(e))]):[2,t]}))}))}function V(t,r,i){var o;return e(this,void 0,void 0,(function(){var e,u;return n(this,(function(n){switch(n.label){case 0:return(e=null===(o=r.style)||void 0===o?void 0:o.getPropertyValue(t))?[4,H(e,null,i)]:[3,2];case 1:return u=n.sent(),r.style.setProperty(t,u,r.style.getPropertyPriority(t)),[2,!0];case 2:return[2,!1]}}))}))}function F(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,V("background",t,r)];case 1:return e.sent()?[3,3]:[4,V("background-image",t,r)];case 2:e.sent(),e.label=3;case 3:return[4,V("mask",t,r)];case 4:return e.sent()?[3,6]:[4,V("mask-image",t,r)];case 5:e.sent(),e.label=6;case 6:return[2]}}))}))}function j(t,r){return e(this,void 0,void 0,(function(){var e,i,o;return n(this,(function(n){switch(n.label){case 0:return(e=d(t,HTMLImageElement))&&!y(t.src)||d(t,SVGImageElement)&&!y(t.href.baseVal)?[4,C(i=e?t.src:t.href.baseVal,b(i),r)]:[2];case 1:return o=n.sent(),[4,new Promise((function(n,r){t.onload=n,t.onerror=r;var i=t;i.decode&&(i.decode=n),"lazy"===i.loading&&(i.loading="eager"),e?(t.srcset="",t.src=o):t.href.baseVal=o}))];case 2:return n.sent(),[2]}}))}))}function q(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return e=o(t.childNodes),i=e.map((function(t){return U(t,r)})),[4,Promise.all(i).then((function(){return t}))];case 1:return n.sent(),[2]}}))}))}function U(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return d(t,Element)?[4,F(t,r)]:[3,4];case 1:return e.sent(),[4,j(t,r)];case 2:return e.sent(),[4,q(t,r)];case 3:e.sent(),e.label=4;case 4:return[2]}}))}))}var O={};function B(t){return e(this,void 0,void 0,(function(){var e,r;return n(this,(function(n){switch(n.label){case 0:return null!=(e=O[t])?[2,e]:[4,fetch(t)];case 1:return[4,n.sent().text()];case 2:return r=n.sent(),e={url:t,cssText:r},O[t]=e,[2,e]}}))}))}function z(t,r){return e(this,void 0,void 0,(function(){var i,o,u,c,a=this;return n(this,(function(s){return i=t.cssText,o=/url\(["']?([^"')]+)["']?\)/g,u=i.match(/url\([^)]+\)/g)||[],c=u.map((function(u){return e(a,void 0,void 0,(function(){var e;return n(this,(function(n){return(e=u.replace(o,"$1")).startsWith("https://")||(e=new URL(e,t.url).href),[2,S(e,r.fetchRequestInit,(function(t){var e=t.result;return i=i.replace(u,"url(".concat(e,")")),[u,e]}))]}))}))})),[2,Promise.all(c).then((function(){return i}))]}))}))}function W(t){if(null==t)return[];for(var e=[],n=t.replace(/(\/\*[\s\S]*?\*\/)/gi,""),r=new RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){if(null===(u=r.exec(n)))break;e.push(u[0])}n=n.replace(r,"");for(var i=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi,o=new RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){var u;if(null===(u=i.exec(n))){if(null===(u=o.exec(n)))break;i.lastIndex=o.lastIndex}else o.lastIndex=i.lastIndex;e.push(u[0])}return e}function $(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){return e=[],i=[],t.forEach((function(e){if("cssRules"in e)try{o(e.cssRules||[]).forEach((function(t,n){if(t.type===CSSRule.IMPORT_RULE){var o=n+1,u=B(t.href).then((function(t){return z(t,r)})).then((function(t){return W(t).forEach((function(t){try{e.insertRule(t,t.startsWith("@import")?o+=1:e.cssRules.length)}catch(e){console.error("Error inserting rule from remote css",{rule:t,error:e})}}))})).catch((function(t){console.error("Error loading remote css",t.toString())}));i.push(u)}}))}catch(o){var n=t.find((function(t){return null==t.href}))||document.styleSheets[0];null!=e.href&&i.push(B(e.href).then((function(t){return z(t,r)})).then((function(t){return W(t).forEach((function(t){n.insertRule(t,e.cssRules.length)}))})).catch((function(t){console.error("Error loading remote stylesheet",t)}))),console.error("Error inlining remote css file",o)}})),[2,Promise.all(i).then((function(){return t.forEach((function(t){if("cssRules"in t)try{o(t.cssRules||[]).forEach((function(t){e.push(t)}))}catch(e){console.error("Error while reading CSS rules from ".concat(t.href),e)}})),e}))]}))}))}function _(t){return t.filter((function(t){return t.type===CSSRule.FONT_FACE_RULE})).filter((function(t){return M(t.style.getPropertyValue("src"))}))}function G(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:if(null==t.ownerDocument)throw new Error("Provided element is not within a Document");return[4,$(o(t.ownerDocument.styleSheets),r)];case 1:return[2,_(e.sent())]}}))}))}function J(t,r){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return[4,G(t,r)];case 1:return e=n.sent(),[4,Promise.all(e.map((function(t){var e=t.parentStyleSheet?t.parentStyleSheet.href:null;return H(t.cssText,e,r)})))];case 2:return[2,n.sent().join("\n")]}}))}))}function Q(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c;return n(this,(function(n){switch(n.label){case 0:return null==r.fontEmbedCSS?[3,1]:(i=r.fontEmbedCSS,[3,5]);case 1:return r.skipFonts?(o=null,[3,4]):[3,2];case 2:return[4,J(t,r)];case 3:o=n.sent(),n.label=4;case 4:i=o,n.label=5;case 5:return(e=i)&&(u=document.createElement("style"),c=document.createTextNode(e),u.appendChild(c),t.firstChild?t.insertBefore(u,t.firstChild):t.appendChild(u)),[2]}}))}))}function X(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,L(t,r,!0)];case 1:return[4,Q(u=n.sent(),r)];case 2:return n.sent(),[4,U(u,r)];case 3:return n.sent(),function(t,e){var n=t.style;e.backgroundColor&&(n.backgroundColor=e.backgroundColor),e.width&&(n.width="".concat(e.width,"px")),e.height&&(n.height="".concat(e.height,"px"));var r=e.style;null!=r&&Object.keys(r).forEach((function(t){n[t]=r[t]}))}(u,r),[4,h(u,i,o)];case 4:return[2,n.sent()]}}))}))}function K(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u,s,f,h,d,v;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,X(t,r)];case 1:return[4,l(n.sent())];case 2:return u=n.sent(),s=document.createElement("canvas"),f=s.getContext("2d"),h=r.pixelRatio||function(){var t,e;try{e=process}catch(t){}var n=e&&e.env?e.env.devicePixelRatio:null;return n&&(t=parseInt(n,10),Number.isNaN(t)&&(t=1)),t||window.devicePixelRatio||1}(),d=r.canvasWidth||i,v=r.canvasHeight||o,s.width=d*h,s.height=v*h,r.skipAutoScale||function(t){(t.width>a||t.height>a)&&(t.width>a&&t.height>a?t.width>t.height?(t.height*=a/t.width,t.width=a):(t.width*=a/t.height,t.height=a):t.width>a?(t.height*=a/t.width,t.width=a):(t.width*=a/t.height,t.height=a))}(s),s.style.width="".concat(d),s.style.height="".concat(v),r.backgroundColor&&(f.fillStyle=r.backgroundColor,f.fillRect(0,0,s.width,s.height)),f.drawImage(u,0,0,s.width,s.height),[2,s]}}))}))}t.getFontEmbedCSS=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,J(t,r)]}))}))},t.toBlob=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[4,s(e.sent())];case 2:return[2,e.sent()]}}))}))},t.toCanvas=K,t.toJpeg=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[2,e.sent().toDataURL("image/jpeg",r.quality||1)]}}))}))},t.toPixelData=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,K(t,r)];case 1:return u=n.sent(),[2,u.getContext("2d").getImageData(0,0,i,o).data]}}))}))},t.toPng=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[2,e.sent().toDataURL()]}}))}))},t.toSvg=X}));
+//# sourceMappingURL=html-to-image.js.map
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const FIELDS=['name','role','company','desc','email','phone','web','li','status','photoUrl'];
+const FONT="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+const C={ink:'#161513',ink2:'#55524C',soft:'#8B877F',violet:'#563BDB',vsoft:'#DDD8F8',vtint:'#EEEAFB',sky:'#B0DFF8',skysoft:'#D8EFFB',bone:'#F7F5FD',line:'#DDD8F8',white:'#FFFFFF'};
+let tpl='contact', photoRaw=null;
+const photos={}; // shaped data URLs per template
+
+// default photo: violet initials disc
+function initials(){const n=($('name').value||'').trim().split(/\s+/);return ((n[0]||'')[0]||'')+((n.length>1?n[n.length-1][0]:'')||'');}
+function placeholder(){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle=C.vsoft;x.fillRect(0,0,480,480);x.fillStyle=C.violet;x.font='600 180px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(initials().toUpperCase(),240,250);return c;}
+
+// crop to square, bake shape (circle / rounded) so it stays shaped even in Outlook
+function shape(src,kind){const s=240,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+  const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height,m=Math.min(w,h);
+  x.beginPath();if(kind==='circle')x.arc(s/2,s/2,s/2,0,Math.PI*2);else x.roundRect(0,0,s,s,kind==='r12'?28:22);x.clip();
+  x.drawImage(src,(w-m)/2,(h-m)/2,m,m,0,0,s,s);return c.toDataURL('image/png');}
+function buildPhotos(){const src=photoRaw||placeholder();photos.contact=shape(src,'circle');photos.pass=shape(src,'r12');photos.about=shape(src,'circle');$('thumb').src=photos.contact;}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=v=>{v=(v||'').trim();if(!v)return'';return /^https?:\/\//i.test(v)?v:'https://'+v.replace(/^\/+/,'');};
+const pretty=v=>(v||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/$/,'');
+const liShort=v=>{const p=pretty(v);const m=p.match(/linkedin\.com\/(in|company)\/([^/?#]+)/i);return m?m[1]+'/'+m[2]:p;};
+const tel=v=>'tel:'+(v||'').replace(/[^\d+]/g,'');
+
+function data(){const d={};for(const f of FIELDS)d[f]=$(f).value.trim();return d;}
+
+// shared link styles
+const A=(href,text,color,weight=500,size=14)=>`<a href="${esc(href)}" style="color:${color};text-decoration:none;font-weight:${weight};font-size:${size}px;font-family:${FONT}">${esc(text)}</a>`;
+const T=(text,size,color,weight=400,extra='')=>`<span style="font-family:${FONT};font-size:${size}px;line-height:1.4;color:${color};font-weight:${weight};${extra}">${esc(text)}</span>`;
+const IMG=(src,size,alt)=>`<img src="${esc(src)}" width="${size}" height="${size}" alt="${esc(alt)}" style="display:block;width:${size}px;height:${size}px;border:0;outline:none">`;
+const roleLine=d=>[d.role,d.company].filter(Boolean).join(', ');
+
+function links(d){const L=[];
+  if(d.email)L.push({k:'Email',short:'E',href:'mailto:'+d.email,text:d.email});
+  if(d.phone)L.push({k:'Phone',short:'T',href:tel(d.phone),text:d.phone});
+  if(d.web)L.push({k:'Web',short:'W',href:url(d.web),text:pretty(d.web)});
+  if(d.li)L.push({k:'LinkedIn',short:'in',href:url(d.li),text:liShort(d.li)});
+  return L;}
+
+const TEMPLATES={
+contact(d,photo){const L=links(d);
+  const acts=L.filter(l=>l.k!=='LinkedIn').map(l=>`<td style="padding-left:6px"><a href="${esc(l.href)}" style="display:inline-block;background:${C.vtint};color:${C.violet};font-family:${FONT};font-size:12px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px">${l.k==='Phone'?'Call':l.k}</a></td>`).join('');
+  const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:10px 0;width:110px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:10px 0">${A(l.href,l.text,l.k==='Email'?C.violet:C.ink)}</td></tr>`).join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;background:${C.white};border:1px solid ${C.line};border-radius:20px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:24px 26px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td width="84" valign="middle" style="width:84px;padding-right:18px">${IMG(photo,84,d.name)}</td>
+<td valign="middle"><div>${T(d.name,30,C.ink,600,'letter-spacing:-.02em;line-height:1.1;display:block')}</div>${roleLine(d)?`<div style="padding-top:4px">${T(roleLine(d),14,C.soft,500)}</div>`:''}</td>
+<td valign="middle" align="right"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${acts}</tr></table></td>
+</tr></table>
+${d.desc?`<div style="padding:18px 0 14px">${T(d.desc,14.5,C.ink2,400,'line-height:1.5')}</div>`:'<div style="height:16px"></div>'}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${rows}</table>
+</td></tr></table>`;},
+
+pass(d,photo){const L=links(d).filter(l=>l.k!=='LinkedIn'||true);
+  const rows=L.map(l=>`<tr><td style="padding:5px 8px 5px 0;width:20px" valign="top">${T(l.short,11,C.violet,700)}</td><td style="padding:5px 0">${A(l.href,l.text,C.ink,500,12.5)}</td></tr>`).join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;border-collapse:separate;font-family:${FONT}"><tr>
+<td valign="top" style="background:${C.violet};border-radius:18px 0 0 18px;padding:20px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="104" valign="top" style="width:104px;padding-right:18px">${IMG(photo,104,d.name)}</td>
+<td valign="top"><div>${T('PASS · NO. 001',10.5,C.sky,600,'letter-spacing:.12em')}</div><div style="padding-top:6px">${T(d.name,26,C.white,600,'letter-spacing:-.02em;line-height:1.1')}</div>${roleLine(d)?`<div style="padding-top:4px">${T(roleLine(d),13.5,C.vsoft,500)}</div>`:''}${d.desc?`<div style="padding-top:8px">${T(d.desc,13,C.vtint,400,'line-height:1.45')}</div>`:''}</td>
+</tr></table></td>
+<td width="210" valign="top" style="width:210px;background:${C.skysoft};border-left:2px dashed ${C.violet};border-radius:0 18px 18px 0;padding:20px 18px">
+<div style="padding-bottom:6px">${T('CONTACT',10.5,C.ink,600,'letter-spacing:.12em')}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">${rows}</table></td>
+</tr></table>`;},
+
+about(d,photo){const L=links(d);const tile={Email:[C.violet,C.white,'@'],Phone:[C.sky,C.ink,'T'],Web:[C.vsoft,C.violet,'W'],LinkedIn:[C.vsoft,C.violet,'in']};
+  const status=[roleLine(d),d.status].filter(Boolean).join('  ·  ');
+  const rows=L.map(l=>{const [bg,fg,ch]=tile[l.k];return `<tr><td style="border-top:1px solid ${C.line};padding:10px 0 10px 16px;width:42px" valign="middle"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="26" height="26" align="center" valign="middle" style="width:26px;height:26px;background:${bg};border-radius:7px;font-family:${FONT};font-size:11px;font-weight:700;color:${fg};line-height:26px">${ch}</td></tr></table></td><td style="border-top:1px solid ${C.line};padding:10px 12px" valign="middle">${A(l.href,l.text,C.ink,500,14)}</td><td align="right" style="border-top:1px solid ${C.line};padding:10px 16px 10px 0" valign="middle">${A(l.href,'↗',C.soft,600,14)}</td></tr>`;}).join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;background:${C.bone};border:1px solid ${C.line};border-radius:22px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:14px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td width="64" valign="middle" style="width:64px;padding:6px 14px 10px 6px">${IMG(photo,64,d.name)}</td>
+<td valign="middle" style="padding-bottom:4px"><div>${T(d.name,24,C.ink,600,'letter-spacing:-.02em;line-height:1.15')}</div>${status?`<div style="padding-top:4px"><span style="color:#3AAFED;font-size:12px">●</span>&nbsp;${T(status,12.5,C.soft,400)}</div>`:''}</td>
+</tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${C.white};border-radius:14px;border-collapse:separate">
+${d.desc?`<tr><td colspan="3" style="padding:12px 16px"><div>${T('About',12,C.soft)}</div><div style="padding-top:2px">${T(d.desc,14,C.ink,500,'line-height:1.45')}</div></td></tr>`:''}
+${rows}</table>
+</td></tr></table>`;}
+};
+
+function render(){const d=data();$('sig').innerHTML=TEMPLATES[tpl](d,photos[tpl]);}
+function exportHtml(){const d=data();const photo=d.photoUrl||photos[tpl];const body=TEMPLATES[tpl](d,photo);
+  return {body,doc:`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} – email signature</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head>\n<body style="margin:0;padding:24px;background:#ffffff">\n<!-- Email signature: copy everything between these comments -->\n${body}\n<!-- End email signature -->\n</body></html>\n`};}
+const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+tpl;
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400);}
+
+// events
+FIELDS.forEach(f=>$(f).addEventListener('input',()=>{if(f==='name'&&!photoRaw)buildPhotos();render();try{localStorage.setItem('ws-sig',JSON.stringify(data()));}catch(e){}}));
+document.querySelectorAll('.tpl').forEach(b=>b.addEventListener('click',()=>{tpl=b.dataset.t;document.querySelectorAll('.tpl').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+function loadFile(f){if(!f||!f.type.startsWith('image/'))return toast('Please choose an image file');const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{photoRaw=i;buildPhotos();render();};i.src=r.result;};r.readAsDataURL(f);}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0]);});
+$('form').addEventListener('submit',e=>e.preventDefault());
+
+$('png').addEventListener('click',async()=>{try{const node=$('sig').firstElementChild;const blob=await htmlToImage.toBlob(node,{pixelRatio:3,cacheBust:true});save(blob,slug()+'.png');toast('PNG downloaded');}catch(e){console.error(e);toast('Could not make the PNG, try again');}});
+$('html').addEventListener('click',()=>{save(new Blob([exportHtml().doc],{type:'text/html'}),slug()+'.html');toast('HTML downloaded');});
+$('copyHtml').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(exportHtml().body);toast('HTML code copied');}catch(e){toast('Copy was blocked by the browser');}});
+$('copySig').addEventListener('click',async()=>{const {body}=exportHtml();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([body],{type:'text/html'}),'text/plain':new Blob([$('sig').innerText],{type:'text/plain'})})]);toast('Signature copied, paste it into your email settings');}catch(e){const r=document.createRange();r.selectNodeContents($('sig'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('Signature copied');}});
+
+try{const saved=JSON.parse(localStorage.getItem('ws-sig')||'null');if(saved)for(const f of FIELDS)if(saved[f]!=null)$(f).value=saved[f];}catch(e){}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildPhotos();render();});
+buildPhotos();render();
+}
+</script>
+</body>
+</html>
