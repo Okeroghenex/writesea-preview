@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WriteSea homepage: text styles v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: HubSpot's platform story (foundation, products, AI layer) told with Zaro's isometric line drawing, Beside/HubSpot cards, Harvey's accordion, Dessa's voice player, Rox's logo grid and a dark HubSpot-style close. Bone paper, charcoal ink, one colour per product. */
+:root{
+  color-scheme:light;
+  --bone:#F5FBFE; --bone-2:#F7F5FD; --card:#FFFFFF; --ink:#161513; --ink-2:#55524C; --soft:#8B877F; --line:#DDD8F8;
+  --coral:#3AAFED; --coral-soft:#D8EFFB;
+  --violet:#563BDB; --violet-soft:#DDD8F8;
+  --lime:#B0DFF8; --lime-ink:#161513;
+  --char:#563BDB; --char-2:#7862E2; --char-line:#7862E2; --char-muted:#DDD8F8;
+  --good:#563BDB; --good-soft:#D8EFFB;
+  --serif:"SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Helvetica, Arial, sans-serif;
+  --sans:"SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Helvetica, Arial, sans-serif;
+  --mono:"SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Helvetica, Arial, sans-serif;
+  --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.06;text-wrap:balance;font-variation-settings:normal}
+p{margin:0}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(72px,10vw,128px);position:relative}
+.mono{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.soft{color:var(--soft)}
+.h2{font-size:clamp(34px,4.4vw,58px)}
+.lead{font-size:18px;color:var(--ink-2);max-width:34em}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:8px;background:var(--violet);color:#fff;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid var(--violet);cursor:pointer;transition:background .2s,transform .12s}
+.btn:hover{background:#7862E2;border-color:#7862E2}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--violet)}
+.btn.line:hover{background:var(--card)}
+.btn.sm{height:38px;padding:0 15px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-lime{background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.d-char{background:var(--char)}
+
+/* Nav (HubSpot, with products mega menu) */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(245,251,254,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.word{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.word i{width:22px;height:22px;border-radius:6px;background:conic-gradient(var(--coral) 0 33%,var(--violet) 0 66%,var(--lime) 0);display:block}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu > li > a,.menu > li > button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
+.menu > li > button svg{width:12px;height:12px;transition:transform .2s}
+.menu > li > button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.menu > li > a:hover,.menu > li > button:hover{background:var(--bone-2)}
+.menu > li > button:focus-visible,.menu > li > a:focus-visible{outline:2px solid var(--violet)}
+.nav .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nav .right .login{font-size:15px;font-weight:500;text-decoration:none;padding:0 8px}
+.mega{position:absolute;left:0;right:0;top:66px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.mega.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.mega .wrap{display:grid;grid-template-columns:.7fr 2fr;gap:40px;padding-block:28px 32px;height:auto}
+.mega h3{font-size:26px}
+.mega .intro p{color:var(--ink-2);font-size:14.5px;margin-top:8px}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mega-grid a{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:12px;border-radius:10px;text-decoration:none;align-items:center}
+.mega-grid a:hover{background:var(--bone)}
+.mega-grid a b{font-weight:600;font-size:15px}
+.mega-grid a span:last-child{grid-column:2;font-size:13px;color:var(--ink-2)}
+.mega-grid .lbl{grid-column:1/-1;font:500 11.5px var(--mono);color:var(--soft);padding:4px 12px 0}
+@media (max-width:960px){.menu,.nav .login,.mega{display:none}}
+
+/* Hero (HubSpot copy structure + Zaro isometric drawing) */
+.hero{padding-block:clamp(48px,7vw,88px) clamp(40px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,5.8vw,80px);font-weight:600}
+.hero h1 em{font-style:normal;font-weight:600}
+.hero .lead{margin-top:22px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero .note{margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.stack{position:relative;display:grid;gap:10px;justify-items:center}
+.stack svg{width:100%;height:auto;max-width:600px;overflow:visible}
+.plate{transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
+.stack.focus .plate{opacity:.38}
+.stack.focus .plate.on{opacity:1}
+.stack .float{animation:bob 6s ease-in-out infinite}
+.stack .float.f2{animation-delay:-2s}.stack .float.f3{animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.layers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.layers button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);transition:background .2s,border-color .2s}
+.layers button b{font-weight:600;font-size:14px}
+.layers button span:last-child{display:none}
+.layers button.on,.layers button:hover{background:var(--card);border-color:var(--violet)}
+.layers button:focus-visible{outline:2px solid var(--violet)}
+.layer-desc{min-height:3.2em;font-size:14.5px;color:var(--ink-2);padding:2px 4px 0;max-width:34em;text-align:center}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+/* Pillars (HubSpot three photo cards) */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,6vw,72px)}
+.pillar{border-radius:16px;overflow:hidden;min-height:340px;position:relative;display:grid;align-content:end;padding:22px;color:#fff}
+.pillar > .chip{margin-bottom:12px}
+.pillar h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;position:relative;z-index:1;max-width:12em}
+.pillar .ui{position:absolute;left:22px;right:22px;top:22px;z-index:1}
+.p1{background:linear-gradient(160deg,#89CFF4,#3AAFED);color:#161513}
+.p1 .chip{background:rgba(255,255,255,.45);color:#161513}
+.p2{background:#563BDB}
+.p2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.95}
+.p2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(86,59,219,0) 30%,rgba(86,59,219,.9) 100%)}
+.p3{background:var(--char)}
+.mini{background:rgba(255,255,255,.96);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:13px;display:grid;gap:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.mini .r{display:flex;justify-content:space-between;gap:10px}
+.mini .ok{font:500 11.5px var(--mono);color:var(--good)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;width:max-content}
+.wave{display:flex;align-items:center;gap:2px;height:40px}
+.wave i{flex:1;border-radius:2px;background:#9A89E9}
+.wave i.on{background:var(--lime)}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}.pillar{min-height:300px}}
+
+/* What is (HubSpot) + logo grid (Rox) */
+.what{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.what p{font-size:19px;color:var(--ink-2)}
+.what p + p{margin-top:14px}
+.what p b{color:var(--ink);font-weight:600}
+.logos{margin-top:56px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.logos .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.lgrid{display:grid;grid-template-columns:repeat(6,1fr)}
+.lgrid div{display:grid;place-items:center;height:92px;padding:14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.lgrid div:nth-child(6n){border-right:0}
+.lgrid div:nth-last-child(-n+6){border-bottom:0}
+.lgrid img{max-height:34px;width:auto;max-width:100%;filter:grayscale(1);opacity:.6;mix-blend-mode:multiply;transition:opacity .2s,filter .2s}
+.lgrid div:hover img{opacity:1;filter:none}
+@media (max-width:860px){.what{grid-template-columns:1fr;gap:18px}.lgrid{grid-template-columns:repeat(3,1fr)}.lgrid div:nth-child(6n){border-right:1px solid var(--line)}.lgrid div:nth-child(3n){border-right:0}.lgrid div:nth-last-child(-n+6){border-bottom:1px solid var(--line)}.lgrid div:nth-last-child(-n+3){border-bottom:0}}
+
+/* Layered products (HubSpot hubs grid) */
+.hubs{display:grid;grid-template-columns:.8fr 1.4fr;gap:56px;align-items:start}
+.hubs .left{position:sticky;top:110px}
+.hubs .left .h2{font-size:clamp(34px,4vw,52px)}
+.hubs .left p{margin-top:18px;color:var(--ink-2);font-size:17px}
+.hubs .left .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.tier{display:grid;gap:10px}
+.tier + .tier{margin-top:28px}
+.tier-h{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--ink-2)}
+.tier-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.tier-grid .hub{grid-template-rows:auto auto 1fr auto}
+.tier-grid .hub ul{align-content:start}
+.hub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start;transition:box-shadow .2s,transform .2s;position:relative}
+.hub:hover{box-shadow:0 20px 40px -28px rgba(0,0,0,.35);transform:translateY(-2px)}
+.hub .t{display:flex;align-items:center;gap:10px}
+.hub .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.hub .ic svg{width:18px;height:18px}
+.hub h3{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.hub h3 sup{font-size:10px;font-weight:600;color:var(--soft)}
+.hub p{font-size:14.5px;color:var(--ink-2)}
+.hub ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hub li{font-size:12.5px;padding:4px 9px;border-radius:999px;background:var(--bone)}
+.hub a{font-size:14px;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1.5px;margin-top:4px}
+.hub.coral .ic{background:var(--coral-soft);color:var(--coral)}.hub.coral a{text-decoration-color:var(--coral)}
+.hub.violet .ic{background:var(--violet-soft);color:var(--violet)}.hub.violet a{text-decoration-color:var(--violet)}
+.hub.lime .ic{background:var(--lime);color:var(--lime-ink)}.hub.lime a{text-decoration-color:#89CFF4}
+.hub.char .ic{background:var(--bone-2);color:var(--ink)}
+.hub.found{grid-column:1/-1;background:var(--char);color:#F7F5FD;border-color:var(--char);grid-template-columns:1fr auto;align-items:center}
+.hub.found p{color:var(--char-muted)}
+.hub.found .ic{background:var(--char-2);color:#F7F5FD}
+.hub.found .sys{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:300px}
+.hub.found .sys span{font:500 11.5px var(--mono);padding:5px 9px;border-radius:6px;border:1px solid var(--char-line);color:#F7F5FD}
+@media (max-width:960px){.hubs{grid-template-columns:1fr;gap:32px}.hubs .left{position:static}}
+@media (max-width:640px){.tier-grid{grid-template-columns:1fr}.hub.found{grid-template-columns:1fr}.hub.found .sys{justify-content:flex-start}}
+
+/* AI coaches (HubSpot agents carousel on a soft gradient, Beside-style cards) */
+.agents{background:radial-gradient(80% 120% at 0% 0%,#D8EFFB 0%,transparent 60%),radial-gradient(70% 120% at 100% 100%,#DDD8F8 0%,transparent 60%),var(--bone);overflow:hidden}
+.ag-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ag-head p{max-width:30em;color:var(--ink-2);font-size:17px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.agent{scroll-snap-align:start;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.agent .stage{border-radius:12px;background:var(--bone);border:1px solid var(--line);aspect-ratio:4/3;max-width:100%;padding:16px;display:grid;align-content:center;gap:8px;position:relative;overflow:hidden}
+.agent h3{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.agent p{font-size:14.5px;color:var(--ink-2)}
+.agent .by{font:500 11.5px var(--mono);display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 10px 24px -18px rgba(0,0,0,.4)}
+.bubble.me{background:var(--violet);color:#fff;border-color:var(--violet);justify-self:end;max-width:85%}
+.bubble mark{background:#B0DFF8;border-radius:3px;padding:0 2px}
+.bubble.new{background:var(--good-soft);border-color:#B0DFF8}
+.caret::after{content:"";display:inline-block;width:1.5px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mic{display:flex;align-items:center;gap:3px;height:26px}
+.mic i{width:3px;height:5px;border-radius:2px;background:var(--coral)}
+.mic.live i{animation:lvl .9s ease-in-out infinite}
+.mic i:nth-child(3n){animation-delay:-.3s}.mic i:nth-child(3n+1){animation-delay:-.6s}.mic i:nth-child(4n){animation-duration:.7s}
+@keyframes lvl{0%,100%{height:5px}50%{height:22px}}
+.styles{display:flex;gap:6px;flex-wrap:wrap}
+.styles span{font-size:12px;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:all .3s}
+.styles span.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.hs-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hs-faces img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%;border-radius:8px;transition:opacity .4s,filter .4s}
+.hs-faces img.gen{opacity:.35;filter:blur(3px)}
+.agent .stage.dark{background:var(--char);border-color:var(--char)}
+.agent .stage.dark .wave i{background:#9A89E9}
+.agent .stage.dark .wave i.on{background:var(--lime)}
+.tagpop{justify-self:start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--lime);color:var(--lime-ink);opacity:0;transform:scale(.9);transition:all .3s}
+.tagpop.show{opacity:1;transform:none}
+.car-ctrl{display:flex;gap:8px;align-items:center;margin-top:20px}
+.car-ctrl button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.car-ctrl button:focus-visible{outline:2px solid var(--violet)}
+.car-ctrl svg{width:16px;height:16px}
+.car-ctrl .dots{display:flex;gap:6px;margin-left:8px}
+.car-ctrl .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+.car-ctrl .dots i.on{background:var(--violet);width:22px;border-radius:4px}
+@media (max-width:980px){.track{grid-auto-columns:calc((100% - 16px) / 2)}}
+@media (max-width:640px){.track{grid-auto-columns:86%}}
+
+/* See it work (Harvey accordion + live demos) */
+.acc{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;margin-top:44px;align-items:start}
+.acc-list{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item > button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:20px 0;font-family:var(--serif);font-size:26px;color:var(--soft);transition:color .2s}
+.acc-item > button .dot{width:12px;height:12px}
+.acc-item > button::after{content:"+";margin-left:auto;font:400 18px var(--mono);color:var(--soft)}
+.acc-item.on > button{color:var(--ink)}
+.acc-item.on > button::after{content:"–"}
+.acc-item > button:focus-visible{outline:2px solid var(--violet)}
+.acc-item .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.acc-item.on .body{grid-template-rows:1fr}
+.acc-item .body > div{overflow:hidden}
+.acc-item .body p{color:var(--ink-2);font-size:15px;padding-bottom:20px;max-width:30em}
+.acc-item .body .bar{height:2px;background:var(--line);margin-bottom:20px;overflow:hidden}
+.acc-item .body .bar i{display:block;height:100%;background:var(--violet);transform:scaleX(0);transform-origin:left}
+.acc-item.on.auto .body .bar i{animation:fill 9s linear forwards}
+.acc-item:first-child.on.auto .body .bar i{animation-duration:15s}
+@keyframes fill{to{transform:scaleX(1)}}
+.view{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:5/4;max-width:100%;background:var(--bone-2);border:1px solid var(--line)}
+.pane{position:absolute;inset:0;display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.pane.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pane.v1{background:linear-gradient(160deg,#D8EFFB,#F5FBFE)}
+.pane.v2{background:linear-gradient(160deg,#DDD8F8,#F7F5FD)}
+.pane.v3{background:var(--char)}
+.doc{background:#fff;border-radius:12px;box-shadow:0 30px 60px -36px rgba(0,0,0,.45);padding:20px;width:100%;max-width:460px;display:grid;gap:10px;font-size:14px}
+.doc .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.doc .t b{color:var(--ink);font-weight:700}
+.doc .row{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 12px;border-radius:8px;background:var(--bone);min-height:44px;transition:background .3s}
+.doc .row i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:500 11px var(--mono);font-style:normal}
+.doc .row.bad i{background:var(--violet-soft);color:var(--violet)}
+.doc .row.bad span{color:var(--ink-2)}
+.doc .row.good{background:var(--good-soft)}
+.doc .row.good i{background:#fff;color:var(--good)}
+.doc mark{background:#B0DFF8;border-radius:3px;padding:0 2px}
+.pct{font:500 14px var(--mono);padding:3px 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pct.low{background:var(--bone-2);color:var(--ink-2)}.pct.high{background:var(--good-soft);color:var(--good)}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.studio{width:100%;max-width:470px;display:grid;gap:12px}
+.studio .bar{display:flex;gap:6px;flex-wrap:wrap}
+.studio .bar button{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.studio .bar button[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+.studio .bar button:focus-visible{outline:2px solid var(--violet)}
+.studio .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.studio figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;max-width:100%}
+.studio figure img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:opacity .4s,filter .4s}
+.studio figure.gen img{opacity:.3;filter:blur(6px)}
+.studio figcaption{position:absolute;left:8px;bottom:8px;font:500 11px var(--mono);background:rgba(255,255,255,.92);padding:3px 7px;border-radius:5px}
+.player{width:100%;max-width:520px;display:grid;gap:10px;color:#F7F5FD}
+.trk{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;background:var(--char-2);border:1px solid var(--char-line);border-radius:999px;padding:6px 14px 6px 6px}
+.trk .who{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 11px var(--mono);background:#9A89E9}
+.trk.g .who{background:#3AAFED;color:#161513}
+.trk .bars{display:flex;align-items:center;gap:2px;height:34px;min-width:0}
+.trk .bars i{flex:1;border-radius:2px;background:#9A89E9}
+.trk .bars i.on{background:#F7F5FD}
+.trk.g .bars i.on{background:var(--lime)}
+.ptags{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
+.ptags span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--lime);color:var(--lime-ink);opacity:0;transform:scale(.9);transition:all .3s}
+.ptags span.show{opacity:1;transform:none}
+.pctrl{display:flex;align-items:center;gap:12px}
+.play{width:42px;height:42px;border-radius:50%;border:0;background:#F7F5FD;color:var(--char);display:grid;place-items:center;cursor:pointer}
+.play svg{width:14px;height:14px;fill:currentColor}
+.pctrl .t{font:400 12.5px var(--mono);color:var(--char-muted);font-variant-numeric:tabular-nums}
+.rec{background:#F7F5FD;color:var(--ink);border-radius:10px;padding:12px 14px;display:grid;font-size:13px;margin:0}
+.rec div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rec div:last-child{border-bottom:0}
+.rec dt{color:var(--ink-2)}
+.rec dd{margin:0;font-weight:600}
+.rec dd.empty{opacity:.35;font-weight:400}
+@media (max-width:960px){.acc{grid-template-columns:1fr;gap:24px}.view{aspect-ratio:auto;min-height:480px}}
+
+/* Stories (Harvey "Real Impact" carousel + results list) */
+.stories{background:var(--char);color:#F7F5FD;overflow:hidden}
+.st-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.st-head .h2{font-weight:300}
+.st-head .btn{background:transparent;color:#F7F5FD;border-color:#9A89E9}
+.st-head .btn:hover{background:var(--char-2)}
+.sample{display:inline-flex;margin-top:12px;font:500 11.5px var(--mono);background:rgba(176,223,248,.14);color:var(--lime);padding:4px 9px;border-radius:5px}
+.st-viewport{margin-top:44px;position:relative}
+.st-track{display:flex;gap:16px;transition:transform .8s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.story{flex:none;width:min(72vw,900px);aspect-ratio:16/8.6;max-width:100%;border-radius:12px;overflow:hidden;position:relative;background:#563BDB;cursor:pointer}
+.story > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s ease-out,filter .6s}
+.story.on > img{transform:scale(1)}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(86,59,219,.82) 0%,rgba(86,59,219,.5) 55%,rgba(86,59,219,.25) 100%);transition:background .6s}
+.story:not(.on)::after{background:rgba(86,59,219,.72)}
+.story .in{position:absolute;inset:0;z-index:1;display:grid;align-content:center;gap:22px;padding:clamp(22px,5vw,64px);max-width:640px;transition:opacity .5s}
+.story:not(.on) .in{opacity:.35}
+.story h3{font-size:clamp(24px,2.8vw,40px);font-weight:600;line-height:1.12;color:#fff}
+.story .who{display:flex;align-items:center;gap:12px;font-size:14px;color:#DDD8F8}
+.story .who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+.story .who b{display:block;color:#fff;font-weight:600}
+.story .open{all:unset;cursor:pointer;width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;color:#fff;transition:background .2s,transform .2s;backdrop-filter:blur(4px)}
+.story .open:hover{background:rgba(255,255,255,.14);transform:scale(1.05)}
+.story .open:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.story .open svg{width:20px;height:20px;transition:transform .3s}
+.story.expanded .open svg{transform:rotate(45deg)}
+.story .full{position:absolute;z-index:2;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);width:min(400px,calc(100% - 32px));background:rgba(247,245,253,.97);color:var(--ink);border-radius:12px;padding:20px;display:grid;gap:12px;font-size:15px;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.story.expanded .full{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.story .full blockquote{margin:0;font-family:var(--serif);font-size:18px;line-height:1.4}
+.story .full .meta{font-size:13px;color:var(--ink-2)}
+.st-logos{display:flex;justify-content:center;flex-wrap:wrap;margin-top:36px;border-top:1px solid var(--char-line)}
+.st-logos button{all:unset;cursor:pointer;position:relative;padding:22px clamp(14px,2.4vw,32px) 18px;color:#BBB1F1;transition:color .25s;display:grid;justify-items:center}
+.st-logos button + button::before{content:"";position:absolute;left:0;top:26px;bottom:22px;width:1px;background:var(--char-line)}
+.st-logos button[aria-selected="true"]{color:#F7F5FD}
+.st-logos button:hover{color:#DDD8F8}
+.st-logos button:focus-visible{outline:2px solid var(--lime);outline-offset:-4px}
+.st-logos .bar{position:absolute;left:0;right:0;top:-1px;height:2px;background:transparent;overflow:hidden}
+.st-logos .bar i{display:block;height:100%;background:#F7F5FD;transform:scaleX(0);transform-origin:left}
+.st-logos button[aria-selected="true"] .bar i{transform:scaleX(1)}
+.st-logos button.run[aria-selected="true"] .bar i{animation:fill 7s linear forwards;transform:scaleX(0)}
+.wm{font-size:17px;white-space:nowrap}
+.wm.a{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.wm.b{font-family:var(--sans);font-weight:700;letter-spacing:.14em;font-size:13px}
+.wm.c{font-family:var(--serif);font-style:italic;font-weight:400}
+.wm.d{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.04em}
+.results{margin-top:clamp(64px,9vw,112px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.results h3{font-size:clamp(28px,3vw,40px);font-weight:600;line-height:1.12}
+.rrows{border-top:1px solid var(--char-line)}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--char-line)}
+.rrow span{font-size:16px;color:#DDD8F8}
+.rrow span small{display:inline-block;margin-left:8px;font:500 10.5px var(--mono);color:var(--lime);background:rgba(176,223,248,.12);padding:2px 6px;border-radius:4px;vertical-align:2px}
+.rrow b{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.story{width:86vw;aspect-ratio:4/5}.story .in{align-content:end;padding-bottom:28px}.story::after{background:linear-gradient(180deg,rgba(86,59,219,.2) 0%,rgba(86,59,219,.88) 70%)}.results{grid-template-columns:1fr;gap:24px}.st-logos{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}}
+
+/* Solutions by team (HubSpot solutions) */
+.teams-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:36px}
+.teams-tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;font-weight:500;background:var(--card)}
+.teams-tabs button[aria-selected="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+.teams-tabs button:focus-visible{outline:2px solid var(--violet)}
+.team-panel{margin-top:16px;display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.team-panel > div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.team-panel h3{font-size:30px}
+.team-panel p{margin-top:12px;color:var(--ink-2);font-size:16px;max-width:30em}
+.team-panel ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.team-panel li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px}
+.team-panel li::before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--good-soft);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 16px var(--good)}
+.team-panel .uses{display:grid;gap:10px;align-content:start}
+.team-panel .uses .mono{margin-bottom:4px}
+.use{display:flex;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--bone);font-weight:600}
+.use span{margin-left:auto;font:400 12px var(--mono);color:var(--ink-2);font-weight:400}
+@media (max-width:860px){.team-panel{grid-template-columns:1fr}}
+
+/* Integrations (HubSpot) */
+.integ{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px);overflow:hidden}
+.integ h2{font-size:clamp(28px,3.4vw,42px)}
+.integ p{margin-top:12px;color:var(--ink-2)}
+.cloud{position:relative;min-height:260px}
+.integ:has(.orbit){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.orbit{align-self:end;width:calc(100% + clamp(24px,4vw,48px));aspect-ratio:2/1;margin:calc(-1*clamp(24px,4vw,48px)) calc(-1*clamp(24px,4vw,48px)) calc(-1*clamp(24px,4vw,48px)) 0}
+.orbit svg{display:block}
+.cloud span{position:absolute;padding:12px 16px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 14px 30px -20px rgba(0,0,0,.4);animation:drift 7s ease-in-out infinite}
+.cloud span small{display:block;font:400 11px var(--mono);opacity:.8;font-weight:400}
+@keyframes drift{50%{transform:translateY(-8px)}}
+@media (max-width:860px){.integ{grid-template-columns:1fr}.cloud{min-height:300px}.integ:has(.orbit){grid-template-columns:1fr}.orbit{width:calc(125% + 2*clamp(24px,4vw,48px));margin:4px 0 calc(-1*clamp(24px,4vw,48px)) calc(-12.5% - clamp(24px,4vw,48px))}}
+
+/* Readiness check (Zaro assessment) */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 24px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.qrow:last-child{border-bottom:0}
+.yn{display:inline-flex;padding:3px;border-radius:999px;background:var(--bone)}
+.yn button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.yn button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.yn button:focus-visible{outline:2px solid var(--violet)}
+.result{background:var(--char);color:#F7F5FD;border-radius:16px;padding:28px;display:grid;gap:14px;align-content:start}
+.result .score{font-family:var(--serif);font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.result .score small{font-size:22px;color:var(--char-muted)}
+.result p{color:#DDD8F8}
+.result .recs{display:grid;gap:8px}
+.result .recs div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--char-2);border:1px solid var(--char-line);font-size:14.5px}
+.result .recs div b{font-weight:700}
+@media (max-width:860px){.check{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 2px;font-weight:600;font-size:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:400 20px var(--mono);color:var(--soft);transition:transform .25s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:0 2px 20px;color:var(--ink-2);font-size:15px;max-width:40em}
+@media (max-width:860px){.faq{grid-template-columns:1fr;gap:24px}}
+
+/* Close (HubSpot dark band) + footer (HubSpot columns, Zaro/Rox wordmark) */
+.close{background:var(--char);color:#F7F5FD;overflow:hidden}
+.close h2{font-size:clamp(38px,5.4vw,72px);font-weight:600;max-width:14em}
+.close h2 em{font-style:normal}
+.close .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.close .btn{background:#F7F5FD;color:var(--char);border-color:#F7F5FD}
+.close .btn:hover{background:var(--lime);border-color:var(--lime)}
+.close .btn.line{background:transparent;color:#F7F5FD;border-color:#9A89E9}
+.foot{background:var(--char);color:var(--char-muted);border-top:1px solid var(--char-line);padding-block:56px 0;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;font-size:14px}
+.foot h4{margin:0 0 12px;font:600 14px var(--sans);color:#F7F5FD}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot ul a{text-decoration:none}
+.foot ul a:hover{color:#F7F5FD}
+.bigword{font-family:var(--serif);font-weight:600;letter-spacing:-.05em;line-height:.8;font-size:clamp(90px,20vw,290px);color:#7862E2;margin-top:48px;white-space:nowrap;user-select:none}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (max-width:860px){.foot .cols{grid-template-columns:1fr 1fr}}
+
+
+
+.pane.v4{background:linear-gradient(160deg,#DDD8F8,#D8EFFB)}
+.hdoc .hready{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);color:var(--violet);background:var(--violet-soft);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.hjobs{display:grid;gap:8px}
+.hj{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--bone);border:1px solid transparent;transition:border-color .3s,background .3s,opacity .3s}
+.hj i{width:10px;height:10px;border-radius:50%}
+.hj b{display:block;font-weight:600}
+.hj small{color:var(--soft);font-size:12px}
+.hj em{font:600 10.5px var(--mono);font-style:normal;color:var(--violet);background:var(--violet-soft);padding:4px 7px;border-radius:5px;white-space:nowrap}
+.hj.pick{border-color:var(--violet);background:#fff}
+.hj.dim{opacity:.45}
+.hstages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
+.hstages span{position:relative;text-align:center;font-size:11.5px;color:var(--soft);padding-top:14px}
+.hstages span::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:4px;background:var(--line);transition:background .35s}
+.hstages span.on{color:var(--ink);font-weight:600}
+.hstages span.on::before{background:linear-gradient(90deg,var(--coral),var(--violet))}
+@media (max-width:640px){.pane.v4{padding:14px}.hdoc{padding:14px;gap:8px}.hdoc .t{flex-wrap:wrap}.hj{padding:8px 10px}.hj small{display:none}.hstages{gap:3px}.hstages span{font-size:9.5px}}
+
+/* Hero illustration v2: the student road */
+#road .mile .pin{transition:r .3s}
+#road .walker{filter:drop-shadow(0 4px 8px rgba(58,175,237,.45))}
+#road .lane{animation:lane 1.6s linear infinite}
+@keyframes lane{to{stroke-dashoffset:-22}}
+#road .mile .cardpos rect:first-child{filter:drop-shadow(0 14px 20px rgba(86,59,219,.18))}
+.stack.focus .plate.mile.on .pin{r:12}
+.layers button span.new:last-child{display:inline-flex;margin-left:0}
+@media (prefers-reduced-motion: reduce){#road .walker{display:none}}
+/* Hiring OS (new) */
+.new{display:inline-flex;align-items:center;gap:4px;font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--violet);border-radius:999px;padding:4px 7px;vertical-align:middle;margin-left:6px}
+.new::before{content:"✦";font-size:9px}
+.bubble.new{display:block;font:400 13px/1.47 var(--sans);letter-spacing:-.01em;text-transform:none;color:var(--ink);background:var(--good-soft);padding:10px 12px;border-radius:10px;margin-left:0;vertical-align:baseline}
+.bubble.new::before{content:none}
+.d-hire{background:linear-gradient(135deg,var(--coral),var(--violet))}
+.mega-grid a b .new{grid-column:auto;font-size:10px;color:#fff}
+.hub.hire{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.hub.hire .ic{background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff}
+.hub.hire a{text-decoration-color:var(--violet)}
+.hub.hire .h-mini{display:grid;gap:6px;margin-top:2px}
+.h-mini div{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bone);font-size:12.5px}
+.h-mini div i{width:8px;height:8px;border-radius:50%;flex:none}
+.h-mini div small{color:var(--soft);font-size:11px}
+.h-mini div em{margin-left:auto;font:600 9.5px var(--mono);font-style:normal;letter-spacing:.05em;color:var(--violet);background:var(--violet-soft);padding:3px 6px;border-radius:4px}
+.hireos{background:var(--bone-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hireos .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hireos .kick{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--violet)}
+.hireos h2{margin-top:14px}
+.hireos .lede{margin-top:16px;color:var(--ink-2);font-size:17px;max-width:32em}
+.hireos .tag{display:block;margin-top:10px;font-weight:600;color:var(--ink)}
+.pairs{margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.pairs div{display:grid;grid-template-columns:1fr 18px 1fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pairs s{color:var(--soft);text-decoration-color:var(--soft)}
+.pairs b{font-weight:600}
+.pairs svg{width:14px;height:14px;color:var(--violet)}
+.caps{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px}
+.caps span{font-size:13px;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.hireos .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hwin{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(86,59,219,.55)}
+.hwin .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.hwin .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.hwin .bar .new{margin-left:auto}
+.htabs{display:flex;gap:2px;padding:8px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.htabs button{border:0;background:none;padding:7px 11px;border-radius:7px;font:500 13px var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.htabs button[aria-selected="true"]{background:var(--violet-soft);color:var(--violet)}
+.hbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:360px}
+.hpane{padding:16px;display:grid;gap:8px;align-content:start}
+.hpane h4{margin:0 0 4px;font:600 14px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.hpane h4 span{font:500 11px var(--mono);color:var(--soft)}
+.opp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;animation:hin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes hin{from{opacity:0;transform:translateY(6px)}}
+.opp i{width:10px;height:10px;border-radius:50%}
+.opp b{display:block;font-weight:600}
+.opp small{color:var(--soft);font-size:12px}
+.opp em{font:600 10px var(--mono);font-style:normal;letter-spacing:.05em;color:var(--violet);background:var(--violet-soft);padding:4px 7px;border-radius:5px}
+.funnel{border-left:1px solid var(--line);padding:16px;display:grid;gap:10px;align-content:start;background:var(--bone)}
+.funnel h4{margin:0;font:600 14px var(--sans)}
+.fstep{display:grid;gap:4px;font-size:12.5px}
+.fstep div{display:flex;justify-content:space-between;color:var(--ink-2)}
+.fstep b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fstep .tr{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.fstep .tr span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--coral),var(--violet));width:0;transition:width 1s cubic-bezier(.3,.7,.2,1)}
+.ats{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.ats b{font:500 11px var(--mono);color:var(--soft);margin-right:4px}
+.ats span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:500;color:var(--ink)}
+.hnote{margin-top:12px;font:500 11px var(--mono);color:var(--soft)}
+@media (max-width:900px){.hireos .grid{grid-template-columns:minmax(0,1fr)}}
+.hireos .grid > *{min-width:0}
+@media (max-width:640px){.hbody{grid-template-columns:1fr}.funnel{border-left:0;border-top:1px solid var(--line)}.pairs div{grid-template-columns:1fr;gap:2px}.pairs svg{display:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Typography: Apple (SF Pro Display for headlines, SF Pro Text for body; Inter where SF is not installed) */
+body{font-size:17px;line-height:1.47;letter-spacing:-.022em;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:1.07;font-variation-settings:normal}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
+.close h2 em{color:#B0DFF8}
+.btn{font-family:var(--sans);font-weight:500;letter-spacing:-.01em}
+.mono{letter-spacing:.01em}
+
+#see .acc{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr)}
+#see .view{aspect-ratio:1.42}
+@media (max-width:960px){#see .acc{grid-template-columns:minmax(0,1fr)}#see .view:has(.pane.v1.on),#see .view:has(.pane.v2.on){min-height:0;height:clamp(300px,72vw,560px)}}
+
+/* AI coach cards: real product screens behind each coach */
+.agent .stage.shot{align-content:end;background:#EEEAFD;padding:14px}
+.agent .stage.shot > .bgshot{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:0;transform-origin:30% 20%;animation:agPan 16s ease-in-out infinite alternate}
+.agent .stage.shot::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(247,245,253,0) 30%,rgba(247,245,253,.55) 62%,rgba(247,245,253,.92) 100%)}
+.agent .stage.shot > :not(.bgshot){position:relative;z-index:1}
+.agent .stage.shot .bubble{box-shadow:0 14px 30px -18px rgba(22,21,19,.5)}
+.agent .stage.hs-shot > .bgshot{object-fit:cover;animation:agScroll 18s ease-in-out infinite alternate}
+.agent .stage.hs-shot .hs-faces{display:none}
+.agent .stage.hs-shot .styles span{box-shadow:0 10px 22px -14px rgba(22,21,19,.5)}
+@keyframes agPan{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-3%,-3%)}}
+@keyframes agScroll{0%,6%{object-position:50% 24%}100%{object-position:50% 82%}}
+.agent .stage.iv-shot{align-content:space-between}
+.agent .stage.iv-shot .mic{display:none}
+.agent .stage.iv-shot > .bgshot{transform-origin:46% 8%;animation:agPanIv 14s ease-in-out infinite alternate}
+.agent .stage.iv-shot .bubble{font-size:13px;padding:9px 12px}
+.agent .stage.iv-shot .bubble.me{justify-self:end;max-width:78%}
+@keyframes agPanIv{from{transform:scale(1.28)}to{transform:scale(1.4)}}
+.agent .stage.iv-shot::after{background:linear-gradient(180deg,rgba(247,245,253,.5) 0%,rgba(247,245,253,0) 28%,rgba(247,245,253,0) 64%,rgba(247,245,253,.7) 100%)}
+@media (prefers-reduced-motion: reduce){.agent .stage.shot > .bgshot{animation:none}}
+/* Product screens from the Figma landing pages (Career OS + Headshot OS demos) */
+.pane.v1,.pane.v2{padding:22px}
+.pane.v1{background:linear-gradient(160deg,#EEEAFD,#F7F5FD)}
+.pane.v2{background:linear-gradient(160deg,#E3F3FC,#F5FBFE)}
+.scr{width:100%;display:grid;gap:12px}
+.scr-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.scr-tabs button,.scr-tabs span{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.scr-tabs span{cursor:default}
+.scr-tabs button[aria-selected="true"],.scr-tabs span.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.scr-tabs button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.scr-stage{position:relative;width:100%;aspect-ratio:1289/711;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(22,21,19,.45);
+  background:linear-gradient(180deg,#E6E1FA 0%,#DCD5F8 45%,#8F7BE6 100%)}
+.scr-stage.hs{background:linear-gradient(180deg,#E3F3FC 0%,#CBE9FA 50%,#7FC6F1 100%)}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.sc.on{opacity:1;visibility:visible;transition-delay:0s}
+.sc-rr{background:linear-gradient(180deg,#E3F3FC 0%,#BFE3F8 55%,#7FC6F1 100%)}
+.ly{position:absolute;display:block;height:auto;max-width:none}
+.sc .main,.sc .q{border-radius:8px;box-shadow:0 18px 40px -24px rgba(22,21,19,.5)}
+.scr-pill{position:absolute;z-index:6;display:inline-flex;gap:6px;align-items:center;font-size:12.5px;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(22,21,19,.5);white-space:nowrap}
+.scr-pill b{font-weight:700;color:var(--violet)}
+
+/* timeline states: .s1 layers in, .s2 action, .s3 result */
+.sc .main{opacity:0;transform:translateX(6%)}
+.sc .q{opacity:0;transform:translateX(-6%)}
+.sc .g,.sc .pop,.sc .cur,.sc .scr-pill{opacity:0}
+.sc .g{transform:translateX(-30%)}
+.sc .pop{transform:translateY(10px) scale(.94)}
+.sc .cur{transform:translate(70%,60%)}
+.sc .scr-pill{transform:translateY(8px)}
+.sc .main,.sc .q,.sc .g,.sc .pop,.sc .cur,.sc .scr-pill{transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sc.s1 .main,.sc.s1 .q,.sc.s1 .g{opacity:1;transform:none}
+.sc.s1 .g2{transition-delay:.15s}.sc.s1 .g3{transition-delay:.3s}
+.sc.s1 .q{transition-delay:.05s}
+.sc-iv.s1 .main{transition-delay:.25s}
+.sc.s2 .pop{opacity:1;transform:none}
+.sc.s2 .cur{opacity:1;transform:none;transition:opacity .3s,transform 1s cubic-bezier(.3,.7,.2,1) .25s}
+.sc.s3 .cur{transform:scale(.82);transition:transform .15s}
+.sc-cl.s4 .pop,.sc-cl.s4 .cur{opacity:0;transform:translateY(-6px) scale(.97)}
+.sc.s3 .scr-pill,.sc-iv.s2 .scr-pill{opacity:1;transform:none}
+.sc-iv.s2 .pop{animation:scrFloat 4s ease-in-out .6s infinite}
+.sc-rr.s2 .g1{box-shadow:0 0 0 3px #3AAFED;border-radius:12px}
+.shimmer{opacity:0;border-radius:8px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) 0 0/250% 100%;pointer-events:none}
+.sc-cl.s4 .shimmer{opacity:1;animation:scrShine 1.4s ease-in-out 2}
+@keyframes scrShine{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes scrFloat{50%{transform:translateY(-6px)}}
+
+/* Headshot stage */
+.hs .site{border-radius:10px;box-shadow:0 20px 44px -26px rgba(22,21,19,.55)}
+.hs .phone{border:5px solid #161513;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -24px rgba(22,21,19,.6)}
+.hs .phone img{display:block;width:100%;height:auto}
+.pane.v2.on .hs .phone img{animation:hsScroll 16s ease-in-out infinite alternate}
+@keyframes hsScroll{0%,8%{transform:translateY(0)}50%{transform:translateY(-32%)}92%,100%{transform:translateY(-62%)}}
+.pane.v2.on .hs .site{animation:hsIn .8s cubic-bezier(.2,.8,.2,1) both}
+.pane.v2.on .hs .phone{animation:hsUp .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.pane.v2.on .hs .p1{animation:hsPop .5s 1.2s both,scrFloat 4s 1.7s ease-in-out infinite}
+.pane.v2.on .hs .p2{animation:hsPop .5s 1.8s both,scrFloat 4.5s 2.3s ease-in-out infinite}
+@keyframes hsIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes hsUp{from{opacity:0;transform:translateY(30px)}}
+@keyframes hsPop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@media (max-width:640px){.pane.v1,.pane.v2{padding:12px}.scr-tabs button,.scr-tabs span{font-size:11.5px;padding:6px 9px}.scr-pill{font-size:10.5px;padding:5px 8px}.hs .phone{border-width:3px;border-radius:14px}}
+@media (prefers-reduced-motion: reduce){.sc .main,.sc .q,.sc .g,.sc .pop,.sc .scr-pill{opacity:1;transform:none}.sc .cur,.shimmer{display:none}}
+</style>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============================================================
+  WriteSea navigation (announcement bar + header + mega menus + mobile menu)
+  Self-contained: paste the style block, the markup and the script block into the site.
+  Every class/id is prefixed "wsn-" so nothing clashes with the page.
+  Uses the page font if set; otherwise the system font stack below.
+  ============================================================ -->
+<style>
+.wsn-root{display:contents;--wsn-ink:#161513;--wsn-ink2:#55524C;--wsn-soft:#8B877F;--wsn-line:#E8E5F5;--wsn-violet:#563BDB;--wsn-violet-2:#7862E2;--wsn-violet-soft:#EEEAFB;--wsn-blue:#3AAFED;--wsn-blue-soft:#E8F5FC;--wsn-bg:#FFFFFF;
+  --wsn-font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter",Helvetica,Arial,sans-serif;
+  font-family:var(--wsn-font);color:var(--wsn-ink);-webkit-font-smoothing:antialiased}
+.wsn-announce,.wsn-header,.wsn-mobile,.wsn-overlay{font-family:var(--wsn-font);color:var(--wsn-ink)}
+.wsn-root *,.wsn-root *::before,.wsn-root *::after{box-sizing:border-box}
+:where(.wsn-root) a{color:inherit;text-decoration:none}
+:where(.wsn-root) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+:where(.wsn-root) svg{display:block;flex:none}
+.wsn-root :focus-visible{outline:2px solid var(--wsn-violet);outline-offset:3px;border-radius:8px}
+.wsn-wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-right,0px))}
+
+/* announcement */
+.wsn-announce{background:linear-gradient(90deg,#3AAFED,#563BDB);color:#fff;font-size:13.5px;line-height:1.3}
+.wsn-announce .wsn-wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;position:relative;padding-right:52px}
+.wsn-announce a{display:inline-flex;align-items:center;gap:10px;padding:8px 0;text-align:center}
+.wsn-announce .wsn-tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 9px;flex:none}
+.wsn-announce b{font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.5)}
+.wsn-announce a:hover b{border-bottom-color:#fff}
+.wsn-announce .wsn-x{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;opacity:.85}
+.wsn-announce .wsn-x:hover{background:rgba(255,255,255,.16);opacity:1}
+.wsn-announce[hidden]{display:none}
+
+/* header */
+.wsn-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s,background .25s}
+.wsn-header.wsn-scrolled,.wsn-header.wsn-open{border-bottom-color:var(--wsn-line);background:rgba(255,255,255,.97)}
+.wsn-header.wsn-scrolled{box-shadow:0 10px 30px -24px rgba(22,21,19,.35)}
+.wsn-bar{display:flex;align-items:center;gap:28px;height:76px;transition:height .25s}
+.wsn-scrolled .wsn-bar{height:66px}
+.wsn-logo{display:flex;align-items:center;flex:none}
+.wsn-logo img{height:40px;width:auto;display:block}
+.wsn-nav{flex:1;display:flex;justify-content:center}
+.wsn-menu{list-style:none;margin:0;padding:4px;display:flex;gap:2px;position:relative;background:transparent;border-radius:999px}
+.wsn-trigger{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--wsn-ink);position:relative;z-index:1;transition:color .2s}
+.wsn-trigger svg{width:14px;height:14px;transition:transform .25s;color:var(--wsn-soft)}
+.wsn-trigger[aria-expanded="true"]{color:var(--wsn-violet)}
+.wsn-trigger[aria-expanded="true"] svg{transform:rotate(180deg);color:var(--wsn-violet)}
+.wsn-hl{position:absolute;top:4px;height:40px;border-radius:999px;background:var(--wsn-violet-soft);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
+.wsn-actions{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.wsn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap;transition:background .2s,transform .15s,box-shadow .2s}
+.wsn-btn svg{width:15px;height:15px;transition:transform .2s}
+.wsn-btn:hover svg{transform:translateX(3px)}
+.wsn-btn:active{transform:scale(.98)}
+.wsn-btn-primary{background:var(--wsn-violet);color:#fff;box-shadow:0 8px 20px -10px rgba(86,59,219,.7)}
+.wsn-btn-primary:hover{background:var(--wsn-violet-2)}
+.wsn-burger{display:none;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--wsn-line);background:#fff}
+.wsn-burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--wsn-ink);transition:transform .25s,opacity .2s}
+.wsn-burger span+span{margin-top:4px}
+.wsn-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.wsn-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.wsn-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* dropdown that morphs between panels */
+.wsn-dd{position:absolute;top:calc(100% + 8px);left:0;width:0;height:0;opacity:0;visibility:hidden;transform:translateY(-6px);background:var(--wsn-bg);border:1px solid var(--wsn-line);border-radius:22px;box-shadow:0 40px 80px -40px rgba(22,21,19,.45),0 12px 24px -16px rgba(86,59,219,.25);overflow:hidden;
+  transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s,width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1),left .32s cubic-bezier(.2,.8,.2,1)}
+.wsn-dd.wsn-show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.wsn-dd.wsn-instant{transition:opacity .2s,transform .25s,visibility 0s}
+.wsn-panel{position:absolute;top:0;left:0;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.wsn-panel.wsn-active{opacity:1;pointer-events:auto;transform:none!important}
+.wsn-panel.wsn-from-r{transform:translateX(24px)}.wsn-panel.wsn-from-l{transform:translateX(-24px)}
+.wsn-overlay{position:fixed;left:0;right:0;bottom:0;top:var(--wsn-top,0);background:rgba(22,21,19,.16);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:999}
+.wsn-overlay.wsn-show{opacity:1;visibility:visible;transition-delay:0s}
+
+/* panel content */
+.wsn-label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--wsn-soft);margin:2px 10px 8px;display:flex;align-items:center;gap:8px}
+.wsn-label i{width:6px;height:6px;border-radius:2px;background:var(--wsn-blue);display:inline-block}
+.wsn-label i.v{background:var(--wsn-violet)}
+.wsn-items{display:grid;gap:2px}
+.wsn-item{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:10px;border-radius:14px;transition:background .18s}
+.wsn-item:hover,.wsn-item:focus-visible{background:#F7F6FD}
+.wsn-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--wsn-blue-soft);color:#1E87C2;transition:transform .2s,background .2s,color .2s}
+.wsn-ico.v{background:var(--wsn-violet-soft);color:var(--wsn-violet)}
+.wsn-item:hover .wsn-ico{transform:translateY(-1px) scale(1.04);background:var(--wsn-violet);color:#fff}
+.wsn-ico svg{width:20px;height:20px}
+.wsn-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.3}
+.wsn-name .wsn-arrow{width:13px;height:13px;color:var(--wsn-violet);opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.wsn-item:hover .wsn-arrow{opacity:1;transform:none}
+.wsn-desc{display:block;margin-top:3px;font-size:12px;font-weight:400;line-height:1.3;letter-spacing:0;color:var(--wsn-ink2)}
+.wsn-badge{font-size:10px;font-weight:500;letter-spacing:.03em;padding:2px 7px;border-radius:999px;background:var(--wsn-violet);color:#fff;text-transform:uppercase}
+.wsn-badge.b{background:var(--wsn-blue-soft);color:#1E87C2}
+
+.wsn-products{width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 272px;gap:8px 12px}
+.wsn-col{display:grid;align-content:start;gap:16px}
+.wsn-uc{width:780px;display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:12px}
+.wsn-res{width:780px;display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:12px}
+.wsn-about{width:640px;display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:12px}
+.wsn-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px}
+
+/* featured card */
+.wsn-feature{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:236px;border-radius:16px;overflow:hidden;padding:16px;color:#fff;isolation:isolate}
+.wsn-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.wsn-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,21,19,0) 30%,rgba(30,20,90,.85) 100%)}
+.wsn-feature:hover img{transform:scale(1.05)}
+.wsn-feature .wsn-kicker{align-self:flex-start;font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:3px 9px;position:absolute;top:14px;left:14px}
+.wsn-feature strong{font-size:14px;line-height:1.3;font-weight:400;letter-spacing:0}
+.wsn-feature span.wsn-more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:400;opacity:.85}
+.wsn-feature span.wsn-more svg{width:13px;height:13px;transition:transform .2s}
+.wsn-feature:hover span.wsn-more svg{transform:translateX(3px)}
+.wsn-side{display:grid;gap:10px;align-content:start}
+.wsn-mini{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,#E8F5FC,#EEEAFB);transition:transform .2s}
+.wsn-mini:hover{transform:translateY(-1px)}
+.wsn-mini .wsn-ico{background:#fff;color:var(--wsn-violet)}
+.wsn-mini b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.wsn-mini small{display:block;font-size:12px;letter-spacing:0;color:var(--wsn-ink2);line-height:1.3;margin-top:2px}
+
+.wsn-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px -24px -24px;padding:14px 24px;background:#FAF9FE;border-top:1px solid var(--wsn-line);font-size:13px;color:var(--wsn-ink2)}
+.wsn-foot nav{display:flex;gap:18px}
+.wsn-foot a{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--wsn-violet)}
+.wsn-foot a svg{width:13px;height:13px;transition:transform .2s}
+.wsn-foot a:hover svg{transform:translateX(3px)}
+
+/* mobile */
+.wsn-mobile{position:fixed;left:0;right:0;top:var(--wsn-top,76px);bottom:0;z-index:998;background:#fff;overflow-y:auto;overscroll-behavior:contain;padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s,visibility 0s .25s}
+.wsn-mobile.wsn-show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.wsn-msec{border-bottom:1px solid var(--wsn-line)}
+.wsn-msec>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.wsn-msec>button svg{width:18px;height:18px;transition:transform .25s;color:var(--wsn-soft)}
+.wsn-msec>button[aria-expanded="true"] svg{transform:rotate(180deg);color:var(--wsn-violet)}
+.wsn-mbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.wsn-mbody>div{overflow:hidden}
+.wsn-msec.wsn-on .wsn-mbody{grid-template-rows:1fr}
+.wsn-mbody .wsn-label{margin:6px 10px 4px}
+.wsn-mbody .wsn-items{padding-bottom:14px}
+.wsn-mbody .wsn-desc{display:none}
+.wsn-mbody .wsn-item{grid-template-columns:36px 1fr;align-items:center}
+.wsn-mbody .wsn-ico{width:36px;height:36px}
+.wsn-mcta{display:grid;gap:10px;margin-top:20px}
+.wsn-mcta .wsn-btn{height:52px;font-size:16px}
+
+@media (max-width:1180px){.wsn-products{width:min(1120px,calc(100vw - 90px));grid-template-columns:repeat(3,minmax(0,1fr))}.wsn-products .wsn-side{display:none}}
+@media (max-width:1023px){.wsn-nav,.wsn-dd,.wsn-overlay{display:none}.wsn-burger{display:flex}.wsn-bar{height:68px}.wsn-scrolled .wsn-bar{height:62px}.wsn-logo img{height:34px}.wsn-actions .wsn-btn{height:40px;padding:0 16px;font-size:14px}}
+@media (max-width:620px){.wsn-announce .wsn-msg{display:none}}
+@media (max-width:520px){.wsn-actions .wsn-btn{display:none}.wsn-announce{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.wsn-root *,.wsn-root *::before,.wsn-root *::after{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wsn-root" id="wsnRoot">
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="wsn-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wsn-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wsn-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v4h4"/><path d="M18 7v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/><path d="M8.5 9h4M8.5 12.5h3"/></g></symbol>
+      <symbol id="i-builder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="11" r="1.8"/><path d="M7.5 16c.5-1.4 1.4-2 2.5-2s2 .6 2.5 2"/><path d="M14 12h2M14 15h2"/></g></symbol>
+      <symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/><path d="M15 3l1.2 1.8L18 6"/></g></symbol>
+      <symbol id="i-interview" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M16 9l5-3v8l-5-3"/><circle cx="9.5" cy="9.5" r="2"/><path d="M6.5 19h6M9.5 15v4"/></g></symbol>
+      <symbol id="i-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12v2h2v-2"/></g></symbol>
+      <symbol id="i-tracker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></g></symbol>
+      <symbol id="i-contacts" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h3M3 12h3M3 16h3"/><circle cx="12.5" cy="10" r="2.2"/><path d="M9 16.5c.6-1.7 1.9-2.5 3.5-2.5s2.9.8 3.5 2.5"/></g></symbol>
+      <symbol id="i-salary" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.7.8-2.7 2s1.2 1.7 2.7 2 2.7.9 2.7 2.1-1.1 2.1-2.7 2.1c-1.3 0-2.4-.6-2.9-1.5"/><path d="M12 6.3v1.5M12 16.2v1.5"/></g></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1.5M6.5 8v8M10 5v14M13.5 9v6M17 7v10M20.5 11v2"/></g></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7.5 16v-3M11 16v-5M14.5 16v-2M18 16v-4"/></g></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="14" rx="2"/><path d="M7 7h5M7 10h5M7 13h3"/><rect x="9" y="7" width="11" height="14" rx="2" fill="#fff"/><path d="M12 12l2 2 3-3.5"/></g></symbol>
+      <symbol id="i-template" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><path d="M10 8v13"/><path d="M13 12h4M13 15.5h4"/></g></symbol>
+      <symbol id="i-uni" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4l9.5 5-9.5 5z"/><path d="M6 11v5c1.6 1.6 3.8 2.5 6 2.5s4.4-.9 6-2.5v-5"/><path d="M21 9.5v5"/></g></symbol>
+      <symbol id="i-workforce" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 2.9-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M17.5 14.6c1.6.6 2.6 2 3 4.4"/></g></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></g></symbol>
+      <symbol id="i-market" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></g></symbol>
+      <symbol id="i-blog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></g></symbol>
+      <symbol id="i-webinar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v4.5l4-2.25z"/><path d="M8 21h8"/></g></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></g></symbol>
+      <symbol id="i-kit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v12M3 12.5h18"/><path d="M12 8c-1.5-3.5-5-3.5-5-1.2C7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></g></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></g></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6.5 19c.8-3 2.9-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></g></symbol>
+      <symbol id="i-careers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c3-1 4-4 4.5-7.5L12 4l2.5 7.5C15 15 16 18 19 19"/><path d="M8.5 14.5h7"/></g></symbol>
+      <symbol id="i-hire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 13.5l2 2 4-4"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- announcement bar -->
+  <div class="wsn-announce" id="wsnAnnounce">
+    <div class="wsn-wrap">
+      <a href="https://writesea.com/resources/career-fair-activation-kit/"><span class="wsn-tag">Free kit</span><span class="wsn-msg">Turn career fair conversations into opportunities.</span><b>Get the Career Fair Kit</b></a>
+      <button class="wsn-x" type="button" aria-label="Dismiss announcement"><svg width="14" height="14"><use href="#wsn-x"/></svg></button>
+    </div>
+  </div>
+
+  <header class="wsn-header" id="wsnHeader">
+    <div class="wsn-wrap wsn-bar">
+      <a class="wsn-logo" href="https://writesea.com/" aria-label="WriteSea home"><img src="https://writesea.com/wp-content/uploads/2025/06/image-55-2.webp" alt="WriteSea" width="121" height="40"></a>
+
+      <nav class="wsn-nav" aria-label="Main">
+        <ul class="wsn-menu" id="wsnMenu">
+          <li><button class="wsn-trigger" type="button" aria-expanded="false" aria-controls="wsn-p-products" data-panel="products">Products<svg><use href="#wsn-chev"/></svg></button></li>
+          <li><button class="wsn-trigger" type="button" aria-expanded="false" aria-controls="wsn-p-usecases" data-panel="usecases">Use Cases<svg><use href="#wsn-chev"/></svg></button></li>
+          <li><button class="wsn-trigger" type="button" aria-expanded="false" aria-controls="wsn-p-resources" data-panel="resources">Resources<svg><use href="#wsn-chev"/></svg></button></li>
+          <li><button class="wsn-trigger" type="button" aria-expanded="false" aria-controls="wsn-p-about" data-panel="about">About<svg><use href="#wsn-chev"/></svg></button></li>
+          <li aria-hidden="true" class="wsn-hl" id="wsnHl"></li>
+        </ul>
+      </nav>
+
+      <div class="wsn-actions">
+        <a class="wsn-btn wsn-btn-primary" href="https://writesea.com/request-demo/">Book a demo<svg><use href="#wsn-arrow"/></svg></a>
+        <button class="wsn-burger" id="wsnBurger" type="button" aria-expanded="false" aria-controls="wsnMobile" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+
+    <!-- desktop dropdown -->
+    <div class="wsn-wrap" style="position:relative;height:0">
+      <div class="wsn-dd" id="wsnDd">
+
+        <!-- PRODUCTS -->
+        <div class="wsn-panel" id="wsn-p-products" data-panel="products" role="region" aria-label="Products">
+          <div class="wsn-products">
+            <div class="wsn-col">
+              <div>
+                <p class="wsn-label"><i></i>Career OS · Prepare</p>
+                <div class="wsn-items">
+                  <a class="wsn-item" href="https://writesea.com/ai-resume-review/"><span class="wsn-ico"><svg><use href="#i-review"/></svg></span><span><span class="wsn-name">AI Resume Review<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Instant, ATS-aware feedback on every draft.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/ai-resume-builder/"><span class="wsn-ico"><svg><use href="#i-builder"/></svg></span><span><span class="wsn-name">AI Resume Builder<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Guided resumes built from each student's experience.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/ai-cover-letter-generator/"><span class="wsn-ico"><svg><use href="#i-letter"/></svg></span><span><span class="wsn-name">AI Cover Letter Generator<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">A tailored first draft for every application.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/ai-interview-prep/"><span class="wsn-ico"><svg><use href="#i-interview"/></svg></span><span><span class="wsn-name">AI Interview Prep<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Practice questions with scored video feedback.</span></span></a>
+                </div>
+              </div>
+            </div>
+            <div class="wsn-col">
+              <div>
+                <p class="wsn-label"><i></i>Job search</p>
+                <div class="wsn-items">
+                  <a class="wsn-item" href="https://writesea.com/job-feed/"><span class="wsn-ico"><svg><use href="#i-feed"/></svg></span><span><span class="wsn-name">Job Feed<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Roles matched to each student's resume.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/job-tracker/"><span class="wsn-ico"><svg><use href="#i-tracker"/></svg></span><span><span class="wsn-name">Job Tracker<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Every application, interview and offer in one view.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/contact-tracker/"><span class="wsn-ico"><svg><use href="#i-contacts"/></svg></span><span><span class="wsn-name">Contact Tracker<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Networking contacts and follow-ups, organized.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/salary-benefits-negotiation/"><span class="wsn-ico"><svg><use href="#i-salary"/></svg></span><span><span class="wsn-name">Salary &amp; Benefits Negotiation<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Prepare for offer conversations with confidence.</span></span></a>
+                </div>
+              </div>
+            </div>
+            <div class="wsn-col">
+              <div>
+                <p class="wsn-label"><i class="v"></i>Present &amp; prove</p>
+                <div class="wsn-items">
+                  <a class="wsn-item" href="https://writesea.com/headshot-os/"><span class="wsn-ico v"><svg><use href="#i-camera"/></svg></span><span><span class="wsn-name">Headshot OS<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Professional headshots from everyday photos.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/voice-ai-outcomes-tracking/"><span class="wsn-ico v"><svg><use href="#i-voice"/></svg></span><span><span class="wsn-name">Voice AI Outcomes Tracking<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Voice check-ins that capture verified outcomes.</span></span></a>
+                </div>
+              </div>
+              <div>
+                <p class="wsn-label"><i class="v"></i>For career teams</p>
+                <div class="wsn-items">
+                  <a class="wsn-item" href="https://writesea.com/admin-dashboard/"><span class="wsn-ico v"><svg><use href="#i-dashboard"/></svg></span><span><span class="wsn-name">Admin Dashboard<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Engagement and outcomes across your institution.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/resume-review-engine/"><span class="wsn-ico v"><svg><use href="#i-engine"/></svg></span><span><span class="wsn-name">Resume Review Engine<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Review resumes at scale against your standards.</span></span></a>
+                  <a class="wsn-item" href="https://writesea.com/resume-template-builder/"><span class="wsn-ico v"><svg><use href="#i-template"/></svg></span><span><span class="wsn-name">Resume Template Builder<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Approved, branded templates for your students.</span></span></a>
+                </div>
+              </div>
+            </div>
+            <div class="wsn-side">
+              <a class="wsn-feature" href="https://writesea.com/blog/career-readiness-ai-economy/">
+                <img src="https://writesea.com/wp-content/uploads/2025/06/New-Banner-87.png" alt="" loading="lazy">
+                <span class="wsn-kicker">From the blog</span>
+                <strong>The New Rules of Career Readiness in an AI Economy</strong>
+                <span class="wsn-more">Read the article<svg><use href="#wsn-arrow"/></svg></span>
+              </a>
+              <a class="wsn-mini" href="https://writesea.com/request-demo/">
+                <span class="wsn-ico"><svg><use href="#i-hire"/></svg></span>
+                <span><b>Hiring OS <span class="wsn-badge">Soon</span></b><small>Connect ready students with partner employers.</small></span>
+              </a>
+            </div>
+            <div class="wsn-foot">
+              <span>Every product writes to one record per learner.</span>
+              <nav><a href="https://writesea.com/request-demo/">Book a demo<svg><use href="#wsn-arrow"/></svg></a></nav>
+            </div>
+          </div>
+        </div>
+
+        <!-- USE CASES -->
+        <div class="wsn-panel" id="wsn-p-usecases" data-panel="usecases" role="region" aria-label="Use cases">
+          <div class="wsn-uc">
+            <div>
+              <p class="wsn-label"><i></i>Who we serve</p>
+              <div class="wsn-items">
+                <a class="wsn-item" href="https://writesea.com/higher-education/"><span class="wsn-ico"><svg><use href="#i-uni"/></svg></span><span><span class="wsn-name">Higher Education<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Career readiness and verified outcomes for colleges and universities.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/workforce-development/"><span class="wsn-ico"><svg><use href="#i-workforce"/></svg></span><span><span class="wsn-name">Workforce Development<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Prepare job seekers and track placements at scale.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/non-profit-professional-organizations/"><span class="wsn-ico v"><svg><use href="#i-heart"/></svg></span><span><span class="wsn-name">Non-Profit &amp; Professional Organizations<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Career support for members and the communities you serve.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/job-boards-career-marketplaces/"><span class="wsn-ico v"><svg><use href="#i-market"/></svg></span><span><span class="wsn-name">Job Boards &amp; Career Marketplaces<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Add AI career tools to your platform.</span></span></a>
+              </div>
+            </div>
+            <a class="wsn-feature" href="https://writesea.com/blog/why-every-university-needs-an-employability-strategy-not-just-a-career-center/">
+              <img src="https://writesea.com/wp-content/uploads/2026/08/New-Banner_Square-65-1.png" alt="" loading="lazy">
+              <span class="wsn-kicker">From the blog</span>
+              <strong>Why Every University Needs an Employability Strategy, Not Just a Career Center</strong>
+              <span class="wsn-more">Read the article<svg><use href="#wsn-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="wsn-panel" id="wsn-p-resources" data-panel="resources" role="region" aria-label="Resources">
+          <div class="wsn-res">
+            <div>
+              <p class="wsn-label"><i></i>Learn</p>
+              <div class="wsn-grid2">
+                <a class="wsn-item" href="https://writesea.com/blog/"><span class="wsn-ico"><svg><use href="#i-blog"/></svg></span><span><span class="wsn-name">Blog<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Insights on career readiness and AI.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/webinars/"><span class="wsn-ico"><svg><use href="#i-webinar"/></svg></span><span><span class="wsn-name">Webinars<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Sessions with career services leaders.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/executive-interviews/"><span class="wsn-ico v"><svg><use href="#i-mic"/></svg></span><span><span class="wsn-name">Executive Interviews<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Conversations with leaders in education and work.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/upcoming-events/"><span class="wsn-ico v"><svg><use href="#i-calendar"/></svg></span><span><span class="wsn-name">Upcoming Events<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Where to meet the WriteSea team next.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/resources/career-fair-activation-kit/" style="grid-column:1/-1"><span class="wsn-ico"><svg><use href="#i-kit"/></svg></span><span><span class="wsn-name">Career Fair Activation Kit <span class="wsn-badge b">Free kit</span><svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Turn career fair conversations into opportunities.</span></span></a>
+              </div>
+            </div>
+            <a class="wsn-feature" href="https://writesea.com/blog/the-skills-based-university-preparing-students-beyond-the-degree/">
+              <img src="https://writesea.com/wp-content/uploads/2025/06/New-Banner-83.png" alt="" loading="lazy">
+              <span class="wsn-kicker">From the blog</span>
+              <strong>The Skills-Based University: Preparing Students Beyond the Degree</strong>
+              <span class="wsn-more">Read the article<svg><use href="#wsn-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="wsn-panel" id="wsn-p-about" data-panel="about" role="region" aria-label="About">
+          <div class="wsn-about">
+            <div>
+              <p class="wsn-label"><i class="v"></i>Company</p>
+              <div class="wsn-items">
+                <a class="wsn-item" href="https://writesea.com/about/"><span class="wsn-ico v"><svg><use href="#i-info"/></svg></span><span><span class="wsn-name">About Us<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Our mission and story.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/about/#leadership-team"><span class="wsn-ico v"><svg><use href="#i-team"/></svg></span><span><span class="wsn-name">Leadership Team<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">The people behind WriteSea.</span></span></a>
+                <a class="wsn-item" href="https://writesea.com/careers/"><span class="wsn-ico v"><svg><use href="#i-careers"/></svg></span><span><span class="wsn-name">Careers<svg class="wsn-arrow"><use href="#wsn-arrow"/></svg></span><span class="wsn-desc">Join the team building WriteSea.</span></span></a>
+              </div>
+            </div>
+            <a class="wsn-feature" href="https://writesea.com/blog/the-future-of-ai-in-career-services-what-universities-should-prepare-for-in-2027/">
+              <img src="https://writesea.com/wp-content/uploads/2025/06/New-Banner-85.png" alt="" loading="lazy">
+              <span class="wsn-kicker">From the blog</span>
+              <strong>The Future of AI in Career Services: What Universities Should Prepare For in 2027</strong>
+              <span class="wsn-more">Read the article<svg><use href="#wsn-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="wsn-overlay" id="wsnOverlay"></div>
+
+  <!-- mobile menu (built from the desktop panels by the script) -->
+  <div class="wsn-mobile" id="wsnMobile" aria-label="Menu">
+    <div class="wsn-wrap" id="wsnMobileBody">
+      <div class="wsn-mcta"><a class="wsn-btn wsn-btn-primary" href="https://writesea.com/request-demo/">Book a demo<svg><use href="#wsn-arrow"/></svg></a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wsnRoot'); if (!root) return;
+  var header = document.getElementById('wsnHeader'), dd = document.getElementById('wsnDd'), overlay = document.getElementById('wsnOverlay');
+  var menu = document.getElementById('wsnMenu'), hl = document.getElementById('wsnHl');
+  var triggers = [].slice.call(root.querySelectorAll('.wsn-trigger'));
+  var panels = {}; [].slice.call(root.querySelectorAll('.wsn-panel')).forEach(function (p) { panels[p.dataset.panel] = p; });
+  var order = triggers.map(function (t) { return t.dataset.panel; });
+  var current = null, openTimer, closeTimer;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // announcement bar (dismiss remembered on this device only)
+  var ann = document.getElementById('wsnAnnounce');
+  try { if (localStorage.getItem('wsnAnnounceClosed') === '1') ann.hidden = true; } catch (e) {}
+  ann.querySelector('.wsn-x').addEventListener('click', function () { ann.hidden = true; try { localStorage.setItem('wsnAnnounceClosed', '1'); } catch (e) {} setTop(); });
+
+  function moveHl(t) {
+    if (!t) { hl.style.opacity = 0; return; }
+    var mr = menu.getBoundingClientRect(), r = t.getBoundingClientRect();
+    hl.style.width = r.width + 'px'; hl.style.transform = 'translateX(' + (r.left - mr.left - 4) + 'px)'; hl.style.opacity = 1;
+  }
+  function size(p, t) {
+    var w = p.offsetWidth, h = p.offsetHeight, wrap = dd.parentElement.getBoundingClientRect(), r = t.getBoundingClientRect();
+    var left = r.left + r.width / 2 - wrap.left - w / 2;
+    var gut = 16; left = Math.max(gut, Math.min(left, wrap.width - w - gut));
+    if (wrap.width - 2 * gut < w) left = (wrap.width - w) / 2;
+    dd.style.width = w + 'px'; dd.style.height = h + 'px'; dd.style.left = left + 'px';
+  }
+  function open(name) {
+    clearTimeout(closeTimer);
+    var t = triggers[order.indexOf(name)], p = panels[name];
+    if (current === name) return;
+    var wasOpen = !!current, dir = wasOpen ? (order.indexOf(name) > order.indexOf(current) ? 'wsn-from-r' : 'wsn-from-l') : '';
+    Object.keys(panels).forEach(function (k) {
+      var el = panels[k]; el.classList.remove('wsn-from-r', 'wsn-from-l');
+      if (k !== name) { el.classList.remove('wsn-active'); el.setAttribute('aria-hidden', 'true'); }
+    });
+    if (dir) { p.classList.add(dir); void p.offsetWidth; }
+    if (!wasOpen) dd.classList.add('wsn-instant');
+    size(p, t);
+    if (!wasOpen) { void dd.offsetWidth; dd.classList.remove('wsn-instant'); }
+    p.classList.add('wsn-active'); p.removeAttribute('aria-hidden');
+    triggers.forEach(function (x) { x.setAttribute('aria-expanded', x === t ? 'true' : 'false'); });
+    setTop(); dd.classList.add('wsn-show'); overlay.classList.add('wsn-show'); header.classList.add('wsn-open');
+    moveHl(t); current = name;
+  }
+  function close(focusBack) {
+    clearTimeout(openTimer);
+    if (!current) return;
+    var t = triggers[order.indexOf(current)];
+    dd.classList.remove('wsn-show'); overlay.classList.remove('wsn-show'); header.classList.remove('wsn-open');
+    triggers.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+    Object.keys(panels).forEach(function (k) { panels[k].classList.remove('wsn-active'); panels[k].setAttribute('aria-hidden', 'true'); });
+    moveHl(null); current = null;
+    if (focusBack && t) t.focus();
+  }
+  triggers.forEach(function (t) {
+    var name = t.dataset.panel;
+    t.addEventListener('click', function () { current === name ? close() : open(name); });
+    t.addEventListener('mouseenter', function () { if (!fine.matches) return; clearTimeout(closeTimer); clearTimeout(openTimer); openTimer = setTimeout(function () { open(name); }, current ? 0 : 70); });
+    t.addEventListener('mouseleave', function () { clearTimeout(openTimer); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(name); var f = panels[name].querySelector('a'); if (f) f.focus(); }
+    });
+  });
+  [header, dd].forEach(function (el) {
+    el.addEventListener('mouseleave', function () { if (fine.matches) closeTimer = setTimeout(close, 180); });
+    el.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
+  });
+  overlay.addEventListener('click', function () { close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (current) close(true); else if (mob.classList.contains('wsn-show')) toggleMobile(false); } });
+  root.addEventListener('focusout', function (e) { if (current && !root.contains(e.relatedTarget)) close(); });
+  window.addEventListener('resize', function () { if (current) size(panels[current], triggers[order.indexOf(current)]); setTop(); });
+
+  // header shadow + shrink on scroll
+  var onScroll = function () { header.classList.toggle('wsn-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // mobile menu: accordion built from the desktop panels
+  var mob = document.getElementById('wsnMobile'), body = document.getElementById('wsnMobileBody'), burger = document.getElementById('wsnBurger');
+  var cta = body.querySelector('.wsn-mcta');
+  triggers.forEach(function (t, i) {
+    var sec = document.createElement('div'); sec.className = 'wsn-msec';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = t.textContent + '<svg><use href="#wsn-chev"/></svg>';
+    var wrap = document.createElement('div'); wrap.className = 'wsn-mbody';
+    var inner = document.createElement('div');
+    [].slice.call(panels[t.dataset.panel].querySelectorAll('.wsn-label, .wsn-item')).forEach(function (n) {
+      var c = n.cloneNode(true); c.removeAttribute('style');
+      if (c.classList.contains('wsn-item')) { var g = inner.lastChild; if (!g || !g.classList || !g.classList.contains('wsn-items')) { g = document.createElement('div'); g.className = 'wsn-items'; inner.appendChild(g); } g.appendChild(c); }
+      else inner.appendChild(c);
+    });
+    wrap.appendChild(inner); sec.appendChild(btn); sec.appendChild(wrap); body.insertBefore(sec, cta);
+    btn.addEventListener('click', function () { var on = !sec.classList.contains('wsn-on'); sec.classList.toggle('wsn-on', on); btn.setAttribute('aria-expanded', on); });
+  });
+  function setTop() { var r = header.getBoundingClientRect(); root.style.setProperty('--wsn-top', Math.max(0, r.bottom) + 'px'); }
+  function toggleMobile(on) {
+    setTop(); mob.classList.toggle('wsn-show', on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () { toggleMobile(!mob.classList.contains('wsn-show')); });
+  [].slice.call(mob.querySelectorAll('a')).forEach(function (a) { a.addEventListener('click', function () { toggleMobile(false); }); });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) toggleMobile(false); else close(); });
+})();
+</script>
+
+
+<main id="main">
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Prepare every student. Place every graduate. <em>Prove it</em> on one platform.</h1>
+        <p class="lead">WriteSea is the career platform for colleges and universities. Students get AI help with resumes, interviews and headshots. Your team gets verified job outcomes from every graduating class.</p>
+        <div class="ctas"><a class="btn" href="#demo">Book a demo</a><a class="btn line" href="#platform">Explore the platform</a></div>
+        <p class="note">Used at 60+ colleges and universities</p>
+      </div>
+      <div class="stack" id="stack">
+        <svg viewBox="0 0 600 540" role="img" aria-labelledby="stackTitle" id="road">
+          <title id="stackTitle">One student's path on WriteSea, from first login to first job: Career OS, Headshot OS, Hiring OS and Engage OS along a road built on the Student Record</title>
+          <defs>
+            <linearGradient id="hireG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AAFED"/><stop offset="1" stop-color="#563BDB"/></linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D8EFFB"/><stop offset="1" stop-color="#D8EFFB" stop-opacity="0"/></radialGradient>
+            <radialGradient id="fadeG" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="fade"><rect width="600" height="540" fill="url(#fadeG)"/></mask>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#BBB1F1"/></pattern>
+          </defs>
+          <rect x="0" y="0" width="600" height="540" fill="url(#dots)" opacity=".55" mask="url(#fade)"/>
+          <circle cx="300" cy="270" r="250" fill="url(#glow)"/>
+          <!-- the road is the Student Record -->
+          <g class="plate" data-l="4">
+            <path id="roadPath" d="M60 486 C 200 486, 170 380, 300 372 S 470 330, 420 250 S 300 170, 380 110 S 500 56, 548 60" fill="none" stroke="#563BDB" stroke-width="34" stroke-linecap="round"/>
+            <path d="M60 486 C 200 486, 170 380, 300 372 S 470 330, 420 250 S 300 170, 380 110 S 500 56, 548 60" fill="none" stroke="#7862E2" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round" class="lane"/>
+            <text font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" letter-spacing="1.5" fill="#F7F5FD" dy="3.5"><textPath href="#roadPath" startOffset="8%">STUDENT RECORD · ONE PER STUDENT</textPath></text>
+          </g>
+          <!-- start and finish -->
+          <g transform="translate(60 486)">
+            <circle r="22" fill="#fff" stroke="#563BDB" stroke-width="2.5"/>
+            <path d="M-12 -2 L0 -9 L12 -2 L0 5 Z" fill="#563BDB"/><path d="M-7 1 v6 c4 3 10 3 14 0 v-6" fill="none" stroke="#563BDB" stroke-width="2"/>
+            <text x="0" y="40" text-anchor="middle" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">First login</text>
+          </g>
+          <g transform="translate(548 60)">
+            <circle r="22" fill="#563BDB"/>
+            <path d="M-6 9 V-11 M-6 -11 h13 l-3 5 l3 5 h-13" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <text x="0" y="40" text-anchor="middle" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">First job</text>
+          </g>
+          
+          <g class="plate mile" data-l="0" data-t="0.2" data-dx="-184" data-dy="-74">
+            <circle class="pin" r="9" fill="#fff" stroke="#3AAFED" stroke-width="3"/>
+            <g class="cardpos"><g class="float ">
+              <rect x="0" y="0" width="168" height="58" rx="12" fill="#fff" stroke="#DDD8F8"/>
+              <rect x="10" y="10" width="38" height="38" rx="9" fill="#3AAFED"/>
+              <g transform="translate(19 19)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12V6z"/><path d="M12 1v5h5M6 11h7M6 15h5"/></g>
+              <text x="58" y="27" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-weight="700" font-size="14" fill="#161513">Career OS</text>
+              <text x="58" y="44" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">Prepare</text>
+              
+            </g></g>
+          </g>
+          
+          <g class="plate mile" data-l="1" data-t="0.43" data-dx="18" data-dy="8">
+            <circle class="pin" r="9" fill="#fff" stroke="#563BDB" stroke-width="3"/>
+            <g class="cardpos"><g class="float f2">
+              <rect x="0" y="0" width="168" height="58" rx="12" fill="#fff" stroke="#DDD8F8"/>
+              <rect x="10" y="10" width="38" height="38" rx="9" fill="#563BDB"/>
+              <g transform="translate(19 19)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="4" width="20" height="14" rx="2"/><circle cx="10" cy="11" r="3.5"/><path d="M6 4l1.5-3h5L14 4"/></g>
+              <text x="58" y="27" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-weight="700" font-size="14" fill="#161513">Headshot OS</text>
+              <text x="58" y="44" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">Present</text>
+              
+            </g></g>
+          </g>
+          
+          <g class="plate mile" data-l="2" data-t="0.64" data-dx="-196" data-dy="-30">
+            <circle class="pin" r="9" fill="#fff" stroke="url(#hireG)" stroke-width="3"/>
+            <g class="cardpos"><g class="float f3">
+              <rect x="0" y="0" width="168" height="58" rx="12" fill="#fff" stroke="#DDD8F8"/>
+              <rect x="10" y="10" width="38" height="38" rx="9" fill="url(#hireG)"/>
+              <g transform="translate(19 19)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="5" width="20" height="13" rx="2"/><path d="M6 5V3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M0 11h20"/></g>
+              <text x="58" y="27" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-weight="700" font-size="14" fill="#161513">Hiring OS</text>
+              <text x="58" y="44" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">Place</text>
+              <rect x="104" y="-10" width="40" height="18" rx="9" fill="#563BDB"/><text x="124" y="3" text-anchor="middle" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#fff">NEW</text>
+            </g></g>
+          </g>
+          
+          <g class="plate mile" data-l="3" data-t="0.85" data-dx="-60" data-dy="26">
+            <circle class="pin" r="9" fill="#fff" stroke="#B0DFF8" stroke-width="3"/>
+            <g class="cardpos"><g class="float ">
+              <rect x="0" y="0" width="168" height="58" rx="12" fill="#fff" stroke="#DDD8F8"/>
+              <rect x="10" y="10" width="38" height="38" rx="9" fill="#B0DFF8"/>
+              <g transform="translate(19 19)" fill="none" stroke="#161513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10v0M5 6v8M10 2v16M15 6v8M19 9v2"/></g>
+              <text x="58" y="27" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-weight="700" font-size="14" fill="#161513">Engage OS</text>
+              <text x="58" y="44" font-family="SF Pro Text, -apple-system, BlinkMacSystemFont, Helvetica Neue, Inter, Arial, sans-serif" font-size="10.5" fill="#55524C">Prove</text>
+              
+            </g></g>
+          </g>
+          <!-- a student travelling the road -->
+          <g class="walker">
+            <circle r="11" fill="#fff" stroke="#3AAFED" stroke-width="3"/>
+            <circle r="4.5" fill="#3AAFED"/>
+            <animateMotion dur="11s" repeatCount="indefinite" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#roadPath"/></animateMotion>
+          </g>
+        </svg>
+        <ul class="layers" id="layers">
+          <li><button type="button" data-l="0"><span class="dot d-coral"></span><b>Career OS</b><span>Prepare</span></button></li>
+          <li><button type="button" data-l="1"><span class="dot d-violet"></span><b>Headshot OS</b><span>Present</span></button></li>
+          <li><button type="button" data-l="2"><span class="dot d-hire"></span><b>Hiring OS</b><span class="new">New</span></button></li>
+          <li><button type="button" data-l="3"><span class="dot d-lime"></span><b>Engage OS</b><span>Prove</span></button></li>
+          <li><button type="button" data-l="4"><span class="dot d-char"></span><b>Student Record</b><span>The foundation</span></button></li>
+        </ul>
+        <p class="layer-desc" id="layerDesc" aria-live="polite">Follow one student from first login to first job.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar p1">
+        <div class="ui"><div class="mini"><div class="r"><b>Resume Review</b><span class="ok">Ready to send</span></div><div class="r"><span>Score</span><b>58 → 91</b></div></div></div>
+        <span class="chip">Career OS</span>
+        <h3>Every student, ready for the interview.</h3>
+      </article>
+      <article class="pillar p2">
+        <img src="assets/face-2.png" alt="A professional headshot made with Headshot OS" width="336" height="437" loading="lazy">
+        <span class="chip" style="position:relative;z-index:1">Headshot OS</span>
+        <h3>Every student, looking the part.</h3>
+      </article>
+      <article class="pillar p3">
+        <div class="ui"><div class="wave" id="pillarWave" aria-hidden="true"></div></div>
+        <span class="chip" style="background:rgba(176,223,248,.18);color:var(--lime)">Engage OS</span>
+        <h3>Every graduate, reached and on record.</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- What is -->
+<section class="sec" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="what">
+      <h2 class="h2">What is WriteSea?</h2>
+      <div>
+        <p>WriteSea brings students, career services and outcomes data onto one platform. <b>Students prepare. Graduates stay in touch. Your team sees all of it.</b></p>
+        <p>Every product writes to the same student record, so a resume review, a practice interview, a new headshot and a 6-month check-in call all add up to one story per student.</p>
+      </div>
+    </div>
+    <div class="logos">
+      <div class="head"><span class="mono">Trusted by 60+ colleges and universities</span><a class="mono" href="#demo" style="text-decoration:none">See how they use it ›</a></div>
+      <div class="lgrid">
+        <div><img src="assets/logos/stanford-university-logo.png" alt="Stanford University" loading="lazy"></div>
+        <div><img src="assets/logos/arizona-state-university-logo-png-transparent.png" alt="Arizona State University" loading="lazy"></div>
+        <div><img src="assets/logos/University_of_Alabama_logo-1.png" alt="The University of Alabama" loading="lazy"></div>
+        <div><img src="assets/logos/Oakton_College_Logo.png" alt="Oakton College" loading="lazy"></div>
+        <div><img src="assets/logos/New_TCC_LOGO.png" alt="Tulsa Community College" loading="lazy"></div>
+        <div><img src="assets/logos/Dillard_Main_Logo-Blue.png" alt="Dillard University" loading="lazy"></div>
+        <div><img src="assets/logos/LAN-5047-Logo-Langston-Horizontal-Color_0.png" alt="Langston University" loading="lazy"></div>
+        <div><img src="assets/logos/Xavier_University_Cincinnati_logo.png" alt="Xavier University" loading="lazy"></div>
+        <div><img src="assets/logos/Oklahoma_City_University_logo.svg.png" alt="Oklahoma City University" loading="lazy"></div>
+        <div><img src="assets/logos/Sitelogo_CCC_Logo.png" alt="City Colleges of Chicago" loading="lazy"></div>
+        <div><img src="assets/logos/ua-little-rock-h-rgb.png" alt="University of Arkansas at Little Rock" loading="lazy"></div>
+        <div><img src="assets/logos/Lewis_univ_logo.png" alt="Lewis University" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layered products -->
+<section class="sec" id="platform" style="border-top:1px solid var(--line)">
+  <div class="wrap hubs">
+    <div class="left">
+      <h2 class="h2">Career services is hard to scale. WriteSea makes it easier.</h2>
+      <p>One small team, thousands of students, and outcomes nobody can see. WriteSea gives each group the tools it needs, all running on the same student record.</p>
+      <div class="ctas"><a class="btn" href="#demo">Book a demo</a><a class="btn line" href="#see">See it work</a></div>
+    </div>
+    <div>
+      <div class="tier">
+        <span class="tier-h">Products students use</span>
+        <div class="tier-grid">
+          <article class="hub coral">
+            <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>Career OS</h3></div>
+            <p>Help students write resumes that get read and practice interviews until they feel easy.</p>
+            <ul><li>Resume Builder</li><li>Resume Review</li><li>Cover Letters</li><li>Mock Interviews</li><li>Job Tracker</li><li>Salary Negotiation</li></ul>
+            <a href="#see" data-open="0">Learn more</a>
+          </article>
+          <article class="hub violet">
+            <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><h3>Headshot OS</h3></div>
+            <p>Turn a few everyday photos into professional headshots for LinkedIn and the career fair.</p>
+            <ul><li>AI headshots</li><li>Outfits</li><li>Backgrounds</li><li>LinkedIn ready</li></ul>
+            <a href="#see" data-open="1">Learn more</a>
+          </article>
+        </div>
+      </div>
+      <div class="tier">
+        <span class="tier-h">Products your team uses</span>
+        <div class="tier-grid">
+          <article class="hub lime">
+            <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 11v2"/></svg></span><h3>Engage OS</h3></div>
+            <p>Reach every graduate with voice AI check-ins and record where they landed.</p>
+            <ul><li>Voice AI calls</li><li>Outcomes verification</li><li>Surveys</li><li>Campaigns</li></ul>
+            <a href="#see" data-open="2">Learn more</a>
+          </article>
+          <article class="hub hire">
+            <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Hiring OS<span class="new">New</span></h3></div>
+            <p>Curate partner jobs, connect ready students and track every application to hire.</p>
+            <ul><li>Partner jobs</li><li>ATS sync</li><li>Alumni referrals</li><li>Application funnel</li></ul>
+            <a href="#see" data-open="3">Learn more</a>
+          </article>
+        </div>
+      </div>
+      <div class="tier">
+        <span class="tier-h">The foundation</span>
+        <div class="tier-grid">
+          <article class="hub found">
+            <div style="display:grid;gap:10px">
+              <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>Student Record</h3></div>
+              <p>One record per student, from first login to alumni. Connected to the systems you already run.</p>
+            </div>
+            <div class="sys"><span>Canvas</span><span>Blackboard</span><span>Moodle</span><span>Ellucian</span><span>PeopleSoft</span><span>Banner</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Hiring OS spotlight (new product) -->
+<section class="sec hireos" id="hiring">
+  <div class="wrap grid">
+    <div>
+      <span class="kick"><span class="dot d-hire"></span>Coming next <span class="new">New</span></span>
+      <h2 class="h2">Hiring OS. <span style="color:var(--soft)">The job board, rebuilt for your campus.</span></h2>
+      <p class="lede">AI-powered employer and job board infrastructure. Hiring OS gives your institution one place to manage employer relationships, curate jobs, connect ready talent to opportunities, and track the application funnel from interest through hire.<span class="tag">Curate opportunities. Connect talent. Track every application.</span></p>
+      <div class="pairs" aria-label="What Hiring OS replaces"><div><s>Fragmented job sources</s><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg><b>Curated job marketplace</b></div><div><s>Manual approval workflows</s><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg><b>Partner & alumni workflows</b></div><div><s>Limited employer visibility</s><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg><b>Readiness-based access</b></div><div><s>Incomplete application data</s><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg><b>End-to-end tracking</b></div></div>
+      <div class="caps"><span>Partner + Sourced Jobs</span><span>ATS Sync + Job Imports</span><span>Cohort Targeting</span><span>Alumni Referrals</span><span>Application Funnel</span><span>Employer Analytics</span></div>
+      <div class="ctas"><a class="btn" href="#demo">Get early access</a><a class="btn line" href="#platform">See all products</a></div>
+    </div>
+    <div>
+      <div class="hwin" aria-label="Example: the Hiring OS employer workspace">
+        <div class="bar"><i></i><i></i><i></i><span>Hiring OS · Employer workspace</span><span class="new">New</span></div>
+        <div class="htabs" role="tablist" aria-label="Employer workspace" id="htabs">
+          <button type="button" role="tab" aria-selected="true">Jobs</button><button type="button" role="tab" aria-selected="false">Candidates</button><button type="button" role="tab" aria-selected="false">Interviews</button><button type="button" role="tab" aria-selected="false">Inbox</button><button type="button" role="tab" aria-selected="false">Talent</button><button type="button" role="tab" aria-selected="false">Analytics</button>
+        </div>
+        <div class="hbody">
+          <div class="hpane" id="hpane"></div>
+          <div class="funnel" id="funnel">
+            <h4>Application funnel</h4>
+            <div class="fstep"><div>Interested<b>1,240</b></div><div class="tr"><span data-w="100"></span></div></div>
+            <div class="fstep"><div>Applied<b>612</b></div><div class="tr"><span data-w="49"></span></div></div>
+            <div class="fstep"><div>Interviewing<b>188</b></div><div class="tr"><span data-w="15"></span></div></div>
+            <div class="fstep"><div>Offers<b>64</b></div><div class="tr"><span data-w="5"></span></div></div>
+            <div class="fstep"><div>Hired<b>41</b></div><div class="tr"><span data-w="3.3"></span></div></div>
+          </div>
+        </div>
+        <div class="ats"><b>ATS connections</b><span>Greenhouse</span><span>Lever</span><span>Ashby</span><span>Workable</span><span>SmartRecruiters</span></div>
+      </div>
+      <p class="hnote">Product preview with sample data. Hiring OS is coming soon.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- AI coaches -->
+<section class="sec agents" id="agents">
+  <div class="wrap">
+    <div class="ag-head"><h2 class="h2" style="max-width:12em">Built-in AI coaches that work for students 24/7.</h2><p>Each coach lives inside a product and saves its work to the student record, so your team always has the full picture.</p></div>
+    <div class="track" id="track">
+      <article class="agent">
+        <div class="stage shot" id="ag1"><img class="bgshot" src="assets/screens/rr-main.jpg" alt="Resume Review screen in Career OS" style="object-position:0% 0%" loading="lazy">
+          <div class="bubble"><mark>Helped with</mark> the food bank social media.</div>
+          <div class="bubble new" id="ag1new">Grew the food bank's Instagram from 300 to 2,100 followers in one semester.</div>
+        </div>
+        <span class="by"><span class="dot d-coral"></span>Career OS</span>
+        <h3>Resume Coach</h3><p>Rewrites weak lines with real results and checks them against the job post.</p>
+      </article>
+      <article class="agent">
+        <div class="stage shot iv-shot"><img class="bgshot" src="assets/screens/int-results.jpg" alt="Mock interview results screen in Career OS" style="object-position:45% 30%" loading="lazy">
+          <div class="bubble">Tell me about a time you used data to change someone's mind.</div>
+          <div class="mic live" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bubble me">Score 86. Add the result: what changed?</div>
+        </div>
+        <span class="by"><span class="dot d-coral"></span>Career OS</span>
+        <h3>Interview Coach</h3><p>Asks real questions out loud and scores structure, pace and filler words.</p>
+      </article>
+      <article class="agent">
+        <div class="stage shot hs-shot"><img class="bgshot" src="assets/screens/hs-styles.jpg" alt="Choosing outfits in Headshot OS" style="object-position:50% 24%" loading="lazy">
+          <div class="styles" id="agStyles"><span class="on">Navy blazer</span><span>Studio grey</span><span>City office</span></div>
+          <div class="hs-faces" id="agFaces"><img src="assets/face-1.png" alt="" loading="lazy"><img src="assets/face-2.png" alt="" loading="lazy"><img src="assets/face-3.png" alt="" loading="lazy"></div>
+        </div>
+        <span class="by"><span class="dot d-violet"></span>Headshot OS</span>
+        <h3>Headshot Studio</h3><p>Generates professional headshots in the outfit and background a student picks.</p>
+      </article>
+      <article class="agent">
+        <div class="stage dark">
+          <div class="wave" id="agWave" aria-hidden="true"></div>
+          <span class="tagpop" id="agTag">Employed, data analyst</span>
+        </div>
+        <span class="by"><span class="dot d-lime"></span>Engage OS</span>
+        <h3>Outreach Agent</h3><p>Calls graduates with a friendly voice, asks how work is going and logs the answers.</p>
+      </article>
+    </div>
+    <div class="car-ctrl"><button type="button" id="prev" aria-label="Previous coach"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" id="next" aria-label="Next coach"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<!-- See it work -->
+<section class="sec" id="see">
+  <div class="wrap">
+    <h2 class="h2" style="max-width:14em">See each product at work.</h2>
+    <div class="acc">
+      <div class="acc-list" id="acc">
+        <div class="acc-item on"><button type="button" aria-expanded="true"><span class="dot d-coral"></span>Career OS</button><div class="body"><div><p>Resume Review grades every draft against ATS standards. The Cover Letter Generator writes a first draft for each job, and Mock Interviews score every answer on video.</p><div class="bar"><i></i></div></div></div></div>
+        <div class="acc-item"><button type="button" aria-expanded="false"><span class="dot d-violet"></span>Headshot OS</button><div class="body"><div><p>Students pick their outfits and backgrounds, and Headshot OS delivers a full professional photoshoot in minutes, no studio needed.</p><div class="bar"><i></i></div></div></div></div>
+        <div class="acc-item"><button type="button" aria-expanded="false"><span class="dot d-lime"></span>Engage OS</button><div class="body"><div><p>Six months after graduation, a voice AI calls each graduate. Press play to hear how answers become outcome data.</p><div class="bar"><i></i></div></div></div></div>
+        <div class="acc-item"><button type="button" aria-expanded="false"><span class="dot d-hire"></span>Hiring OS<span class="new">New</span></button><div class="body"><div><p>Employers post partner jobs and Hiring OS matches them to students who are ready. Watch one application move from interest to hire.</p><div class="bar"><i></i></div></div></div></div>
+      </div>
+      <div class="view">
+        <div class="pane v1 on"><div class="scr">
+          <div class="scr-tabs" role="tablist" aria-label="Career OS screens">
+            <button type="button" role="tab" aria-selected="true" data-k="0">Resume Review</button>
+            <button type="button" role="tab" aria-selected="false" data-k="1">Cover Letters</button>
+            <button type="button" role="tab" aria-selected="false" data-k="2">Mock Interviews</button>
+          </div>
+          <div class="scr-stage" id="crStage">
+            <div class="sc sc-rr on" data-k="0" aria-label="Career OS resume review screen">
+              <img class="ly main" src="assets/screens/rr-main.jpg" alt="Resume Review screen with an A grade and ATS compatibility score of 90" style="left:15.36%;top:15.6%;width:93.6%">
+              <img class="ly g g1" src="assets/screens/rr-gradeB.png" alt="" style="left:3.34%;top:28%;width:10.7%">
+              <img class="ly g g2" src="assets/screens/rr-gradeC.png" alt="" style="left:3.34%;top:47.5%;width:10.7%">
+              <img class="ly g g3" src="assets/screens/rr-gradeD.png" alt="" style="left:3.34%;top:66.9%;width:10.7%">
+              <span class="scr-pill" style="left:17%;bottom:6%">ATS score <b>58 → 90</b></span>
+            </div>
+            <div class="sc sc-cl" data-k="1" aria-label="Career OS cover letter generator screen">
+              <img class="ly main" src="assets/screens/cl-main.jpg" alt="Cover letter generator writing a letter for a Director of Product Management role" style="left:3.88%;top:5.77%;width:92.32%">
+              <span class="ly shimmer" style="left:46.5%;top:26%;width:44%;height:66%"></span>
+              <img class="ly pop" src="assets/screens/cl-popup.png" alt="" style="left:75.1%;top:46.98%;width:24.13%">
+              <img class="ly cur" src="assets/screens/cl-cursor.png" alt="" style="left:86.4%;top:66%;width:7.6%">
+              <span class="scr-pill" style="left:6%;bottom:6%">Draft ready in <b>40s</b></span>
+            </div>
+            <div class="sc sc-iv" data-k="2" aria-label="Career OS mock interview screen">
+              <img class="ly q" src="assets/screens/int-questions.png" alt="Sample interview questions" style="left:2.72%;top:9.85%;width:45.46%">
+              <img class="ly main" src="assets/screens/int-results.jpg" alt="Mock interview results with an overall score of 92 percent" style="left:34.06%;top:16.32%;width:62.76%">
+              <img class="ly pop" src="assets/screens/int-sample.png" alt="" style="left:17.46%;top:70.18%;width:18.54%">
+              <span class="scr-pill" style="right:5%;top:5%">Overall score <b>92%</b></span>
+            </div>
+          </div>
+        </div></div>
+        <div class="pane v2"><div class="scr">
+          <div class="scr-tabs" aria-hidden="true"><span class="on">Choose styles</span><span>Your photoshoot</span></div>
+          <div class="scr-stage hs" id="hsStage">
+            <img class="ly site" src="assets/screens/hs-site.jpg" alt="Headshot OS: professional photoshoots without the studio" style="left:3%;top:6%;width:69%">
+            <div class="ly phone" style="left:73.5%;top:5%;width:23%;height:90%"><img src="assets/screens/hs-styles.jpg" alt="Choosing outfits for a photoshoot on a phone"></div>
+            <span class="scr-pill p1" style="left:57%;top:12%">Navy blazer <b>✓</b></span>
+            <span class="scr-pill p2" style="left:6%;bottom:7%"><b>40 headshots</b> ready</span>
+          </div>
+        </div></div>
+        <div class="pane v3"><div class="player">
+          <div class="trk"><span class="who">WS</span><div class="bars" id="en-a"></div></div>
+          <div class="trk g"><span class="who">AO</span><div class="bars" id="en-g"></div></div>
+          <div class="ptags" id="en-tags"><span data-t=".26">Employed</span><span data-t=".5">Employer named</span><span data-t=".71">Salary range</span><span data-t=".91">Wants to mentor</span></div>
+          <div class="pctrl"><button class="play" id="en-play" type="button" aria-label="Play the check-in call"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><span class="t" id="en-time">1:24 / 1:24</span></div>
+          <dl class="rec" id="en-rec">
+            <div><dt>Status</dt><dd data-t=".22">Employed full-time</dd></div>
+            <div><dt>Role</dt><dd data-t=".46">Data analyst, healthcare</dd></div>
+            <div><dt>Salary range</dt><dd data-t=".68">$60k to $70k</dd></div>
+            <div><dt>Alumni mentor</dt><dd data-t=".9">Yes</dd></div>
+          </dl>
+        </div></div>
+        <div class="pane v4"><div class="doc hdoc">
+          <div class="t"><b>Partner opportunities for Amara O.</b><span class="hready">Readiness verified</span></div>
+          <div class="hjobs" id="hj-jobs">
+            <div class="hj"><i style="background:var(--coral)"></i><span><b>Data Analyst</b><small>COOP Partner · Mercy Regional</small></span><em>94% match</em></div>
+            <div class="hj"><i style="background:var(--violet)"></i><span><b>Marketing Associate</b><small>Alumni Referral · Northside Market</small></span><em>88% match</em></div>
+            <div class="hj"><i style="background:#89CFF4"></i><span><b>Customer Success</b><small>ATS Synced · Greenhouse</small></span><em>81% match</em></div>
+          </div>
+          <div class="hstages" id="hj-stages" aria-label="Application stage">
+            <span>Interested</span><span>Applied</span><span>Interview</span><span>Offer</span><span>Hired</span>
+          </div>
+          <div class="t"><span id="hj-status">Data Analyst · Hired</span><button class="linkbtn" id="hj-run" type="button">Run the match again</button></div>
+        </div></div>
+      </div>
+    </div>
+    <p class="mono" style="margin-top:14px">Example student, resume, call and job match for illustration. Hiring OS is coming soon.</p>
+  </div>
+</section>
+
+<!-- Stories (Harvey) -->
+<section class="sec stories" id="stories">
+  <div class="wrap">
+    <div class="st-head">
+      <div><h2 class="h2">What partner campuses are saying</h2><span class="sample">Sample testimonials: fictional people and colleges, replace before launch</span></div>
+      <a class="btn sm" href="#demo">Talk to a partner campus</a>
+    </div>
+  </div>
+  <div class="st-viewport" id="stViewport">
+    <div class="st-track" id="stTrack">
+      <article class="story on" data-i="0">
+        <img src="assets/stories/story-1.jpg" alt="" loading="lazy">
+        <div class="in">
+          <h3>Riverton State University reaches every student, not just the ones who book an appointment.</h3>
+          <div class="who"><img src="assets/stories/person-1.jpg" alt="" loading="lazy"><span><b>Dr. Maya Ellison</b>Director of Career Services</span></div>
+          <button class="open" type="button" aria-label="Read the full quote from Riverton State University" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+        </div>
+        <div class="full"><blockquote>"We used to see the same two hundred students every semester. Now every student gets resume feedback the same day, and my advisors spend their time on the conversations that need a person."</blockquote><span class="meta">Dr. Maya Ellison, Riverton State University. Uses Career OS.</span></div>
+      </article>
+      <article class="story" data-i="1">
+        <img src="assets/stories/story-2.jpg" alt="" loading="lazy">
+        <div class="in">
+          <h3>Eastbrook College made mock interviews part of every senior's routine.</h3>
+          <div class="who"><img src="assets/stories/person-2.jpg" alt="" loading="lazy"><span><b>Marcus Reid</b>Dean of Student Affairs</span></div>
+          <button class="open" type="button" aria-label="Read the full quote from Eastbrook College" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+        </div>
+        <div class="full"><blockquote>"Students practice at midnight before a big interview and walk into the real one calm. Employers have noticed the difference in how our graduates show up."</blockquote><span class="meta">Marcus Reid, Eastbrook College. Uses Career OS and Headshot OS.</span></div>
+      </article>
+      <article class="story" data-i="2">
+        <img src="assets/stories/story-3.jpg" alt="" loading="lazy">
+        <div class="in">
+          <h3>Calder Valley Community College hears back from graduates it used to lose touch with.</h3>
+          <div class="who"><img src="assets/stories/person-3.jpg" alt="" loading="lazy"><span><b>Alana Brooks</b>Director of Alumni Relations</span></div>
+          <button class="open" type="button" aria-label="Read the full quote from Calder Valley Community College" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+        </div>
+        <div class="full"><blockquote>"Our email survey got a handful of replies. When Engage OS calls, graduates pick up and talk. For the first time we know where most of our class actually works."</blockquote><span class="meta">Alana Brooks, Calder Valley Community College. Uses Engage OS.</span></div>
+      </article>
+      <article class="story" data-i="3">
+        <img src="assets/stories/story-4.jpg" alt="" loading="lazy">
+        <div class="in">
+          <h3>Pinecrest University reports outcomes it can stand behind.</h3>
+          <div class="who"><img src="assets/stories/person-4.jpg" alt="" loading="lazy"><span><b>Daniel Ortiz</b>Associate Provost, Institutional Research</span></div>
+          <button class="open" type="button" aria-label="Read the full quote from Pinecrest University" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></button>
+        </div>
+        <div class="full"><blockquote>"Accreditors want verified data. Every outcome now comes from a real conversation and lands on one record per student, so our reports hold up."</blockquote><span class="meta">Daniel Ortiz, Pinecrest University. Uses Engage OS and the Admin Dashboard.</span></div>
+      </article>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="st-logos" role="tablist" aria-label="Partner stories">
+      <button role="tab" aria-selected="true" data-i="0"><span class="bar"><i></i></span><span class="wm a">Riverton State</span></button>
+      <button role="tab" aria-selected="false" data-i="1"><span class="bar"><i></i></span><span class="wm b">EASTBROOK</span></button>
+      <button role="tab" aria-selected="false" data-i="2"><span class="bar"><i></i></span><span class="wm c">Calder Valley CC</span></button>
+      <button role="tab" aria-selected="false" data-i="3"><span class="bar"><i></i></span><span class="wm d">PINECREST U</span></button>
+    </div>
+    <div class="results">
+      <h3>Helping career teams do more with the same people, and prove it.</h3>
+      <div class="rrows">
+        <div class="rrow"><span>Colleges and universities using WriteSea</span><b>60+</b></div>
+        <div class="rrow"><span>Hours saved per advisor each month<small>Sample</small></span><b data-n="25" data-s="+">25+</b></div>
+        <div class="rrow"><span>Graduates reached by check-in calls<small>Sample</small></span><b data-n="72" data-s="%">72%</b></div>
+        <div class="rrow"><span>Resumes reviewed in a first semester<small>Sample</small></span><b data-n="10000" data-s="+">10,000+</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions by team -->
+<section class="sec" id="teams" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="h2" style="max-width:15em">One platform. Every team that helps students get hired.</h2>
+    <div class="teams-tabs" role="tablist" aria-label="Teams">
+      <button role="tab" aria-selected="true" data-t="0">Career Services</button>
+      <button role="tab" aria-selected="false" data-t="1">Student Affairs</button>
+      <button role="tab" aria-selected="false" data-t="2">Alumni Relations</button>
+      <button role="tab" aria-selected="false" data-t="3">Institutional Research</button>
+      <button role="tab" aria-selected="false" data-t="4">Enrollment</button>
+    </div>
+    <div class="team-panel" id="teamPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- Integrations -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="integ">
+      <div><h2>Works with the systems you already run.</h2><p>WriteSea connects to your SIS, LMS and CRM through a secure API and pre-built connectors. Our implementation team handles the setup with you.</p><p style="margin-top:20px"><a class="btn line sm" href="#faq">Read the setup FAQ</a></p></div>
+      <div class="orbit" id="integOrbit" role="img" aria-label="Works with ChatGPT, Claude, Gemini, Perplexity, HubSpot, Salesforce, GoHighLevel, Beehiiv, Canvas, Moodle, Blackboard, Ellucian, Workday and PeopleSoft"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Readiness check -->
+<section class="sec" id="check" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="h2" style="max-width:13em">How career-ready is your campus? <span class="soft">Find out in four questions.</span></h2>
+    <div class="check">
+      <div class="qs" id="qs">
+        <div class="qrow"><span>Can every student get resume feedback within a day?</span><div class="yn" data-q="0"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+        <div class="qrow"><span>Do students practice interviews before the real thing?</span><div class="yn" data-q="1"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+        <div class="qrow"><span>Do most seniors have a professional headshot?</span><div class="yn" data-q="2"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+        <div class="qrow"><span>Do you know where most graduates work six months out?</span><div class="yn" data-q="3"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <span class="mono" style="color:var(--char-muted)">Your result</span>
+        <div class="score"><span id="score">0</span><small> / 4 covered</small></div>
+        <p id="resultText">Answer the questions to see where WriteSea would help first.</p>
+        <div class="recs" id="recs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="border-top:1px solid var(--line)">
+  <div class="wrap faq">
+    <h2 class="h2">Questions, answered.</h2>
+    <div class="qa">
+      <details open><summary>How does WriteSea work with our campus systems?</summary><p>WriteSea connects to SIS, LMS and CRM platforms through a secure API and pre-built connectors. Our implementation team manages the full integration from day one.</p></details>
+      <details><summary>What implementation support do we get?</summary><p>Full onboarding with a dedicated implementation specialist, team training, data migration support and ongoing customer success management.</p></details>
+      <details><summary>How is student success measured?</summary><p>WriteSea tracks internship placements, job offers, salary benchmarks, alumni engagement and skills milestones.</p></details>
+      <details><summary>Can WriteSea support alumni engagement?</summary><p>Yes. Alumni tools help you stay connected with graduates, track long-term outcomes and build a mentorship and referral community.</p></details>
+      <details><summary>Which LMS and SIS platforms do you support?</summary><p>Canvas, Blackboard and Moodle, plus SIS systems such as Ellucian, PeopleSoft and Banner.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Close -->
+<section class="sec close" id="demo">
+  <div class="wrap">
+    <h2>Make career readiness <em>impossibly easy</em> to prove.</h2>
+    <div class="ctas"><a class="btn" href="https://writesea.com">Book a demo</a><a class="btn line" href="#platform">Explore the platform</a></div>
+  </div>
+</section>
+</main>
+
+<!-- WriteSea footer. Self-contained: styles, markup, no scripts. Paste where the old footer was. All classes start with wsf-. -->
+<style>
+.wsf{--wsf-bg:#563BDB;--wsf-line:#7862E2;--wsf-muted:#DDD8F8;--wsf-ink:#F7F5FD;--wsf-accent:#B0DFF8;
+  --wsf-font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter",Helvetica,Arial,sans-serif;
+  background:var(--wsf-bg);color:var(--wsf-muted);font-family:var(--wsf-font);font-size:14px;line-height:1.45;letter-spacing:0;
+  border-top:1px solid var(--wsf-line);padding-top:64px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.wsf *{box-sizing:border-box}
+:where(.wsf) a{color:inherit;text-decoration:none}
+:where(.wsf) ul{list-style:none;margin:0;padding:0}
+:where(.wsf) h4,:where(.wsf) p{margin:0}
+.wsf-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* top: brand + newsletter */
+.wsf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid var(--wsf-line)}
+.wsf-logo img{display:block;height:40px;width:auto;filter:brightness(0) invert(1)}
+.wsf-org{margin-top:18px;color:var(--wsf-ink);font-weight:500}
+.wsf-addr{margin-top:6px;font-style:normal;font-size:13px;line-height:1.5}
+.wsf-social{display:flex;gap:8px;margin-top:22px}
+.wsf-social a{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--wsf-line);color:var(--wsf-ink);transition:background .2s,color .2s,border-color .2s}
+.wsf-social a:hover{background:var(--wsf-ink);color:var(--wsf-bg);border-color:var(--wsf-ink)}
+.wsf-social svg{width:16px;height:16px;fill:currentColor}
+.wsf-news{background:rgba(255,255,255,.08);border:1px solid var(--wsf-line);border-radius:18px;padding:24px}
+.wsf-news h4{color:var(--wsf-ink);font-size:18px;font-weight:500;letter-spacing:-.01em}
+.wsf-news p{margin-top:6px;font-size:13px;line-height:1.5}
+.wsf-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:42px;padding:0 18px;border-radius:999px;background:var(--wsf-ink);color:#161513;font-size:14px;font-weight:500;transition:background .2s,transform .15s}
+.wsf-btn:hover{background:var(--wsf-accent)}
+.wsf-btn:active{transform:scale(.98)}
+.wsf-btn svg{width:14px;height:14px;transition:transform .2s}
+.wsf-btn:hover svg{transform:translateX(3px)}
+
+/* link columns */
+.wsf-cols{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:32px;padding:48px 0}
+.wsf-cols h4{color:var(--wsf-ink);font-size:14px;font-weight:500;margin-bottom:14px}
+.wsf-cols ul{display:grid;gap:9px}
+.wsf-cols ul.wsf-two{grid-template-columns:1fr 1fr;column-gap:24px}
+.wsf-cols a{font-size:13.5px;transition:color .15s}
+.wsf-cols a:hover{color:var(--wsf-ink)}
+
+/* sponsors */
+.wsf-spons{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--wsf-line)}
+.wsf-spons h4{color:var(--wsf-ink);font-size:14px;font-weight:500;white-space:nowrap}
+.wsf-spons ul{display:flex;flex-wrap:wrap;gap:10px}
+.wsf-spons a{display:block;width:52px;height:52px;border-radius:999px;overflow:hidden;background:#fff;transition:transform .2s}
+.wsf-spons a:hover{transform:translateY(-2px) scale(1.05)}
+.wsf-spons img{display:block;width:100%;height:100%;object-fit:cover}
+
+.wsf-big{font-family:var(--wsf-font);font-weight:600;letter-spacing:-.05em;line-height:.8;font-size:clamp(90px,20vw,290px);color:var(--wsf-line);margin-top:24px;white-space:nowrap;user-select:none}
+.wsf-legal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.wsf-legal nav{display:flex;gap:20px}
+.wsf-legal a:hover{color:var(--wsf-ink)}
+
+@media (max-width:960px){
+  .wsf-top{grid-template-columns:1fr}
+  .wsf-cols{grid-template-columns:1fr 1fr;row-gap:40px}
+  .wsf-cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .wsf{padding-top:48px}
+  .wsf-wrap{padding:0 20px}
+  .wsf-cols{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .wsf-spons{flex-direction:column;align-items:flex-start;gap:14px}
+  .wsf-spons a{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){.wsf *{transition:none!important}}
+</style>
+
+<footer class="wsf">
+  <div class="wsf-wrap">
+    <div class="wsf-top">
+      <div>
+        <a class="wsf-logo" href="https://writesea.com/" aria-label="WriteSea home"><img src="https://writesea.com/wp-content/uploads/2025/06/image-24.webp" alt="WriteSea" width="98" height="40" loading="lazy"></a>
+        <p class="wsf-org">WriteSea Group Inc.</p>
+        <address class="wsf-addr">100 S Cincinnati Ave, Unit 533<br>Tulsa, OK 74103, United States</address>
+        <div class="wsf-social" aria-label="WriteSea on social">
+          <a href="https://www.linkedin.com/company/writesea" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+          <a href="https://www.instagram.com/thewritesea" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://www.youtube.com/@writesea" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+          <a href="https://www.facebook.com/thewritesea/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14A22.8 22.8 0 0 0 14.31 4C11.86 4 10.2 5.49 10.2 8.24v2.36H7.43v3.2h2.77V22h3.3z"/></svg></a>
+          <a href="https://twitter.com/TeamWriteSea" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a>
+        </div>
+      </div>
+      <div class="wsf-news">
+        <h4>The WriteWay newsletter</h4>
+        <p>Practical insights, product updates, webinar invitations, research and higher education trends, delivered to your inbox.</p>
+        <a class="wsf-btn" href="https://writesea.com/newsletter-signup">Subscribe to our newsletter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+
+    <div class="wsf-cols">
+      <div>
+        <h4>Products</h4>
+        <ul class="wsf-two">
+          <li><a href="https://writesea.com/ai-resume-review/">AI Resume Review</a></li>
+          <li><a href="https://writesea.com/ai-resume-builder/">AI Resume Builder</a></li>
+          <li><a href="https://writesea.com/ai-cover-letter-generator/">AI Cover Letter Generator</a></li>
+          <li><a href="https://writesea.com/ai-interview-prep/">AI Interview Prep</a></li>
+          <li><a href="https://writesea.com/contact-tracker/">Contact Tracker</a></li>
+          <li><a href="https://writesea.com/job-feed/">Job Feed</a></li>
+          <li><a href="https://writesea.com/job-tracker/">Job Tracker</a></li>
+          <li><a href="https://writesea.com/voice-ai-outcomes-tracking/">Voice AI Outcomes Tracking</a></li>
+          <li><a href="https://writesea.com/resume-review-engine/">Resume Review Engine</a></li>
+          <li><a href="https://writesea.com/headshot-os/">Headshot OS</a></li>
+          <li><a href="https://writesea.com/resume-template-builder/">Resume Template Builder</a></li>
+          <li><a href="https://writesea.com/salary-benefits-negotiation/">Salary &amp; Benefits Negotiation</a></li>
+          <li><a href="https://writesea.com/admin-dashboard/">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Use Cases</h4>
+        <ul>
+          <li><a href="https://writesea.com/higher-education/">Higher Education</a></li>
+          <li><a href="https://writesea.com/non-profit-professional-organizations/">Non-Profit &amp; Professional Organizations</a></li>
+          <li><a href="https://writesea.com/workforce-development/">Workforce Development</a></li>
+          <li><a href="https://writesea.com/job-boards-career-marketplaces/">Job Boards &amp; Career Marketplaces</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://writesea.com/about">About</a></li>
+          <li><a href="https://writesea.com/careers/">Careers</a></li>
+          <li><a href="https://writesea.com/press">Press</a></li>
+          <li><a href="https://writesea.com/writesea-appoints-shawndra-harmond/">Announcements</a></li>
+          <li><a href="https://writesea.com/request-demo/">Book a demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://writesea.com/blog/">Blog</a></li>
+          <li><a href="https://writesea.com/executive-interviews/">Executive Interviews</a></li>
+          <li><a href="https://writesea.com/webinars/">Webinars</a></li>
+          <li><a href="https://writesea.com/upcoming-events/">Upcoming Events</a></li>
+          <li><a href="https://writesea.com/resources/career-fair-activation-kit/">Career Fair Kit</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wsf-spons">
+      <h4>Proud sponsors of</h4>
+      <ul>
+        <li><a href="https://tatech.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-42FFSD-150x150.png" alt="TAtech" loading="lazy"></a></li>
+        <li><a href="https://recbuzz.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-45FFSD-150x150.png" alt="RecBuzz" loading="lazy"></a></li>
+        <li><a href="https://www.naceweb.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-44FFSD-150x150.png" alt="NACE" loading="lazy"></a></li>
+        <li><a href="https://www.nawdp.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/06/Asset-43FFSD-150x150.png" alt="NAWDP" loading="lazy"></a></li>
+        <li><a href="https://www.soace.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2024/12/Asset-1stdsadsssd-150x150.png" alt="SoACE" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/01/Asset-1stdsadsssd-150x150.png" alt="Job Boards Connect" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/02/Asset-4ss-150x150.png" alt="AACSB" loading="lazy"></a></li>
+        <li><a href="https://jobboardsconnect.com/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/02/Asset-3sdfass-150x150.png" alt="Sponsored organization" loading="lazy"></a></li>
+        <li><a href="https://www.cseaglobal.org/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/05/Asset-1laptop-150x150.png" alt="CSEA" loading="lazy"></a></li>
+        <li><a href="https://cic.edu/" target="_blank" rel="noopener"><img src="https://writesea.com/wp-content/uploads/2025/06/Asset-1laptop-150x150.png" alt="CIC" loading="lazy"></a></li>
+      </ul>
+    </div>
+
+    <div class="wsf-big" aria-hidden="true">WriteSea</div>
+    <div class="wsf-legal">
+      <span>© 2026 WriteSea Group Inc.</span>
+      <nav aria-label="Legal"><a href="https://writesea.com/policy/">Privacy Policy</a><a href="https://writesea.com/terms-and-conditions/">Terms and Conditions</a></nav>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const runner = fn => { let t = 0; const run = () => { const my = ++t; return fn(() => my === t); }; run.cancel = () => { t++; }; return run; };
+  const onView = (el, cb, th = .4) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); cb(); } }), { threshold: th }); io.observe(el); };
+  async function type(el, text, alive, cps = 85) { el.textContent = ''; el.classList.add('caret'); for (let i = 0; i < text.length; i++) { if (!alive()) return; el.textContent = text.slice(0, i + 1); await sleep(1000 / cps); } el.classList.remove('caret'); }
+  async function count(set, from, to, ms, alive) { const t0 = performance.now(); while (alive()) { const p = Math.min(1, (performance.now() - t0) / ms); set(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))); if (p === 1) break; await new Promise(requestAnimationFrame); } }
+  const seeded = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const bars = (el, n, segs, k) => { for (let i = 0; i < n; i++) { const f = i / n, talk = segs.some(([a, b]) => f >= a && f <= b); const b = document.createElement('i'); b.style.height = (talk ? 28 + seeded(i, k) * 72 : 6 + seeded(i, k) * 8) + '%'; el.appendChild(b); } return [...el.children]; };
+  const A_SEG = [[.01,.15],[.29,.38],[.53,.61],[.78,.84]], G_SEG = [[.17,.27],[.40,.51],[.63,.75],[.86,.98]];
+
+  /* Hero layer stack */
+  const DESC = [
+    'Career OS helps students prepare: resume builder and review, cover letters, mock interviews and the job search.',
+    'Headshot OS helps students present themselves: professional headshots from a few everyday photos.',
+    'Hiring OS (new) places students: curated partner jobs, alumni referrals and every application tracked to hire.',
+    'Engage OS helps your team prove outcomes: voice AI check-ins that record where graduates landed.',
+    'The Student Record is the road under it all: one record per student, connected to your SIS, LMS and CRM.'
+  ];
+  // place each milestone pin on the road and its card beside it
+  (() => {
+    const road = document.getElementById('roadPath'); if (!road) return;
+    const len = road.getTotalLength();
+    document.querySelectorAll('#road .mile').forEach(m => {
+      const p = road.getPointAtLength(len * +m.dataset.t);
+      const pin = m.querySelector('.pin'); pin.setAttribute('cx', p.x); pin.setAttribute('cy', p.y);
+      m.querySelector('.cardpos').setAttribute('transform', `translate(${p.x + +m.dataset.dx} ${p.y + +m.dataset.dy})`);
+    });
+  })();
+  const stack = $('#stack'), plates = $$('.plate', stack), lbtns = $$('#layers button'), desc = $('#layerDesc');
+  let lTimer, userTouched = false;
+  function focusLayer(i) {
+    stack.classList.toggle('focus', i !== null);
+    plates.forEach(p => p.classList.toggle('on', +p.dataset.l === i));
+    lbtns.forEach(b => b.classList.toggle('on', +b.dataset.l === i));
+    desc.textContent = i === null ? 'Follow one student from first login to first job.' : DESC[i];
+  }
+  lbtns.forEach(b => {
+    const i = +b.dataset.l;
+    b.addEventListener('mouseenter', () => { userTouched = true; clearInterval(lTimer); focusLayer(i); });
+    b.addEventListener('focus', () => { userTouched = true; clearInterval(lTimer); focusLayer(i); });
+    b.addEventListener('click', () => { userTouched = true; clearInterval(lTimer); focusLayer(i); });
+  });
+  $('#layers').addEventListener('mouseleave', () => focusLayer(null));
+  if (!RM) { let k = 0; lTimer = setInterval(() => { if (userTouched) return clearInterval(lTimer); focusLayer(k % 5); k++; if (k > 5) { clearInterval(lTimer); focusLayer(null); } }, 2200); }
+
+  /* Pillar waveform */
+  const pw = bars($('#pillarWave'), 48, A_SEG.concat(G_SEG), 5);
+  let pk = 0; const paintPW = () => { pw.forEach((b, i) => b.classList.toggle('on', i < pk)); };
+  if (RM) { pk = 48; paintPW(); } else setInterval(() => { pk = (pk + 1) % 60; paintPW(); }, 120);
+
+  /* Layered product cards open the matching demo */
+  $$('.hub a[data-open]').forEach(a => a.addEventListener('click', () => openAcc(+a.dataset.open, false)));
+
+  /* AI coaches carousel */
+  const track = $('#track'), cards = $$('.agent', track), dots = $$('#dots i');
+  const step = () => cards[0].getBoundingClientRect().width + 16;
+  $('#prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' }));
+  $('#next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }));
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / step()); dots.forEach((d, k) => d.classList.toggle('on', k === Math.min(i, dots.length - 1))); }, { passive: true });
+  // coach card loops
+  if (!RM) {
+    const nw = $('#ag1new'); setInterval(() => { nw.style.opacity = nw.style.opacity === '0' ? '1' : '0'; }, 2600);
+    nw.style.transition = 'opacity .5s';
+    const st = $$('#agStyles span'), faces = $$('#agFaces img'); let si = 0;
+    setInterval(() => { si = (si + 1) % st.length; st.forEach((s, k) => s.classList.toggle('on', k === si)); faces.forEach(f => f.classList.add('gen')); setTimeout(() => faces.forEach(f => f.classList.remove('gen')), 700); }, 2800);
+  }
+  const agw = bars($('#agWave'), 40, G_SEG, 7); let ak = 40;
+  const paintAg = () => { agw.forEach((b, i) => b.classList.toggle('on', i < ak)); $('#agTag').classList.toggle('show', ak > 26); };
+  paintAg();
+  if (!RM) setInterval(() => { ak = (ak + 1) % 52; paintAg(); }, 110);
+
+  /* See it work: accordion */
+  const items = $$('#acc .acc-item'), panes = $$('.view .pane');
+  let aTimer, aAuto = false;
+  function openAcc(i, auto) {
+    aAuto = auto;
+    items.forEach((it, k) => { it.classList.remove('auto'); it.classList.toggle('on', k === i); $('button', it).setAttribute('aria-expanded', k === i); });
+    panes.forEach((p, k) => p.classList.toggle('on', k === i));
+    clearTimeout(aTimer);
+    if (i === 0 && !RM) playResume(); else playResume.cancel();
+    if (i === 2 && !RM) { paintCall(0); playCall(); } else playCall.cancel();
+    if (i === 3 && !RM) playHire(); else playHire.cancel();
+    if (aAuto && !RM) { void items[i].offsetWidth; items[i].classList.add('auto'); aTimer = setTimeout(() => openAcc((i + 1) % items.length, true), i === 0 ? 15000 : 9000); }
+  }
+  items.forEach((it, i) => $('button', it).addEventListener('click', () => openAcc(i, false)));
+
+  // Career OS demo: real product screens from the Figma landing pages, animated in sequence
+  const crTabs = $$('.pane.v1 .scr-tabs button'), scenes = $$('#crStage .sc');
+  let crK = 0, crManual = false;
+  const showScene = k => {
+    crK = k;
+    crTabs.forEach((t, i) => t.setAttribute('aria-selected', i === k));
+    scenes.forEach((sc, i) => { sc.classList.toggle('on', i === k); sc.classList.remove('s1', 's2', 's3', 's4'); });
+    return scenes[k];
+  };
+  const STEPS = [[['s1', 150], ['s2', 1200], ['s3', 700]], [['s1', 150], ['s2', 1000], ['s3', 1300], ['s4', 300]], [['s1', 150], ['s2', 1100]]];
+  const playScene = async (k, alive) => {
+    const sc = showScene(k); void sc.offsetWidth;
+    for (const [c, ms] of STEPS[k]) { await sleep(ms); if (!alive()) return false; sc.classList.add(c); }
+    await sleep(k === 1 ? 2300 : 2600); return alive();
+  };
+  const playResume = runner(async alive => {
+    let k = crManual ? crK : 0;
+    while (alive()) { if (!await playScene(k, alive)) return; k = (k + 1) % scenes.length; }
+  });
+  crTabs.forEach((t, i) => t.addEventListener('click', () => {
+    clearTimeout(aTimer); items[0].classList.remove('auto'); crManual = true; crK = i;
+    if (RM) { const sc = showScene(i); sc.classList.add('s1', 's2', 's3'); } else playResume();
+  }));
+  if (RM) scenes.forEach(sc => sc.classList.add('s1', 's2', 's3'));
+
+  // Engage OS demo
+  const N = 80, eA = bars($('#en-a'), N, A_SEG, 1), eG = bars($('#en-g'), N, G_SEG, 2);
+  const DUR = 84, fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  $$('#en-rec dd').forEach(d => d.dataset.v = d.textContent);
+  const paintCall = p => {
+    const n = Math.floor(p * N);
+    eA.forEach((b, i) => b.classList.toggle('on', i < n)); eG.forEach((b, i) => b.classList.toggle('on', i < n));
+    $$('#en-tags span').forEach(s => s.classList.toggle('show', p >= +s.dataset.t));
+    $$('#en-rec dd').forEach(d => { const on = p >= +d.dataset.t; d.textContent = on ? d.dataset.v : 'Waiting'; d.classList.toggle('empty', !on); });
+    $('#en-time').textContent = fmt(p * DUR) + ' / ' + fmt(DUR);
+  };
+  paintCall(1);
+  const playCall = runner(async alive => { const ms = 8500, t0 = performance.now(); while (alive()) { const p = Math.min(1, (performance.now() - t0) / ms); paintCall(p); if (p === 1) break; await new Promise(requestAnimationFrame); } });
+  $('#en-play').addEventListener('click', () => { clearTimeout(aTimer); items[2].classList.remove('auto'); RM ? paintCall(1) : (paintCall(0), playCall()); });
+
+  // Hiring OS demo
+  const hjRows = $$('#hj-jobs .hj'), hjStages = $$('#hj-stages span'), hjStatus = $('#hj-status');
+  const HST = ['Interested', 'Applied', 'Interview', 'Offer', 'Hired'];
+  const paintHire = (pick, stage) => {
+    hjRows.forEach((r, k) => { r.classList.toggle('pick', pick >= 0 && k === pick); r.classList.toggle('dim', pick >= 0 && k !== pick); });
+    hjStages.forEach((sp, k) => sp.classList.toggle('on', k <= stage));
+    hjStatus.textContent = stage < 0 ? 'Matching jobs to readiness…' : 'Data Analyst · ' + HST[stage];
+  };
+  paintHire(0, 4);
+  const playHire = runner(async alive => {
+    paintHire(-1, -1); await sleep(900);
+    for (let k = 0; k < hjRows.length; k++) { if (!alive()) return; hjRows[k].classList.add('pick'); await sleep(450); hjRows[k].classList.remove('pick'); }
+    if (!alive()) return; paintHire(0, -1); await sleep(700);
+    for (let st = 0; st < HST.length; st++) { if (!alive()) return; paintHire(0, st); await sleep(1100); }
+  });
+  $('#hj-run').addEventListener('click', () => { clearTimeout(aTimer); items[3].classList.remove('auto'); RM ? paintHire(0, 4) : playHire(); });
+  if (!RM) onView($('.acc'), () => openAcc(0, true), .4);
+
+  /* Stories carousel (Harvey) */
+  const stTrack = $('#stTrack'), stories = $$('.story', stTrack), stTabs = $$('.st-logos button');
+  let stI = 0, stTimer, stAuto = false;
+  function stLayout() {
+    const vw = $('#stViewport').clientWidth, card = stories[0].getBoundingClientRect().width, gap = 16;
+    stTrack.style.transform = `translateX(${(vw - card) / 2 - stI * (card + gap)}px)`;
+  }
+  function stGo(i, auto) {
+    stI = (i + stories.length) % stories.length;
+    stories.forEach((c, k) => { c.classList.toggle('on', k === stI); if (k !== stI) { c.classList.remove('expanded'); $('.open', c).setAttribute('aria-expanded', 'false'); } });
+    stTabs.forEach((t, k) => { t.setAttribute('aria-selected', k === stI); t.classList.remove('run'); });
+    stLayout();
+    clearTimeout(stTimer);
+    stAuto = auto;
+    if (auto && !RM) { void stTabs[stI].offsetWidth; stTabs[stI].classList.add('run'); stTimer = setTimeout(() => stGo(stI + 1, true), 7000); }
+  }
+  stTabs.forEach((t, i) => t.addEventListener('click', () => stGo(i, false)));
+  stories.forEach((c, i) => {
+    c.addEventListener('click', e => { if (i !== stI && !e.target.closest('.open')) stGo(i, false); });
+    $('.open', c).addEventListener('click', e => {
+      e.stopPropagation();
+      if (i !== stI) return stGo(i, false);
+      const ex = c.classList.toggle('expanded'); e.currentTarget.setAttribute('aria-expanded', ex);
+      if (ex) { clearTimeout(stTimer); stTabs[stI].classList.remove('run'); }
+    });
+  });
+  addEventListener('resize', stLayout);
+  stGo(0, false);
+  if (!RM) onView($('#stViewport'), () => stGo(0, true), .3);
+  // results count up
+  const rrows = $$('.rrow b[data-n]');
+  if (!RM) onView($('.rrows'), () => rrows.forEach(b => { const n = +b.dataset.n, suf = b.dataset.s; count(v => b.textContent = v.toLocaleString('en-US') + suf, 0, n, 1400, () => true); }), .5);
+
+  /* Solutions by team */
+  const TEAMS = [
+    ['Career Services', 'Support thousands of students with the team you have.', ['AI resume and interview help for every student', 'See who needs an advisor before graduation', 'Spend appointments on the conversations that need a person'], [['coral', 'Career OS', 'Daily'], ['hire', 'Hiring OS (new)', 'Partner jobs']]],
+    ['Student Affairs', 'Build career readiness into the whole student experience.', ['Career tools available from day one', 'Track engagement across programs', 'Reach students where they already are'], [['coral', 'Career OS', 'Every term'], ['violet', 'Headshot OS', 'Events']]],
+    ['Alumni Relations', 'Stay in touch with graduates long after they leave.', ['Voice AI check-ins at 6 and 12 months', 'Find alumni who want to mentor', 'Build a referral community'], [['lime', 'Engage OS', 'Every class'], ['char', 'Student Record', 'Always']]],
+    ['Institutional Research', 'Report outcomes you can stand behind.', ['Employment, role and salary from real conversations', 'Data for accreditors and state reporting', 'One record per student, connected to your SIS'], [['lime', 'Engage OS', 'Outcomes'], ['hire', 'Hiring OS (new)', 'Application funnel']]],
+    ['Enrollment', 'Show prospective students a clear path to a career.', ['Career tools available before day one', 'Outcome stories for admissions', 'Headshots for orientation and ID'], [['violet', 'Headshot OS', 'Orientation'], ['coral', 'Career OS', 'Onboarding']]]
+  ];
+  const panel = $('#teamPanel'), ttabs = $$('.teams-tabs button');
+  const dotCls = { coral: 'd-coral', violet: 'd-violet', lime: 'd-lime', char: 'd-char', hire: 'd-hire' };
+  function showTeam(i) {
+    ttabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    const [name, line, points, uses] = TEAMS[i];
+    panel.innerHTML = `<div><h3>For ${name}</h3><p>${line}</p><ul>${points.map(p => `<li>${p}</li>`).join('')}</ul></div>
+      <div class="uses"><span class="mono">Products they use most</span>${uses.map(([c, n, f]) => `<div class="use"><span class="dot ${dotCls[c]}"></span>${n}<span>${f}</span></div>`).join('')}<a class="btn line sm" href="#demo" style="justify-self:start;margin-top:6px">Book a demo for ${name}</a></div>`;
+  }
+  ttabs.forEach((t, i) => t.addEventListener('click', () => showTeam(i)));
+  showTeam(0);
+
+  /* Readiness check */
+  const answers = [null, null, null, null];
+  const REC = [['coral', 'Career OS', 'resume feedback for every student'], ['coral', 'Career OS', 'mock interviews with instant scores'], ['violet', 'Headshot OS', 'professional headshots in minutes'], ['lime', 'Engage OS', 'voice AI check-ins with graduates']];
+  function renderResult() {
+    const answered = answers.filter(a => a !== null).length, yes = answers.filter(a => a === true).length;
+    $('#score').textContent = yes;
+    const gaps = answers.map((a, i) => a === false ? i : -1).filter(i => i >= 0);
+    $('#resultText').textContent = answered < 4 ? `${4 - answered} question${answered === 3 ? '' : 's'} to go.` : gaps.length ? 'Here is where WriteSea would help first:' : 'Your campus covers the basics. WriteSea helps you do it at scale and prove it.';
+    $('#recs').innerHTML = gaps.map(i => `<div><span class="dot ${dotCls[REC[i][0]]}"></span><span><b>${REC[i][1]}</b> for ${REC[i][2]}</span></div>`).join('');
+  }
+  $$('.yn').forEach(g => {
+    const q = +g.dataset.q, [y, n] = $$('button', g);
+    const set = v => { answers[q] = v; y.setAttribute('aria-pressed', v === true); n.setAttribute('aria-pressed', v === false); renderResult(); };
+    y.addEventListener('click', () => set(true)); n.addEventListener('click', () => set(false));
+  });
+})();
+
+  /* Hiring OS workspace mock */
+  (() => {
+    const VIEWS = {
+      Jobs: ['Partner opportunities', '24 open', [['var(--coral)','Data Analyst','COOP Partner'],['var(--violet)','Marketing Associate','Alumni Referral'],['#89CFF4','Customer Success','ATS Synced'],['var(--coral)','Operations Intern','Partner job · Class of 2027']]],
+      Candidates: ['Ready talent', 'Cohort: Class of 2026', [['var(--violet)','Amara O.','Resume 91 · Headshot ready'],['var(--coral)','Jordan E.','Interview score 86'],['#89CFF4','Priya N.','Nursing · Readiness verified']]],
+      Interviews: ['This week', '9 scheduled', [['var(--coral)','Amara O. · Data Analyst','Tue 10:00'],['var(--violet)','Jordan E. · Marketing Associate','Wed 14:30'],['#89CFF4','Sam L. · Customer Success','Thu 11:00']]],
+      Inbox: ['Employer messages', '3 new', [['var(--violet)','Mercy Regional','Can we add two more interview slots?'],['var(--coral)','Northside Market','Job approved for the Class of 2027'],['#89CFF4','Greenhouse sync','12 applications imported']]],
+      Talent: ['Alumni referrals', '18 active', [['var(--violet)','Ade O. · Data analyst','Referring for Data Analyst'],['var(--coral)','Rosa L. · Coordinator','Mentoring 2 students']]],
+      Analytics: ['Employer analytics', 'This term', [['var(--coral)','Partner employers','46 active'],['var(--violet)','Applications tracked','612'],['#89CFF4','Interest to hire','3.3%']]]
+    };
+    const tabs = [...document.querySelectorAll('#htabs button')], pane = document.getElementById('hpane');
+    const tag = name => name === 'Jobs' || name === 'Candidates' ? '<em>Match</em>' : '';
+    function show(name) {
+      tabs.forEach(t => t.setAttribute('aria-selected', t.textContent === name));
+      const [title, meta, rows] = VIEWS[name];
+      pane.innerHTML = `<h4>${title}<span>${meta}</span></h4>` + rows.map(r => `<div class="opp"><i style="background:${r[0]}"></i><span><b>${r[1]}</b><small>${r[2]}</small></span>${tag(name)}</div>`).join('');
+    }
+    tabs.forEach(t => t.addEventListener('click', () => show(t.textContent)));
+    show('Jobs');
+    const bars = [...document.querySelectorAll('#funnel .tr span')];
+    const fill = () => bars.forEach(b => b.style.width = b.dataset.w + '%');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fill();
+    else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fill(); o.disconnect(); } }), { threshold: .3 }).observe(document.getElementById('funnel'));
+  })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('integOrbit'); if (!el || !window.lottie) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, path: 'assets/lottie/Integration_Orbit.json', rendererSettings: { preserveAspectRatio: 'xMidYMax meet' } });
+  window.integOrbit = anim;
+  anim.addEventListener('DOMLoaded', function () {
+    if (still) { anim.goToAndStop(20, true); return; }
+    if (!('IntersectionObserver' in window)) { anim.play(); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? anim.play() : anim.pause(); }); }, { threshold: 0.15 }).observe(el);
+  });
+})();
+</script><style id="type-v2">
+/* ===== Text styles v2: the type scale used on Partnerships v4 and Employers v2 (Wuvr sizes, WriteSea fonts and colours) ===== */
+main h1,main h2,main h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+main h1 em,main h2 em{font-style:normal;color:var(--violet);font-weight:600}
+/* Hero */
+main .hero h1{font-size:clamp(40px,4.6vw,64px);line-height:1.07;letter-spacing:-.02em}
+main .hero .lead{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:34em}
+main .hero .note{font-size:13px;color:var(--soft)}
+/* Section headings */
+main .h2,main .hubs .left .h2,main .integ h2{font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:-.02em}
+main .st-head .h2{font-weight:600}
+main .h2 .soft,main .h2 span[style*="soft"]{color:var(--soft)}
+main .close h2{font-size:clamp(36px,4.6vw,56px);line-height:1.07}
+/* Section intros and body copy */
+main .lead,main .what p,main .hubs .left p,main .ag-head p,main .hireos .lede,main .team-panel p{font-size:15px;line-height:1.55;color:var(--soft)}
+main .what p{color:var(--ink-2)}
+main .integ p{font-size:15px;line-height:1.55}
+main .acc-item .body p,main .qa details p{font-size:14px;line-height:1.5;color:var(--soft)}
+main .team-panel li{font-size:14px}
+/* Card and item titles */
+main .pillar h3{font-size:clamp(21px,1.8vw,24px);line-height:1.2}
+main .hub h3,main .agent h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+main .acc-item > button{font-size:clamp(22px,2vw,26px);font-weight:600;letter-spacing:-.02em}
+main .story h3{font-size:clamp(22px,2vw,28px);line-height:1.15}
+main .story .full blockquote{font-size:17px}
+main .results h3,main .team-panel h3{font-size:28px;line-height:1.15}
+main .rrow b{font-size:clamp(32px,3.4vw,44px)}
+main .rrow span{font-size:14px}
+main .qa summary{font-family:var(--serif);font-size:19px;letter-spacing:-.02em}
+main .qrow{font-size:15px}
+/* Eyebrow labels: sentence case with a gradient dot */
+main .hireos .kick{font:500 13px/1.3 var(--sans);color:var(--soft);letter-spacing:0;text-transform:none}
+</style>
+
