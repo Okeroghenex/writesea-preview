@@ -1087,13 +1087,19 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
 .v4 .btn svg{width:14px;height:14px;flex:none}
 @keyframes fill{to{width:100%}}
 
-/* Wider side column so the two hero buttons sit side by side */
-.v4 .hero-top{align-items:start}
+/* Hero: copy left, slideshow right */
+.v4 .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.v4 .hero-copy .hero-side{margin-top:24px;max-width:34em}
+.v4 .hero-split h1{font-size:clamp(38px,3.8vw,56px);max-width:none}
+.v4 .hero-img.hero-media{margin-top:0}
+.v4 .hero-media figure{margin:0;padding:0;max-width:none;position:relative}
+.v4 .hero-media .p-stage{aspect-ratio:1/1}
+.v4 .hero-media .sl-ui{right:20px;left:20px}
+.v4 .hero-media figcaption{right:auto;left:-28px;top:28px;bottom:auto}
 .v4 .hero-side .p-ctas{flex-wrap:nowrap}
 .v4 .hero-side .p-ctas .btn{flex:0 0 auto;padding-inline:18px}
-@media (min-width:1181px){.v4 .hero-top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-@media (max-width:1180px){.v4 .hero-top{grid-template-columns:1fr;gap:28px}.v4 .hero-side{padding-top:0;max-width:640px}}
-@media (max-width:440px){.v4 .hero-side .p-ctas{flex-wrap:wrap}}
+@media (max-width:1180px){.v4 .hero-side .p-ctas{flex-wrap:wrap}}
+@media (max-width:960px){.v4 .hero-split{grid-template-columns:1fr}.v4 .hero-media .p-stage{aspect-ratio:4/5}.v4 .hero-media figcaption{position:static;margin:16px 0 0;max-width:none;box-shadow:none;border:1px solid var(--line)}}
 </style>
 
 <a class="skip" href="#main">Skip to main content</a>
@@ -1556,19 +1562,19 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
 
 <!-- 1. Hero: big serif statement + side copy (Mistral), full-width photo (Webflow / Symbolic) -->
 <section class="p-hero" id="top">
-  <div class="wrap hero-top">
-    <div>
+  <div class="wrap hero-split">
+    <div class="hero-copy">
       <span class="eyebrow">Strategic Partnerships</span>
       <h1>Building Stronger Connections Between <em>Education, Industry, and Opportunity</em></h1>
-    </div>
-    <div class="hero-side">
+    
+      <div class="hero-side">
       <p>The strongest career pathways are built through collaboration. WriteSea works with colleges and universities, employers, workforce organizations, technology providers, and community partners to strengthen career readiness, expand access to opportunities, and connect education with the workforce.</p>
       <p>Together, we can help more learners prepare for meaningful careers and help institutions demonstrate the impact of their work.</p>
       <div class="p-ctas"><a class="btn" href="#questionnaire">Explore a Partnership <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn line" href="https://writesea.com/request-demo/">Book a Conversation</a></div>
     </div>
-  </div>
-  <div class="hero-img">
-    <figure>
+    </div>
+    <div class="hero-img hero-media">
+      <figure>
       <!-- Photos: Mapbox and other Unsplash contributors (unsplash.com, free under the Unsplash License) and WriteSea's own campus image -->
       <div class="p-stage" id="heroShow" role="region" aria-roledescription="carousel" aria-label="Who we partner with">
         <div class="slide p-on" data-label="Employers and industry" aria-roledescription="slide" aria-label="1 of 5: Employers and industry"><img src="https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&q=80&w=1800" srcset="https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&q=80&w=900 900w, https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&q=80&w=1400 1400w, https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&q=80&w=2200 2200w" sizes="(max-width:1600px) 100vw, 1600px" alt="Partners from different organizations meeting around a table" style="object-position:center 45%" fetchpriority="high"></div>
@@ -1588,6 +1594,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--violet)}
       </div>
       <figcaption><b>60+</b><span>colleges and universities already work with WriteSea</span></figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
