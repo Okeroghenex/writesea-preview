@@ -193,7 +193,7 @@ contact(d,photo){const L=links(d);
   const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};
   const acts=L.filter(l=>ic[l.k]).map(l=>`<td style="padding-left:8px"><a href="${esc(l.href)}" title="${l.k}" aria-label="${l.k}" style="text-decoration:none"><table ${TB}><tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;background:${C.bone};border-radius:12px">${ICO(ic[l.k],18)}</td></tr></table></a></td>`).join('');
   const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(l.href,l.text,l.k==='Email'?C.link:C.ink,500,15)}</td></tr>`).join('');
-  const demoRow=d.demo?`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T('DEMO',11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(url(d.demo),'Book a demo →',C.link,600,15)}</td></tr>`:'';
+  const demoRow=d.demo?`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T('DEMO',11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(url(d.demo),'Book a demo',C.link,600,15)}</td></tr>`:'';
   return `<table ${TB} width="600" style="width:600px;background:${C.white};border:1px solid ${C.line};border-radius:24px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:26px 26px 18px">
 <table ${TB} width="100%"><tr>
 ${photo?`<td width="96" valign="middle" style="width:96px;padding-right:20px">${IMG(photo,96,d.name)}</td>`:''}
@@ -209,7 +209,7 @@ pass(d,photo){const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};cons
   const soc={LinkedIn:'linkedin-ink',Instagram:'instagram-ink'};const S=all.filter(l=>soc[l.k]);
   const rows=L.map(l=>`<tr><td style="padding:4px 8px 4px 0;width:15px" valign="middle">${ICO(ic[l.k],15)}</td><td style="padding:4px 0" valign="middle">${A(l.href,l.text,C.ink,500,12)}</td></tr>`).join('');
   const socials=S.map(l=>`<td style="padding-left:6px" valign="middle"><a href="${esc(l.href)}" title="${l.k}" style="text-decoration:none">${ICO(soc[l.k],15)}</a></td>`).join('');
-  const demo=d.demo?`<table ${TB} style="margin-top:8px"><tr><td style="background:${C.violet};border-radius:999px;padding:6px 13px"><a href="${esc(url(d.demo))}" style="color:${C.onP};text-decoration:none;font-family:${FONT};font-size:12px;font-weight:600;line-height:1">Book a demo&nbsp;→</a></td></tr></table>`:'';
+  const demo=d.demo?`<table ${TB} style="margin-top:8px"><tr><td style="background:${C.violet};border-radius:999px;padding:6px 13px"><a href="${esc(url(d.demo))}" style="color:${C.onP};text-decoration:none;font-family:${FONT};font-size:12px;font-weight:600;line-height:1">Book a demo</a></td></tr></table>`:'';
   const left=(photo||d.logo)?`<td width="96" valign="top" style="width:96px;padding-right:20px">${photo?IMG(photo,96,d.name):''}${d.logo?`<div style="padding-top:${photo?14:2}px">${LOGO(76)}</div>`:''}</td>`:'';
   return `<table ${TB} width="600" style="width:600px;border-collapse:separate;font-family:${FONT}"><tr>
 <td valign="top" style="background:${C.violet};border-radius:22px;padding:22px">
