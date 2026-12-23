@@ -46,11 +46,7 @@ input:focus,textarea:focus{border-color:var(--violet);background:#fff}
 .drop input{display:none}
 details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet);font-weight:500;padding:6px 0}
 .stage{display:grid;gap:18px}
-.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tpl{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:44px}
-.tpl b{display:block;font-size:14px;font-weight:600}.tpl span{font-size:12.5px;color:var(--soft)}
-.tpl[aria-pressed=true]{border-color:var(--violet);background:var(--vtint)}
-.tpl:focus-visible,.btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .themes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.tlabel{font-size:13px;font-weight:500;color:var(--ink2);margin-right:4px}
 .sw-c{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .sw-c i{width:18px;height:18px;border-radius:50%;display:inline-block;margin-right:-4px;border:2px solid #fff}.sw-c i+i{margin-right:4px}
@@ -66,16 +62,16 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:14px;padding:12px 18px;border-radius:999px;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
-@media(max-width:560px){.tpls{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="brand">Write<span>Sea</span> · Email signatures</div><div class="tag">Pick a template, add your details, download.</div></header>
+<header><div class="brand">Write<span>Sea</span> · Email signatures</div><div class="tag">Add your details, pick a colour, download.</div></header>
 <main>
 <form class="panel" id="form" autocomplete="on">
   <h2>Your details</h2><p class="hint">Switch off anything you don't want to show. The name always stays.</p>
-<div class="field" data-f="logo"><div class="lab"><label>WriteSea logo</label><label class="sw" title="Show or hide the logo"><input type="checkbox" data-sw="logo" checked aria-label="Show the WriteSea logo on the signature"><span></span></label></div><small>Shown on the Pass template, under the photo.</small></div>
+<div class="field" data-f="logo"><div class="lab"><label>WriteSea logo</label><label class="sw" title="Show or hide the logo"><input type="checkbox" data-sw="logo" checked aria-label="Show the WriteSea logo on the signature"><span></span></label></div><small>Shown on the colour block, under the photo.</small></div>
     <div class="field" data-f="photo">
     <div class="lab"><label>Photo</label><label class="sw" title="Show or hide photo"><input type="checkbox" data-sw="photo" checked aria-label="Show photo on the signature"><span></span></label></div>
     <label class="drop" id="drop"><img id="thumb" alt=""><div><b>Upload a headshot</b><span>JPG or PNG, square works best. Drop it here or click.</span></div><input type="file" id="file" accept="image/*"></label>
@@ -96,7 +92,6 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
   <div class="field" data-f="demo"><div class="lab"><label for="demo">Book a demo link</label><label class="sw" title="Show or hide book a demo link"><input type="checkbox" data-sw="demo" checked aria-label="Show book a demo link on the signature"><span></span></label></div><input type="url" id="demo" value="https://writesea.com/request-demo/"><small>Your own booking link, e.g. your HubSpot meetings page. Shows as a “Book a demo” button.</small></div>
   <details>
     <summary>More options</summary>
-    <div class="field" data-f="status" style="margin-top:10px"><div class="lab"><label for="status">Status line (About template)</label><label class="sw" title="Show or hide status line"><input type="checkbox" data-sw="status" checked aria-label="Show status line on the signature"><span></span></label></div><input type="text" id="status" value="replies within a day"></div>
     <div class="field"><label for="photoUrl">Hosted photo link (for HTML)</label><input type="url" id="photoUrl" placeholder="https://…/my-photo.png"><small>Gmail and Outlook block photos stored inside the HTML. If you paste a public image link here, the HTML file uses it instead.</small></div>
   </details>
 </form>
@@ -104,16 +99,11 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 <section class="stage">
   <div>
     <h1>Make your email signature</h1>
-    <p class="lede">Three templates in the WriteSea style, in violet or sky blue. Download a PNG to paste anywhere, or HTML with clickable email, phone, website and LinkedIn links for Gmail, Outlook and your CRM.</p>
+    <p class="lede">The WriteSea signature, in violet or sky blue. Download a PNG to paste anywhere, or HTML with clickable email, phone, website, LinkedIn, Instagram and Book a demo links for Gmail, Outlook and your CRM.</p>
   </div>
   <div class="themes" role="group" aria-label="Colour"><span class="tlabel">Colour</span>
     <button class="sw-c" type="button" data-theme="violet" aria-pressed="true"><i style="background:#563BDB"></i><i style="background:#DDD8F8"></i>Violet</button>
     <button class="sw-c" type="button" data-theme="sky" aria-pressed="false"><i style="background:#3AAFED"></i><i style="background:#C6E7F9"></i>Sky blue</button>
-  </div>
-  <div class="tpls" role="group" aria-label="Template">
-    <button class="tpl" type="button" data-t="pass" aria-pressed="true"><b>Pass</b><span>Recommended · logo, contact stub, demo button</span></button>
-    <button class="tpl" type="button" data-t="contact" aria-pressed="false"><b>Contact sheet</b><span>Big name, quick actions, detail table</span></button>
-    <button class="tpl" type="button" data-t="about" aria-pressed="false"><b>About</b><span>Status line and icon link rows</span></button>
   </div>
   <div class="canvas"><div class="inner" id="sig"></div></div>
   <div class="actions">
@@ -135,7 +125,7 @@ details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--violet)
 <script>
 {
 const $=id=>document.getElementById(id);
-const FIELDS=['name','role','company','desc','email','phone','web','li','insta','demo','status','photoUrl'];
+const FIELDS=['name','role','company','desc','email','phone','web','li','insta','demo','photoUrl'];
 const FONT="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
 const THEMES={
  violet:{label:'Violet',violet:'#563BDB',link:'#563BDB',vsoft:'#DDD8F8',vtint:'#EEEAFB',sky:'#B0DFF8',skysoft:'#D8EFFB',bone:'#F7F5FD',line:'#DDD8F8',onP:'#FFFFFF',onPsub:'#DDD8F8',onPdesc:'#EEEAFB',dot:'#3AAFED'},
@@ -188,22 +178,6 @@ const ICO=(n,s)=>`<img src="${EXPORT?ICON_HOST+n+'.png':'data:image/png;base64,'
 const LOGO=w=>{const h=Math.round(w*123/300);return `<img src="${EXPORT?ICON_HOST+'writesea-logo-white.png':'data:image/png;base64,'+ICONS['writesea-logo-white']}" width="${w}" height="${h}" alt="WriteSea" style="display:block;width:${w}px;height:${h}px;border:0;outline:none">`;};
 const TB=`role="presentation" cellpadding="0" cellspacing="0" border="0"`;
 const TEMPLATES={
-// C1 · Contact sheet
-contact(d,photo){const L=links(d);
-  const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};
-  const acts=L.filter(l=>ic[l.k]).map(l=>`<td style="padding-left:8px"><a href="${esc(l.href)}" title="${l.k}" aria-label="${l.k}" style="text-decoration:none"><table ${TB}><tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;background:${C.bone};border-radius:12px">${ICO(ic[l.k],18)}</td></tr></table></a></td>`).join('');
-  const rows=L.map(l=>`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T(l.k.toUpperCase(),11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(l.href,l.text,l.k==='Email'?C.link:C.ink,500,15)}</td></tr>`).join('');
-  const demoRow=d.demo?`<tr><td style="border-top:1px solid ${C.line};padding:11px 0;width:120px">${T('DEMO',11,C.soft,500,'letter-spacing:.06em')}</td><td style="border-top:1px solid ${C.line};padding:11px 0">${A(url(d.demo),'Book a demo',C.link,600,15)}</td></tr>`:'';
-  return `<table ${TB} width="600" style="width:600px;background:${C.white};border:1px solid ${C.line};border-radius:24px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:26px 26px 18px">
-<table ${TB} width="100%"><tr>
-${photo?`<td width="96" valign="middle" style="width:96px;padding-right:20px">${IMG(photo,96,d.name)}</td>`:''}
-<td valign="middle"><div>${T(d.name,30,C.ink,600,'letter-spacing:-.03em;line-height:1.15')}</div>${roleLine(d,' · ')?`<div style="padding-top:2px">${T(roleLine(d,' · '),14,C.soft,500)}</div>`:''}</td>
-<td valign="middle" align="right"><table ${TB}><tr>${acts}</tr></table></td>
-</tr></table>
-${d.desc?`<div style="padding:20px 0">${T(d.desc,15,'#8F8F8F',400,'line-height:1.45')}</div>`:'<div style="height:20px"></div>'}
-<table ${TB} width="100%">${rows}${demoRow}</table>
-</td></tr></table>`;},
-
 // C2 · Pass
 pass(d,photo){const ic={Email:'mail-ink',Phone:'phone-ink',Web:'globe-ink'};const all=links(d);const L=all.filter(l=>ic[l.k]);
   const soc={LinkedIn:'linkedin-ink',Instagram:'instagram-ink'};const S=all.filter(l=>soc[l.k]);
@@ -222,32 +196,17 @@ ${left}
 <table ${TB} width="100%" style="margin-bottom:2px"><tr><td valign="middle">${T('CONTACT',11,C.ink,500,'letter-spacing:.06em')}</td>${socials?`<td align="right" valign="middle"><table ${TB}><tr>${socials}</tr></table></td>`:''}</tr></table>
 <table ${TB}>${rows}</table>${demo}</td>
 </tr></table>`;},
-
-// C3 · About
-about(d,photo){const tile={Email:[C.violet,'mail-white'],Phone:[C.sky,'phone-ink'],LinkedIn:[C.vsoft,'linkedin-ink']};const L=links(d).filter(l=>tile[l.k]);
-  const status=[roleLine(d),d.status].filter(Boolean).join('  ·  ');
-  const rows=L.map((l,i)=>{const [bg,ic]=tile[l.k];const bt=(i===0&&!d.desc)?'border-top:0;':'';return `<tr><td style="border-top:1px solid ${C.line};${bt}padding:12px 0 12px 16px;width:44px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none"><table ${TB}><tr><td width="28" height="28" align="center" valign="middle" style="width:28px;height:28px;background:${bg};border-radius:8px">${ICO(ic,15)}</td></tr></table></a></td><td style="border-top:1px solid ${C.line};${bt}padding:12px" valign="middle">${A(l.href,l.text,C.ink,500,15)}</td><td align="right" width="30" style="border-top:1px solid ${C.line};${bt}padding:12px 16px 12px 0;width:30px" valign="middle"><a href="${esc(l.href)}" style="text-decoration:none">${ICO('arrow-grey',14)}</a></td></tr>`;}).join('');
-  return `<table ${TB} width="600" style="width:600px;background:${C.bone};border:1px solid ${C.line};border-radius:26px;border-collapse:separate;font-family:${FONT}"><tr><td style="padding:16px">
-<table ${TB} width="100%"><tr>
-${photo?`<td width="72" valign="middle" style="width:72px;padding:8px 16px 18px 8px">${IMG(photo,72,d.name)}</td>`:''}
-<td valign="middle" style="padding-bottom:10px"><div>${T(d.name,27,C.ink,600,'letter-spacing:-.03em;line-height:1.2')}</div>${status?`<div style="padding-top:4px"><span style="color:${C.dot};font-size:11px;line-height:1">●</span>&nbsp;${T(status,13,C.soft,400)}</div>`:''}</td>
-</tr></table>
-<table ${TB} width="100%" style="background:${C.white};border-radius:18px;border-collapse:separate">
-${d.desc?`<tr><td colspan="3" style="padding:14px 16px">${T(d.desc,15,'#989898',500,'line-height:1.4')}</td></tr>`:''}
-${rows}</table>
-</td></tr></table>`;}
 };
 
 function render(){const d=data();EXPORT=false;$('sig').innerHTML=TEMPLATES[tpl](d,d.photo?photos[tpl]:'');}
 function exportHtml(){const d=data();const photo=d.photo?($('photoUrl').value.trim()||photos[tpl]):'';EXPORT=true;const body=TEMPLATES[tpl](d,photo);EXPORT=false;
   return {body,doc:`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} – email signature</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head>\n<body style="margin:0;padding:24px;background:#ffffff">\n<!-- Email signature: copy everything between these comments -->\n${body}\n<!-- End email signature -->\n</body></html>\n`};}
-const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+tpl+'-'+theme;
+const slug=()=>($('name').value||'signature').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-signature-'+theme;
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400);}
 
 // events
 FIELDS.forEach(f=>$(f).addEventListener('input',()=>{if(f==='name'&&!photoRaw)buildPhotos();render();try{localStorage.setItem('ws-sig',JSON.stringify(Object.fromEntries(FIELDS.map(f=>[f,$(f).value]))));}catch(e){}}));
-document.querySelectorAll('.tpl').forEach(b=>b.addEventListener('click',()=>{tpl=b.dataset.t;document.querySelectorAll('.tpl').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
 function loadFile(f){if(!f||!f.type.startsWith('image/'))return toast('Please choose an image file');const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{photoRaw=i;buildPhotos();render();};i.src=r.result;};r.readAsDataURL(f);}
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
 const drop=$('drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
